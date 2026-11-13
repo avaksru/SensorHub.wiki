@@ -1,8 +1,8 @@
 # Примеры скриптов
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples)
 
-Готовые решения: вставьте текст в новый файл на вкладке «Скрипты», нажмите **Сохранить** → **Тест**. В примерах используются идентификаторы элементов (`bme1`, `temp_living`), номера GPIO (`4`, `6`) и имена переключателей (`night`) — их следует заменить на свои значения. Основные сведения приведены на странице [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Scripts).
+Готовые решения: вставьте текст в новый файл на вкладке «Скрипты», нажмите **Сохранить** → **Тест**. В примерах используются идентификаторы элементов (`bme1`, `temp_living`), номера GPIO (`4`, `6`) и имена переключателей (`night`) — их следует заменить на свои значения. Основные сведения приведены на странице [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Scripts).
 
 ---
 
@@ -171,7 +171,7 @@ function on_update()
 end
 ```
 
-**Примечание.** Если контроль разрядности не нужен, допустим простой вариант — `mqtt_publish('sensorhub/all', json_encode(sensors))`. Темы и префикс описаны на странице [MQTT](https://github.com/avaksru/SensorHub/wiki/ru/MQTT).
+**Примечание.** Если контроль разрядности не нужен, допустим простой вариант — `mqtt_publish('sensorhub/all', json_encode(sensors))`. Темы и префикс описаны на странице [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT).
 
 ## 9. Публикация значения с отметкой времени
 
@@ -270,4 +270,4 @@ end
 | `state`, `tick`, `self.id`, `self.script` | хранилище / счётчик запусков / идентификатор и файл сценария |
 
 ---
-**Назад:** [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Scripts) · **Далее:** [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/ru/LED-Effects)
+**Назад:** [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Scripts) · **Далее:** [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects)

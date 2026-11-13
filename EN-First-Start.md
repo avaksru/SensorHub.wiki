@@ -1,6 +1,6 @@
 # First Start
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/First-Start) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/First-Start)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-First-Start) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-First-Start)
 
 This section describes joining the device to a Wi-Fi network and opening the control panel.
 
@@ -69,4 +69,4 @@ At the bottom of the **Connection** tab:
 Afterwards `date_str()` and `os.date()` in scripts return local time.
 
 ---
-**Back:** [Install the Firmware](https://github.com/avaksru/SensorHub/wiki/en/Install-Firmware) · **Next:** [Web Interface](https://github.com/avaksru/SensorHub/wiki/en/Web-Interface)
+**Back:** [Install the Firmware](https://github.com/avaksru/SensorHub/wiki/EN-Install-Firmware) · **Next:** [Web Interface](https://github.com/avaksru/SensorHub/wiki/EN-Web-Interface)

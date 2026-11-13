@@ -1,6 +1,6 @@
 # Диагностика и вопросы
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Troubleshooting-and-FAQ) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Troubleshooting-and-FAQ)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ)
 
 ## Прошивка по USB
 
@@ -83,7 +83,7 @@
 Настройки и сценарии сохраняются; показания накапливаются заново с момента включения.
 
 **Можно ли подключить датчик, отсутствующий в списке?**
-Сценарий может читать любой вывод и преобразовать его значения ([пример № 3](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples)). Для I2C-датчиков вне списка требуется собственный компонент — см. [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/ru/For-Advanced).
+Сценарий может читать любой вывод и преобразовать его значения ([пример № 3](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples)). Для I2C-датчиков вне списка требуется собственный компонент — см. [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/RU-For-Advanced).
 
 ---
-**Назад:** [MQTT](https://github.com/avaksru/SensorHub/wiki/ru/MQTT) · **Далее:** [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/ru/For-Advanced)
+**Назад:** [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) · **Далее:** [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/RU-For-Advanced)

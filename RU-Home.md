@@ -1,6 +1,6 @@
 # SensorHub — система сбора данных с датчиков
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Home) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Home)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Home) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Home)
 
 **SensorHub** — программно-аппаратный комплекс на базе платы ESP32, предназначенный для сбора показаний датчиков (температура, влажность, давление, концентрация CO₂), отображения значений в веб-интерфейсе, управления исполнительными устройствами, исполнения пользовательских сценариев и передачи данных по протоколу MQTT в системы управления домом.
 
@@ -18,14 +18,14 @@
 
 ## Порядок изучения
 
-1. [Установка прошивки](https://github.com/avaksru/SensorHub/wiki/ru/Install-Firmware) — однократная запись программы в плату через USB
-2. [Первый запуск](https://github.com/avaksru/SensorHub/wiki/ru/First-Start) — подключение устройства к сети Wi-Fi и открытие панели
-3. [Веб-интерфейс](https://github.com/avaksru/SensorHub/wiki/ru/Web-Interface) — обзор вкладок панели управления
-4. [Датчики и элементы](https://github.com/avaksru/SensorHub/wiki/ru/Sensors-Setup) — подключение датчиков и исполнительных устройств
-5. [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Scripts) и [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples) — пользовательские сценарии
-6. [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/ru/LED-Effects) — управление светодиодными лентами
-7. [MQTT](https://github.com/avaksru/SensorHub/wiki/ru/MQTT) — интеграция с системами умного дома
-8. [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/ru/Troubleshooting-and-FAQ) — решения типовых проблем
+1. [Установка прошивки](https://github.com/avaksru/SensorHub/wiki/RU-Install-Firmware) — однократная запись программы в плату через USB
+2. [Первый запуск](https://github.com/avaksru/SensorHub/wiki/RU-First-Start) — подключение устройства к сети Wi-Fi и открытие панели
+3. [Веб-интерфейс](https://github.com/avaksru/SensorHub/wiki/RU-Web-Interface) — обзор вкладок панели управления
+4. [Датчики и элементы](https://github.com/avaksru/SensorHub/wiki/RU-Sensors-Setup) — подключение датчиков и исполнительных устройств
+5. [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Scripts) и [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples) — пользовательские сценарии
+6. [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects) — управление светодиодными лентами
+7. [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) — интеграция с системами умного дома
+8. [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ) — решения типовых проблем
 
 ## Терминология
 
@@ -40,11 +40,11 @@
 
 ## Где получить прошивку
 
-Готовые файлы прошивки публикуются на [странице релизов](https://github.com/avaksru/SensorHub/releases). Свежая сборка размещается в разделе **Nightly** и обновляется автоматически. Выбор файла и порядок установки описаны в [инструкции по установке](https://github.com/avaksru/SensorHub/wiki/ru/Install-Firmware).
+Готовые файлы прошивки публикуются на [странице релизов](https://github.com/avaksru/SensorHub/releases). Свежая сборка размещается в разделе **Nightly** и обновляется автоматически. Выбор файла и порядок установки описаны в [инструкции по установке](https://github.com/avaksru/SensorHub/wiki/RU-Install-Firmware).
 
 ## Технические сведения
 
-Сведения о внутреннем устройстве, сборке из исходников и REST API приведены на странице [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/ru/For-Advanced).
+Сведения о внутреннем устройстве, сборке из исходников и REST API приведены на странице [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/RU-For-Advanced).
 
 ---
-**Назад:** [Стартовая страница](https://github.com/avaksru/SensorHub/wiki/Home) · **Далее:** [Установка прошивки](https://github.com/avaksru/SensorHub/wiki/ru/Install-Firmware)
+**Назад:** [Стартовая страница](https://github.com/avaksru/SensorHub/wiki/Home) · **Далее:** [Установка прошивки](https://github.com/avaksru/SensorHub/wiki/RU-Install-Firmware)

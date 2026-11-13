@@ -1,6 +1,6 @@
 # Sensors and Elements
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Sensors-Setup) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Sensors-Setup)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Sensors-Setup) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Sensors-Setup)
 
 ## Sensors
 
@@ -69,7 +69,7 @@ Intended for scripts and manual value entry:
 
 Both types provide a **Keep state** checkbox: when enabled, the value is written to non-volatile memory and restored after a reboot.
 
-**Recommendation.** A `SWITCH` toggle conveniently serves as an automation permission flag: a script controls the lighting only when the toggle is active. An example is given in [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples).
+**Recommendation.** A `SWITCH` toggle conveniently serves as an automation permission flag: a script controls the lighting only when the toggle is active. An example is given in [Script Examples](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples).
 
 ## Common element parameters
 
@@ -80,4 +80,4 @@ Both types provide a **Keep state** checkbox: when enabled, the value is written
 | **Attribute order** | the display order of readings |
 
 ---
-**Back:** [Web Interface](https://github.com/avaksru/SensorHub/wiki/en/Web-Interface) · **Next:** [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts)
+**Back:** [Web Interface](https://github.com/avaksru/SensorHub/wiki/EN-Web-Interface) · **Next:** [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Scripts)

@@ -1,6 +1,6 @@
 # Первый запуск
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/First-Start) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/First-Start)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-First-Start) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-First-Start)
 
 Данный раздел описывает подключение устройства к сети Wi-Fi и открытие панели управления.
 
@@ -68,4 +68,4 @@ http://192.168.1.42
 После этого функции `date_str()` и `os.date()` в сценариях возвращают локальное время.
 
 ---
-**Назад:** [Установка прошивки](https://github.com/avaksru/SensorHub/wiki/ru/Install-Firmware) · **Далее:** [Веб-интерфейс](https://github.com/avaksru/SensorHub/wiki/ru/Web-Interface)
+**Назад:** [Установка прошивки](https://github.com/avaksru/SensorHub/wiki/RU-Install-Firmware) · **Далее:** [Веб-интерфейс](https://github.com/avaksru/SensorHub/wiki/RU-Web-Interface)

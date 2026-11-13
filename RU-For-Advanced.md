@@ -1,6 +1,6 @@
 # Для продвинутых
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/For-Advanced) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/For-Advanced)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-For-Advanced) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-For-Advanced)
 
 Краткая справка по внутреннему устройству, сборке из исходников и REST API. Для обычного использования сведения не требуются.
 
@@ -59,7 +59,7 @@
 
 ## Полный Lua API
 
-Перечень функций приведён в разделе «Справочник» редактора сценариев (вкладка «Скрипты») и в конце страницы [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples). Реализация: `components/lua_runtime/lua_runtime.cpp`.
+Перечень функций приведён в разделе «Справочник» редактора сценариев (вкладка «Скрипты») и в конце страницы [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples). Реализация: `components/lua_runtime/lua_runtime.cpp`.
 
 ## Исходные материалы
 
@@ -68,4 +68,4 @@
 - Прошивки: [страница релизов](https://github.com/avaksru/SensorHub/releases)
 
 ---
-**Назад:** [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/ru/Troubleshooting-and-FAQ) · [К началу](https://github.com/avaksru/SensorHub/wiki/ru/Home)
+**Назад:** [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ) · [К началу](https://github.com/avaksru/SensorHub/wiki/RU-Home)

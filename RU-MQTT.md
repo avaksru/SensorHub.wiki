@@ -1,6 +1,6 @@
 # MQTT
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/MQTT) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/MQTT)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-MQTT)
 
 ## О протоколе
 
@@ -41,9 +41,9 @@ function on_update()
 end
 ```
 
-Пример публикации отдельного значения приведён в рецепте № 9 на странице [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples).
+Пример публикации отдельного значения приведён в рецепте № 9 на странице [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples).
 
-**Важно.** Показания хранятся как числа float32 — `json_encode` печатает их с «хвостом» (например, `21.40000095`). Если в сообщении нужна фиксированная разрядность, соберите JSON вручную через `string.format` — округление работает только так; см. рецепт № 8 в [Примерах скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples).
+**Важно.** Показания хранятся как числа float32 — `json_encode` печатает их с «хвостом» (например, `21.40000095`). Если в сообщении нужна фиксированная разрядность, соберите JSON вручную через `string.format` — округление работает только так; см. рецепт № 8 в [Примерах скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples).
 
 ## О темах
 
@@ -76,4 +76,4 @@ mqtt:
 **Примечание.** Возможно также публиковать единое сообщение JSON (`json_encode`) раз в период и разбирать его шаблонными сенсорами; для начала проще отдельные темы, как в рецепте № 9.
 
 ---
-**Назад:** [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/ru/LED-Effects) · **Далее:** [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/ru/Troubleshooting-and-FAQ)
+**Назад:** [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects) · **Далее:** [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ)

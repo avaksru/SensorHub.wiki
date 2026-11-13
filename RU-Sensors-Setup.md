@@ -1,6 +1,6 @@
 # Датчики и элементы
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Sensors-Setup) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Sensors-Setup)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Sensors-Setup) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Sensors-Setup)
 
 ## Датчики
 
@@ -69,7 +69,7 @@
 
 У обоих типов предусмотрен флажок **Сохранять состояние**: при его включении значение записывается в энергонезависимую память и восстанавливается после перезагрузки.
 
-**Рекомендация.** Переключатель `SWITCH` удобно использовать как признак разрешения автоматизации: сценарий управляет освещением только при его активном состоянии. Пример приведён в [Примерах скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples).
+**Рекомендация.** Переключатель `SWITCH` удобно использовать как признак разрешения автоматизации: сценарий управляет освещением только при его активном состоянии. Пример приведён в [Примерах скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples).
 
 ## Общие параметры элементов
 
@@ -80,4 +80,4 @@
 | **Порядок атрибутов** | порядок отображения показаний |
 
 ---
-**Назад:** [Веб-интерфейс](https://github.com/avaksru/SensorHub/wiki/ru/Web-Interface) · **Далее:** [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Scripts)
+**Назад:** [Веб-интерфейс](https://github.com/avaksru/SensorHub/wiki/RU-Web-Interface) · **Далее:** [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Scripts)

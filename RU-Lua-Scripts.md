@@ -1,6 +1,6 @@
 # Скрипты: основы
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Scripts) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Scripts) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Scripts)
 
 Скрипты — небольшие пользовательские программы, хранящиеся в устройстве и редактируемые в браузере. Язык — **Lua**.
 
@@ -86,7 +86,7 @@ end
 - В списке сценариев файлы с ошибками помечаются;
 - Вкладка **Система** отражает состояние Lua.
 
-Готовые решения: [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples). Управление освещением: [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/ru/LED-Effects).
+Готовые решения: [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples). Управление освещением: [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects).
 
 ---
-**Назад:** [Датчики и элементы](https://github.com/avaksru/SensorHub/wiki/ru/Sensors-Setup) · **Далее:** [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples)
+**Назад:** [Датчики и элементы](https://github.com/avaksru/SensorHub/wiki/RU-Sensors-Setup) · **Далее:** [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples)

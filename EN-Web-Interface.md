@@ -1,6 +1,6 @@
 # Web Interface
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Web-Interface) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Web-Interface)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Web-Interface) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Web-Interface)
 
 The control panel consists of four tabs: **Sensors · Scripts · Connection · System**.
 
@@ -46,12 +46,12 @@ The script editor running in the browser:
 - templates **🔥 fire / 🌌 aurora / ✨ plasma** — ready strip effects;
 - the **Reference** section — a description of the available functions ("Script API" / "fx primitives").
 
-Details: [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts); collected recipes: [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples).
+Details: [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Scripts); collected recipes: [Script Examples](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples).
 
 ## The "Connection" tab
 
 - **Wi-Fi** — the network name and password, the backup access-point mode;
-- **MQTT** — the broker address, credentials, topic prefix ([MQTT](https://github.com/avaksru/SensorHub/wiki/en/MQTT));
+- **MQTT** — the broker address, credentials, topic prefix ([MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT));
 - **Time** — the NTP server, the time zone.
 
 ## The "System" tab
@@ -67,4 +67,4 @@ Details: [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua
 **Recommendation.** After completing the setup perform an export — the file allows restoring the configuration after any re-flashing.
 
 ---
-**Back:** [First Start](https://github.com/avaksru/SensorHub/wiki/en/First-Start) · **Next:** [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/en/Sensors-Setup)
+**Back:** [First Start](https://github.com/avaksru/SensorHub/wiki/EN-First-Start) · **Next:** [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/EN-Sensors-Setup)

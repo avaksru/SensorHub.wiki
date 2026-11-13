@@ -8,11 +8,11 @@
 
 | Язык / Language | Раздел / Section |
 |---|---|
-| 🇷🇺 Русский | [Начать здесь](https://github.com/avaksru/SensorHub/wiki/ru/Home) |
-| 🇬🇧 English | [Start here](https://github.com/avaksru/SensorHub/wiki/en/Home) |
+| 🇷🇺 Русский | [Начать здесь](https://github.com/avaksru/SensorHub/wiki/RU-Home) |
+| 🇬🇧 English | [Start here](https://github.com/avaksru/SensorHub/wiki/EN-Home) |
 
-Языковые разделы полностью зеркальны: [русский](https://github.com/avaksru/SensorHub/wiki/ru/Home) · [english](https://github.com/avaksru/SensorHub/wiki/en/Home)
-The language sections are fully mirrored: [Russian](https://github.com/avaksru/SensorHub/wiki/ru/Home) · [English](https://github.com/avaksru/SensorHub/wiki/en/Home)
+Языковые разделы полностью зеркальны: [русский](https://github.com/avaksru/SensorHub/wiki/RU-Home) · [english](https://github.com/avaksru/SensorHub/wiki/EN-Home)
+The language sections are fully mirrored: [Russian](https://github.com/avaksru/SensorHub/wiki/RU-Home) · [English](https://github.com/avaksru/SensorHub/wiki/EN-Home)
 
 Полезные ссылки / Useful links:
 - Прошивки / Firmware: [Releases](https://github.com/avaksru/SensorHub/releases) ([nightly](https://github.com/avaksru/SensorHub/releases/download/nightly))

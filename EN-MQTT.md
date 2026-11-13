@@ -1,6 +1,6 @@
 # MQTT
 
-> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/MQTT) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/MQTT)
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-MQTT)
 
 ## About the protocol
 
@@ -41,9 +41,9 @@ function on_update()
 end
 ```
 
-An example of publishing a separate value is given in recipe No. 9 on the [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples) page.
+An example of publishing a separate value is given in recipe No. 9 on the [Script Examples](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples) page.
 
-**Important.** Readings are stored as float32 numbers — `json_encode` prints them with a tail (e.g. `21.40000095`). If a fixed number of digits is required, assemble the JSON manually via `string.format` — rounding works only that way; see recipe No. 8 in [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples).
+**Important.** Readings are stored as float32 numbers — `json_encode` prints them with a tail (e.g. `21.40000095`). If a fixed number of digits is required, assemble the JSON manually via `string.format` — rounding works only that way; see recipe No. 8 in [Script Examples](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples).
 
 ## About topics
 
@@ -76,4 +76,4 @@ mqtt:
 **Note.** A single JSON message per period (`json_encode`) parsed by template sensors is also possible; pinpoint topics, as in recipe No. 9, are simpler to start with.
 
 ---
-**Back:** [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/en/LED-Effects) · **Next:** [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/en/Troubleshooting-and-FAQ)
+**Back:** [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects) · **Next:** [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ)
