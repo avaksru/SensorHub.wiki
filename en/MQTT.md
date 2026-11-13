@@ -43,6 +43,8 @@ end
 
 An example of publishing a separate value is given in recipe No. 9 on the [[en/Lua-Script-Examples|Script Examples]] page.
 
+**Important.** Readings are stored as float32 numbers — `json_encode` prints them with a tail (e.g. `21.40000095`). If a fixed number of digits is required, assemble the JSON manually via `string.format` — rounding works only that way; see recipe No. 8 in [[en/Lua-Script-Examples|Script Examples]].
+
 ## About topics
 
 - Topic names are defined by the user; the prefix from settings is a recommendation, not a restriction;

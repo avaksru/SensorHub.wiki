@@ -138,19 +138,40 @@ end
 
 **Recommendation.** Set the poll period of such an element to 200–300 ms so presses are registered promptly.
 
-## 8. Publishing all readings over MQTT
+## 8. Publishing over MQTT with controlled rounding
 
-**Goal.** Publish the telemetry as a single JSON message once per period.
+**Goal.** Publish readings as JSON with a fixed number of digits.
+
+**Important.** Readings are float32 numbers — `json_encode` prints them with a tail such as `21.40000095`. Rounding works only via `string.format`: the `%.2f` specification prints exactly two digits, so the tail never reaches the message.
 
 ```lua
+-- Round to 2 digits: values without the float32 tail
+local function f2(v)
+  return v and string.format('%.2f', v) or 'null'
+end
+
 function on_update()
-  if not mqtt_connected() then return nil end
-  mqtt_publish('/sensorhub/all', json_encode(sensors))
+  local ms = time_ms()
+  local d = read('scd1') or {}           -- readings of an SCD41 element
+  if mqtt_connected() then
+    -- The JSON is assembled manually: %.2f prints exactly 2 digits, no float32 tail
+    local payload = string.format(
+      '{"temperature":%s,"humidity":%s,"co2":%d,"uptime_s":%d%s}',
+      f2(d.temperature),
+      f2(d.humidity),
+      d.co2 or 0,
+      math.floor(ms / 1000),
+      date_str() and string.format(',"stamp":"%s"', date_str()) or ''
+    )
+    mqtt_publish('sensorhub/' .. self.id, payload)
+  else
+    log('MQTT is not connected — publishing skipped')
+  end
   return nil
 end
 ```
 
-Broker configuration is described on the [[en/MQTT|MQTT]] page.
+**Note.** If digit control is not required, the simple variant is acceptable — `mqtt_publish('sensorhub/all', json_encode(sensors))`. Topics and the prefix are described on the [[en/MQTT|MQTT]] page.
 
 ## 9. Publishing a value with a timestamp
 
@@ -245,7 +266,7 @@ end
 | `time()`, `time_ms()` | UNIX time in seconds / ms since start |
 | `date_str(fmt)`, `os.date()` | local time (e.g. `'%H:%M'`) |
 | `sync_time()` | restarting time sync |
-| `json_encode(t)`, `json_decode(s)` | table ↔ JSON string |
+| `json_encode(t)`, `json_decode(s)` | table ↔ JSON string (no rounding; a fixed number of digits — `string.format`, example No. 8) |
 | `state`, `tick`, `self.id`, `self.script` | storage / run counter / the script's ID and file |
 
 ---

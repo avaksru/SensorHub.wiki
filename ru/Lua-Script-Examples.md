@@ -138,19 +138,40 @@ end
 
 **Рекомендация.** Для подобного элемента задайте период опроса 200–300 мс, чтобы своевременно регистрировать нажатия.
 
-## 8. Публикация всех показаний по MQTT
+## 8. Публикация по MQTT с контролем округления
 
-**Задача.** Раз в период отправлять телеметрию одним сообщением в формате JSON.
+**Задача.** Отправлять показания в формате JSON с фиксированным числом знаков.
+
+**Важно.** Показания хранятся как числа float32 — `json_encode` печатает их с «хвостом» вида `21.40000095`. Округление работает только через `string.format`: спецификация `%.2f` печатает ровно два знака, и хвост не попадает в сообщение.
 
 ```lua
+-- Округление до 2 знаков: значения без «хвоста» float32
+local function f2(v)
+  return v and string.format('%.2f', v) or 'null'
+end
+
 function on_update()
-  if not mqtt_connected() then return nil end
-  mqtt_publish('/sensorhub/all', json_encode(sensors))
+  local ms = time_ms()
+  local d = read('scd1') or {}           -- показания элемента SCD41
+  if mqtt_connected() then
+    -- JSON собираем сами: %.2f печатает ровно 2 знака, хвост float32 не попадает
+    local payload = string.format(
+      '{"temperature":%s,"humidity":%s,"co2":%d,"uptime_s":%d%s}',
+      f2(d.temperature),
+      f2(d.humidity),
+      d.co2 or 0,
+      math.floor(ms / 1000),
+      date_str() and string.format(',"stamp":"%s"', date_str()) or ''
+    )
+    mqtt_publish('sensorhub/' .. self.id, payload)
+  else
+    log('MQTT не подключен — публикация пропущена')
+  end
   return nil
 end
 ```
 
-Настройка брокера описана на странице [[ru/MQTT|MQTT]].
+**Примечание.** Если контроль разрядности не нужен, допустим простой вариант — `mqtt_publish('sensorhub/all', json_encode(sensors))`. Темы и префикс описаны на странице [[ru/MQTT|MQTT]].
 
 ## 9. Публикация значения с отметкой времени
 
@@ -245,7 +266,7 @@ end
 | `time()`, `time_ms()` | время UNIX в секундах / мс с запуска |
 | `date_str(fmt)`, `os.date()` | локальное время (например `'%H:%M'`) |
 | `sync_time()` | перезапуск синхронизации времени |
-| `json_encode(t)`, `json_decode(s)` | таблица ↔ строка JSON |
+| `json_encode(t)`, `json_decode(s)` | таблица ↔ строка JSON (без округления; фиксированная разрядность — `string.format`, пример № 8) |
 | `state`, `tick`, `self.id`, `self.script` | хранилище / счётчик запусков / идентификатор и файл сценария |
 
 ---
