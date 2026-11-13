@@ -1,72 +1,72 @@
-# First start
+# First Start
 
-> [[ru/First-Start|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/First-Start|🇷🇺 Русский]] · [[en/First-Start|🇬🇧 English]]
 
-The board is flashed — great. Now let's join it to your Wi-Fi and open the panel.
+This section describes joining the device to a Wi-Fi network and opening the control panel.
 
-💡 *The device forgives mistakes: whenever Wi-Fi is not configured or the connection fails, it opens its own little Wi-Fi network so you can connect and fix everything.*
+**Note.** When the Wi-Fi network is not configured, or the connection fails, the device automatically opens its own access point used for setup.
 
-## Step 1. Power the board on
+## Step 1. Powering the device
 
-Plug the USB cable into any charger (or your computer). In a few seconds a new Wi-Fi network appears on your phone or computer:
+Connect the board to a USB power source. Within several seconds a new Wi-Fi network appears on your client:
 
-- Network name: **SensorHub-AP**
+- Network name (SSID): **SensorHub-AP**
 - Password: **sensorhub123**
 
-## Step 2. Join SensorHub-AP
+## Step 2. Joining SensorHub-AP
 
-Connect to this network like to any Wi-Fi:
+Connect to this network on your phone or computer as to a regular Wi-Fi network.
 
-- Phone: Settings → Wi-Fi → pick SensorHub-AP → enter the password
-- Computer: click the network icon → pick SensorHub-AP
+**Note.** The operating system may report that the network has no Internet access — this is expected; the network is used to reach the device.
 
-⚠️ *Your phone may warn "this network has no internet access" — that's by design, it's the device's internal network. Stay connected.*
+## Step 3. Opening the device address
 
-## Step 3. Open the device address
-
-Type this into your browser:
+In the browser open:
 
 ```
 http://192.168.4.1
 ```
 
-The SensorHub control panel opens.
+The SensorHub control panel will open.
 
-## Step 4. Enter your Wi-Fi
+## Step 4. Entering your home network parameters
 
-1. In the panel open the **Connection** tab
-2. In **SSID (Wi-Fi network name)** enter your home network name
-3. In **Wi-Fi password** enter its password
-4. Press **Save/Connect**
+1. Open the **Connection** tab
+2. In the Wi-Fi name field (SSID) enter your network name
+3. In the password field enter the network password
+4. Press **Save / Connect**
 
-⚠️ *ESP32 works with **2.4 GHz** networks only — it cannot see 5 GHz networks. If your router is dual-band, pick the 2.4 GHz one.*
+**Important.** The board supports **2.4 GHz** networks only; 5 GHz networks are not visible. With a dual-band router select the 2.4 GHz network.
 
-## Step 5. Note the new address
+## Step 5. Recording the new address
 
-As soon as the board joins your home network, `192.168.4.1` stops working — the panel now lives on the device's regular IP address. The panel shows the new IP right before switching over — **write it down**, e.g. `192.168.1.42`.
+After joining the home network, `192.168.4.1` stops working — the panel becomes reachable at the device's IP address in your network. The panel displays the new address immediately before switching; write it down, e.g. `192.168.1.42`.
 
-❓ *Missed it? The device shows up in the router's client list as **SensorHUB**; or briefly take its Wi-Fi offline again — it will open SensorHub-AP and show the IP once more.*
+**If the address was not recorded:** the device appears in the router's client list as **SensorHUB**, or you can return the device to setup mode (see above) — the panel will display the address once more.
 
-## Step 6. Open the panel at the new address
+## Step 6. Opening the panel at the new address
 
-On the same phone/computer (it is back on your normal Wi-Fi now):
+On the same client (after returning to your network) open:
 
 ```
-http://192.168.1.42      ← your IP from Step 5
+http://192.168.1.42
 ```
 
-## Step 7. Set the time
+(the address from Step 5).
+
+## Step 7. Configuring time
 
 At the bottom of the **Connection** tab:
 
-1. **NTP server** — keep the default or enter `pool.ntp.org` (a source of exact time)
-2. **Time zone** — pick or enter yours, for example:
+1. **NTP server** — keep the default or enter `pool.ntp.org`
+2. **Time zone** — select or enter a value in the "name — offset" format, for example:
    - `MSK-3` — Moscow (UTC+3)
-   - the rule is "name minus offset": Vladivostok `VLAT-10`, Samara `SAMT-4`, Berlin `CET-1CEST,M3.5.0,M10.5.0/3`, New York `EST5EDT,M3.2.0,M11.1.0`
-3. Save
+   - `VLAT-10` — Vladivostok, `SAMT-4` — Samara
+   - `CET-1CEST,M3.5.0,M10.5.0/3` — Berlin (with daylight saving)
+   - `EST5EDT,M3.2.0,M11.1.0` — New York
+3. Save the settings
 
-Now `date_str()` in scripts and journal lines show the correct local time.
+Afterwards `date_str()` and `os.date()` in scripts return local time.
 
-➡ Done! Now add your first sensor: [[en/Web-Interface|Web interface → Sensors]]
-
-➡ ⬅ [[en/Install-Firmware|Back: Install firmware]] · ➡ [[en/Web-Interface|Next: Web interface]]
+---
+**Back:** [[en/Install-Firmware|Install the Firmware]] · **Next:** [[en/Web-Interface|Web Interface]]

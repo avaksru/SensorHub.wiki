@@ -1,70 +1,71 @@
-# For the advanced
+# Advanced Topics
 
-> [[ru/For-Advanced|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/For-Advanced|🇷🇺 Русский]] · [[en/For-Advanced|🇬🇧 English]]
 
-A short page for the curious: what's inside, how to build the firmware yourself, what REST API the device has. A normal user doesn't need any of this — useful when you want to extend.
+A brief reference on the internal design, building from sources and the REST API. Not required for regular use.
 
-## What the firmware is made of
+## Firmware composition
 
-ESP-IDF 6.1 C++, assembled from ~30 components (each under `components/` in the sources):
+The firmware runs on ESP-IDF 6.1 (C++) assembled from approximately 30 components (the `components/` directory of the sources):
 
-| Component | What it does |
+| Component | Purpose |
 |---|---|
-| `sensor_manager`, `sensor_abstraction`, 12 adapters | scheduled polling of every sensor, a cache, a common interface |
-| `bus_i2c`, `onewire_shared`, `adc_shared`, `ledc_shared` | I2C/1-Wire buses, ADC and LEDC channels shared between sensors and scripts |
-| `http_api` (+ the single-file `web/index.html`) | the HTTP server with REST API and the embedded web UI |
-| `wifi_manager`, `time_sync` | Wi-Fi and the fallback AP; SNTP time with a time zone |
-| `mqtt_manager` | the MQTT client (publishes what your scripts send) |
-| `lua_runtime` | Lua 5.5: `on_update` scripts / `on_frame` LED animations |
-| `storage_nvs`, `storage_littlefs`, `config_store`, `virtual_state` | settings in NVS, scripts and files in LittleFS, backups |
-| `rgb_led`, `web_console`, `app_config`, `gpio_map` | WS2812/PWM light, serial log mirrored into the browser, field docs, the safe GPIO list |
+| `sensor_manager`, `sensor_abstraction`, 12 adapters | scheduled sensor polling, a cache, a common interface |
+| `bus_i2c`, `onewire_shared`, `adc_shared`, `ledc_shared` | the I2C/1-Wire buses, shared ADC and LEDC channel access |
+| `http_api` (+ the single-page `web/index.html`) | an HTTP server with the REST API and the embedded web interface |
+| `wifi_manager`, `time_sync` | Wi-Fi and the backup access point; SNTP sync with a time zone |
+| `mqtt_manager` | the MQTT client (publishes the scripts' messages) |
+| `lua_runtime` | Lua 5.5: `on_update` scripts and `on_frame` animations |
+| `storage_nvs`, `storage_littlefs`, `config_store`, `virtual_state` | settings in NVS, script files in LittleFS, backups |
+| `rgb_led`, `web_console`, `app_config`, `gpio_map` | WS2812/PWM control, the journal mirrored to the browser, field docs, the safe GPIO list |
 
-Startup order (`app_main.cpp`): browser log → file system → NVS → virtual elements and the time zone → SNTP → Lua → sensors → HTTP API → Wi-Fi → MQTT → polling.
+The initialisation order (`app_main.cpp`): the browser journal → the file system → NVS → virtual elements and the time zone → SNTP → Lua → sensors → HTTP API → Wi-Fi → MQTT → polling.
 
 ## Building from sources
 
-- [ESP-IDF](https://github.com/espressif/esp-idf) **v6.1**; also [esp-iot-solution](https://github.com/espressif/esp-iot-solution) (stock `i2c_bus`, `bme280`, `aht20`, `sht3x`, `ntc_driver` components; builds are pinned to commit `5fbb2597b88f21ec41e952f81292ccd6ae569761`)
+- [ESP-IDF](https://github.com/espressif/esp-idf) **v6.1**; [esp-iot-solution](https://github.com/espressif/esp-iot-solution) is also required (the `i2c_bus`, `bme280`, `aht20`, `sht3x`, `ntc_driver` components; builds are pinned to commit `5fbb2597b88f21ec41e952f81292ccd6ae569761`)
 - Board variants differ by:
   - `partitions.csv` (ESP32, 4 MB, OTA), `partitions_c6_4mb_noota.csv`, `partitions_c6_8mb_ota.csv`
   - `sdkconfig.defaults` + `sdkconfig.c6_4mb_noota` / `sdkconfig.c6_8mb_ota`
-- Local build (Windows): `.\build_firmware.ps1` or `.\build_firmware.ps1 -Variant esp32c6-8mb-ota`
-- CI: `.github/workflows/firmware.yml` — every push builds all 3 variants and refreshes the [nightly release](https://github.com/avaksru/SensorHub/releases/tag/nightly); numbered releases are dispatched manually from Actions
+- A local build (Windows): `.\build_firmware.ps1` or `.\build_firmware.ps1 -Variant esp32c6-8mb-ota`
+- CI: `.github/workflows/firmware.yml` — every update builds the three variants and publishes the [nightly release](https://github.com/avaksru/SensorHub/releases/tag/nightly); numbered releases are created manually via Actions
 
-## REST API (short)
+## REST API (summary)
 
-The server is on the same device — plain HTTP. The full route list:
+The server runs on the device and answers plain HTTP. The route list:
 
-| Route | Method | What it does |
+| Route | Method | Purpose |
 |---|---|---|
 | `/api/telemetry` | GET | latest readings of all elements |
-| `/api/config` | GET/POST | the whole element configuration |
+| `/api/config` | GET/POST | the element configuration |
 | `/api/sensors/supported` | GET | supported drivers and types |
-| `/api/control` | POST | ON/OFF/value (PIN/SWITCH elements) |
+| `/api/control` | POST | control (PIN/SWITCH elements) |
 | `/api/virtual` | GET/POST | virtual INPUT/SWITCH values |
-| `/api/wifi`, `/api/wifi/status` | GET/POST, GET | Wi-Fi settings and status |
-| `/api/mqtt`, `/api/mqtt/status` | GET/POST, GET | MQTT settings and status |
-| `/api/time` | GET/POST | NTP server and time zone |
-| `/api/scripts` (+ `/?file=`) | GET/POST/DELETE | list/read/write/delete scripts |
-| `/api/scripts/test` | POST | run a script once (result, journal) |
-| `/api/effects` (+ `?file=`) | GET/POST/DELETE | same for animation files |
-| `/api/rgb/effect` | POST | enable a built-in or Lua effect |
-| `/api/i2c/scan` | POST | scan the I2C bus |
+| `/api/wifi`, `/api/wifi/status` | GET/POST, GET | Wi-Fi settings and state |
+| `/api/mqtt`, `/api/mqtt/status` | GET/POST, GET | MQTT settings and state |
+| `/api/time` | GET/POST | NTP server, time zone |
+| `/api/scripts` (+ `/?file=`) | GET/POST/DELETE | script listing, reading, writing, deletion |
+| `/api/scripts/test` | POST | a single script run (result, journal) |
+| `/api/effects` (+ `?file=`) | GET/POST/DELETE | the same for animation files |
+| `/api/rgb/effect` | POST | enabling a built-in or Lua effect |
+| `/api/i2c/scan` | POST | I2C bus scan |
 | `/api/system` | GET | CPU/RAM/storage/tasks/Lua/uptime |
-| `/api/ota` | GET/POST | OTA status / firmware update |
+| `/api/ota` | GET/POST | OTA state and firmware update |
 | `/api/backup` | GET/POST | settings+scripts backup |
 | `/api/reboot` | POST | reboot |
 | `/api/log`, `/api/log/ws` | GET, WS | journal snapshot / live feed |
 
-Telemetry format: `{"<id>": {"<attribute>": <number>}, ...}`. All script files live in `/littlefs/scripts`; Lua sensor elements reference them by file name.
+The telemetry format: `{"<id>": {"<attribute>": <number>}, ...}`. Script files are stored in `/littlefs/scripts`; Lua sensor elements reference them by file name.
 
 ## The full Lua API
 
-The full list is in the script editor's "Reference" (the **Scripts** tab) and in the cheat sheet at the end of [[en/Lua-Script-Examples|Script examples]]. Implementation: `components/lua_runtime/lua_runtime.cpp`.
+The function list is given in the editor's "Reference" section (the "Scripts" tab) and at the end of the [[en/Lua-Script-Examples|Script Examples]] page. Implementation: `components/lua_runtime/lua_runtime.cpp`.
 
-## Sources
+## Source materials
 
-- The code: [github.com/avaksru/SensorHub](https://github.com/avaksru/SensorHub)
-- Questions and wishes: [project Issues](https://github.com/avaksru/SensorHub/issues)
+- Source code: [github.com/avaksru/SensorHub](https://github.com/avaksru/SensorHub)
+- Questions and suggestions: [project Issues](https://github.com/avaksru/SensorHub/issues)
 - Firmware: the [releases page](https://github.com/avaksru/SensorHub/releases)
 
-➡ ⬅ [[en/Troubleshooting-and-FAQ|Back: Troubleshooting & FAQ]] · [[en/Home|🏠 To the start]]
+---
+**Back:** [[en/Troubleshooting-and-FAQ|Troubleshooting and FAQ]] · [[en/Home|To the start]]

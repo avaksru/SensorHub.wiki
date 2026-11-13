@@ -1,47 +1,47 @@
-# Script examples
+# Script Examples
 
-> [[ru/Lua-Script-Examples|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/Lua-Script-Examples|🇷🇺 Русский]] · [[en/Lua-Script-Examples|🇬🇧 English]]
 
-Ready recipes: paste the text into a new file in the "Scripts" tab, press **Save** → **Test**. Examples mention element ids (`bme1`, `temp_living`…), GPIO numbers (`4`, `6`…) and toggle names (`night`) — replace them with yours. The basics live on [[en/Lua-Scripts|Lua scripts from zero]].
+Ready recipes: paste the text into a new file in the "Scripts" tab, press **Save** → **Test**. The examples use element ids (`bme1`, `temp_living`), GPIO numbers (`4`, `6`) and toggle names (`night`) — replace them with your values. The basics are given in [[en/Lua-Scripts|Lua Scripting Basics]].
 
 ---
 
 ## 1. Average temperature of two rooms
 
-**Goal:** one element showing the average of the living room and the kitchen.
+**Goal.** One element displaying the average temperature of the living room and the kitchen.
 
 ```lua
 function on_update()
   local a = sensors.temp_living and sensors.temp_living.temperature
   local b = sensors.temp_kitchen and sensors.temp_kitchen.temperature
-  if not a and not b then return nil end      -- no readings at all
+  if not a and not b then return nil end      -- no readings available
   if not a then return b end                  -- only one thermometer is up
   if not b then return a end
   return (a + b) / 2
 end
 ```
 
-Bind it: **Sensors → ＋ Add** → Driver `lua` / Type `SCRIPT` → File: the script's name → ID `avg_temp`.
+Binding: **Sensors → ＋ Add** → Driver `lua` / Type `SCRIPT` → File: the script name → ID `avg_temp`.
 
-## 2. Smoothing a jittery sensor
+## 2. Smoothing readings
 
-**Goal:** the sensor jumps ±1°, you want a calm curve.
+**Goal.** The sensor gives unstable values; a smoother curve is required.
 
 ```lua
--- Slowly drifts toward the real value
+-- Drifts gradually toward the actual value
 function on_update()
   local t = sensors.bme1.temperature
   if not t then return nil end
   state.smooth = state.smooth == nil and t or state.smooth * 0.9 + t * 0.1
-  return math.floor(state.smooth * 10 + 0.5) / 10   -- round to 0.1
+  return math.floor(state.smooth * 10 + 0.5) / 10   -- rounded to 0.1
 end
 ```
 
-💡 *`state` is the script's memory — whatever you put there survives to the next run.*
+**Note.** The `state` table preserves values between calls — the script's storage.
 
-## 3. Convert an ADC pin to "light percent"
+## 3. Converting an ADC pin value to percent
 
-**Goal:** a photoresistor module is wired to GPIO 4; show 0–100 %.
+**Goal.** A photoresistor module is wired to GPIO 4; a 0–100 % reading is required.
 
 ```lua
 function on_update()
@@ -53,7 +53,7 @@ end
 
 ## 4. Thermostat with hysteresis
 
-**Goal:** switch a heater (relay on GPIO 6) on below 18 °C and off above 20 °C.
+**Goal.** Turn a heater on (relay on GPIO 6) below 18 °C and off at 20 °C.
 
 ```lua
 local PIN = 6
@@ -73,18 +73,18 @@ function on_update()
 end
 ```
 
-💡 *Two thresholds instead of one (hysteresis) — so the relay does not chatter right at the boundary.*
+**Note.** Two thresholds instead of one prevent rapid relay cycling near the trip point.
 
-## 5. Light by schedule
+## 5. Lighting by schedule
 
-**Goal:** a lamp on GPIO 5 shines 18:00–23:00.
+**Goal.** A lamp on GPIO 5 is switched on daily between 18:00 and 23:00.
 
 ```lua
 local PIN = 5
 
 function on_update()
-  local d = os.date('*t')                 -- time table: d.hour, d.min, d.wday
-  if not d then return nil end            -- time not synced yet
+  local d = os.date('*t')                 -- the time table: d.hour, d.min, d.wday
+  if not d then return nil end            -- time is not synced yet
   if not state.ready then state.ready = true; gpio_mode(PIN, 'out') end
   local lamp_on = d.hour >= 18 and d.hour < 23
   gpio_write(PIN, lamp_on and 1 or 0)
@@ -92,11 +92,11 @@ function on_update()
 end
 ```
 
-💡 *The time zone is set in the "Connection" tab. Weekdays: `d.wday`, 1 = Sunday, weekdays = `d.wday >= 2 and d.wday <= 6`.*
+**Note.** The time zone is configured on the "Connection" tab. Weekdays: `d.wday`, value 1 is Sunday; weekdays are `d.wday >= 2 and d.wday <= 6`.
 
-## 6. A master switch from the panel
+## 6. A panel-driven master switch
 
-**Goal:** the panel has a virtual toggle `night`; it controls the lamp on GPIO 8.
+**Goal.** A virtual toggle `night` in the panel controls a lamp on GPIO 8.
 
 ```lua
 local PIN = 8
@@ -110,11 +110,11 @@ function on_update()
 end
 ```
 
-Creating a SWITCH: **Sensors → ＋ Add** → Driver `virtual` / Type `SWITCH` → ID `night`, tick **Keep state**.
+Creating a SWITCH: **Sensors → ＋ Add** → Driver `virtual` / Type `SWITCH` → ID `night`; enable **Keep state**.
 
-## 7. A pin button toggles a relay
+## 7. A button driving a relay
 
-**Goal:** a button (GPIO 7, between the pin and GND) flips a relay (GPIO 6).
+**Goal.** A button press (GPIO 7, between the pin and GND) changes the relay state (GPIO 6).
 
 ```lua
 local BUTTON, RELAY = 7, 6
@@ -128,7 +128,7 @@ function on_update()
   end
   local pressed = gpio_read(BUTTON) == 0  -- pressed = 0
   if pressed and not state.was then
-    state.on = not state.on               -- toggle on a press edge
+    state.on = not state.on               -- toggling on press
   end
   state.was = pressed
   gpio_write(RELAY, state.on and 1 or 0)
@@ -136,11 +136,11 @@ function on_update()
 end
 ```
 
-💡 *Set the poll period of such an element to 200–300 ms to catch presses.*
+**Recommendation.** Set the poll period of such an element to 200–300 ms so presses are registered promptly.
 
-## 8. Publish all readings to MQTT
+## 8. Publishing all readings over MQTT
 
-**Goal:** once per period, publish all telemetry as one JSON message.
+**Goal.** Publish the telemetry as a single JSON message once per period.
 
 ```lua
 function on_update()
@@ -150,11 +150,11 @@ function on_update()
 end
 ```
 
-Broker setup and the plain explanation — [[en/MQTT|MQTT]].
+Broker configuration is described on the [[en/MQTT|MQTT]] page.
 
-## 9. Publish a value with a timestamp
+## 9. Publishing a value with a timestamp
 
-**Goal:** to the topic `/sensorhub/kitchen/temp` publish `21.4 °C at 12:34`.
+**Goal.** Publish `21.4 °C at 12:34` to the topic `/sensorhub/kitchen/temp`.
 
 ```lua
 function on_update()
@@ -167,9 +167,9 @@ function on_update()
 end
 ```
 
-## 10. "Working hours" flag
+## 10. A "working hours" flag
 
-**Goal:** output `1` on weekdays 09:00–18:00, otherwise `0`.
+**Goal.** Return `1` on weekdays between 09:00 and 18:00, otherwise `0`.
 
 ```lua
 function on_update()
@@ -191,7 +191,7 @@ end
 
 ## 12. Daily temperature maximum
 
-**Goal:** show in the virtual element `max_today` how warm the day got.
+**Goal.** Display the maximum temperature reached in a virtual element `max_today`.
 
 ```lua
 function on_update()
@@ -203,17 +203,17 @@ function on_update()
 end
 ```
 
-💡 *For the maximum to survive a reboot, enable **Keep state** on the `INPUT` element.*
+**Note.** For the value to survive a reboot, enable **Keep state** on the `INPUT` element.
 
-## 13. Parsing JSON text
+## 13. Parsing a JSON string
 
-**Goal:** the virtual element `json_in` holds a JSON string; pull out its `value`.
+**Goal.** A virtual element `json_in` holds a JSON string; extract its `value` field.
 
 ```lua
 function on_update()
   local t = virtual_get('json_in')       -- INPUT with a JSON string
   if not t then return nil end
-  local data = json_decode(t)            -- text → table
+  local data = json_decode(t)            -- string → table
   if type(data) == 'table' and data.value then
     return { value = tonumber(data.value) }
   end
@@ -221,21 +221,22 @@ function on_update()
 end
 ```
 
-## Command cheat sheet
+## Command reference
 
-| Command | What it does |
+| Command | Purpose |
 |---|---|
-| `log(...)`, `print(...)` | journal (visible in **Test**) |
+| `log(...)`, `print(...)` | journal entries (visible via the **Test** button) |
 | `sensors[id].attr` / `read(id)` | latest readings of any element |
-| `virtual_get(id)` / `virtual_set(id, v)` | read / write virtual elements |
-| `mqtt_publish(topic, s)` / `mqtt_connected()` | publish / connection status |
-| `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | configure a pin |
-| `gpio_read(p)` / `gpio_write(p, 0\|1)` | read / write a pin |
-| `adc_read(p)` | raw ADC, 0..4095 |
-| `time()`, `time_ms()` | unix seconds / ms since boot |
+| `virtual_get(id)` / `virtual_set(id, v)` | reading / writing virtual elements |
+| `mqtt_publish(topic, s)` / `mqtt_connected()` | publishing / connection status |
+| `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | pin configuration |
+| `gpio_read(p)` / `gpio_write(p, 0\|1)` | pin reading / writing |
+| `adc_read(p)` | raw ADC value, 0..4095 |
+| `time()`, `time_ms()` | UNIX time in seconds / ms since start |
 | `date_str(fmt)`, `os.date()` | local time (e.g. `'%H:%M'`) |
-| `sync_time()` | restart time sync |
-| `json_encode(t)`, `json_decode(s)` | table ↔ JSON text |
-| `state`, `tick`, `self.id`, `self.script` | memory / run counter / this ID and file |
+| `sync_time()` | restarting time sync |
+| `json_encode(t)`, `json_decode(s)` | table ↔ JSON string |
+| `state`, `tick`, `self.id`, `self.script` | storage / run counter / the script's ID and file |
 
-➡ ⬅ [[en/Lua-Scripts|Back: Lua scripts from zero]] · ➡ [[en/LED-Effects|Next: Lights & effects]]
+---
+**Back:** [[en/Lua-Scripts|Lua Scripting Basics]] · **Next:** [[en/LED-Effects|Lights and Effects]]

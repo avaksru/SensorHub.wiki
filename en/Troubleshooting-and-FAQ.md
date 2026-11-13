@@ -1,106 +1,89 @@
-# Troubleshooting & FAQ
+# Troubleshooting and FAQ
 
-> [[ru/Troubleshooting-and-FAQ|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/Troubleshooting-and-FAQ|🇷🇺 Русский]] · [[en/Troubleshooting-and-FAQ|🇬🇧 English]]
 
 ## USB flashing
 
-**The tool sees no port / "Failed to connect"**
-- 🔄 Try another USB cable (most troubles are charge-only cables)
-- 🔄 Another USB port, no hubs
-- ⌨️ Hold the **BOOT** button while pressing **Connect**, release after it starts
-- Drivers: if the port never appears in the OS — install CP210x or CH340 drivers (depends on your board's chip)
+**The tool does not detect the port / "Failed to connect".**
+Check the cable (a frequent cause is a cable without data lines) and another USB port without hubs. If that fails, press **Connect** while holding the **BOOT** button on the board, releasing it once the procedure starts. If the port never appears in the OS, install the CP210x or CH340 driver depending on the board's chip.
 
-**Programming aborts with errors**
-- Drop the speed to `115200`
-- Don't use the board meanwhile; close other port tools (Arduino IDE etc.)
+**Flashing aborts with errors.**
+Reduce the speed to `115200`, do not use the board during flashing, close other programs that open the port (Arduino IDE and similar).
 
-**"I want to start over from scratch"**
-- esptool-js has an **Erase** button (wipes the whole memory): press it, then flash again per our guide
-- Settings live in a separate "pocket" — after an Erase and a fresh install everything is clean
+**A full device reset is required.**
+The esptool-js utility provides an **Erase** button (a complete memory wipe): perform the erase, then install the firmware per the guide. Settings are kept in a separate memory section and are removed together with it.
 
 ## Wi-Fi and the panel
 
-**The SensorHub-AP network does not appear**
-- Wait up to 20–30 seconds after power-on (the device first tries the configured Wi-Fi)
-- If Wi-Fi is configured and the network is reachable — the device is in your network; SensorHub-AP appears only on failures
-- Check that you flashed the file for your board
+**The SensorHub-AP network does not appear.**
+Wait 20–30 seconds after power-on: the device first attempts the configured network. With a working Wi-Fi the backup access point is enabled only in case of failures. Make sure the firmware matches your board.
 
-**Will not join the home Wi-Fi**
-- ⚠️ Make sure the network is **2.4 GHz** — ESP32 cannot see 5 GHz networks
-- The password down to every character (no trailing spaces)
-- Prefer a network name without special characters
+**The device does not join the home network.**
+Make sure the network operates in the **2.4 GHz** band — the board cannot see 5 GHz networks. Enter the password exactly, without trailing spaces; where possible use a network name without special characters.
 
-**Opening `http://192.168.4.1` does nothing**
-- You should be connected to `SensorHub-AP`, not to your own network
-- In Chrome type the full `http://` address (not https)
+**`http://192.168.4.1` is unreachable.**
+The client must be joined to the `SensorHub-AP` network, not the home one. Enter the full address with `http://`.
 
-**I don't know the IP after joining my Wi-Fi**
-- The router's client list → look for **SensorHUB**
-- Or briefly switch your Wi-Fi off: not finding its network, the device opens SensorHub-AP, and the panel shows the fresh IP once more
+**The IP address after setup is unknown.**
+Find the device in the router's client list by the name **SensorHUB**, or briefly switch your Wi-Fi off — the device opens the backup access point and the panel shows the address.
 
 ## Sensors
 
-**The card is empty / dashes instead of values**
-- Check the sensor's power and wires
-- For I2C: press **🔎 scan** — if the sensor's address is not in the list, check the wiring (SDA↔SCL, power) or the address
-- Check the address on the card (`0x76` for BME280, `0x23` for AHT20, `0x44` for SHT3x/SCD4x, `0x46` for SHT4x)
-- The card's **↗ test** polls right now and shows any error
+**The card is empty.**
+Check the sensor's power and wiring. For I2C press **🔎 scan**: if the address is not detected, check the SDA/SCL connections and power. Verify the address in the card (standard values: `0x76` — BME280, `0x23` — AHT20, `0x44` — SHT3x/SCD4x, `0x46` — SHT4x). Use **↗ test** for a one-time check.
 
-**DS18B20 always shows odd 85 °C**
-- 85 °C is DS18B20's "default" number when it is unpowered or lacks the pull-up: check the 4.7 kΩ resistor between DATA and 3.3V and the DATA wire
+**DS18B20 always shows 85 °C.**
+85 °C is the sensor's default value when it is unpowered or has no pull-up: check the 4.7 kΩ resistor between DATA and 3.3V and the DATA line.
 
-**An NTC thermometer gives strange values**
-- Check the wiring scheme (the "circuit" parameter on the card): 1 = NTC on the power side, 2 = NTC to ground; the ballast resistor value must match reality
+**An NTC thermistor gives incorrect values.**
+Check the wiring scheme (the "Circuit" parameter: 1 — NTC to power, 2 — NTC to ground) and that the ballast resistor value matches the physical resistor.
 
 ## Scripts
 
-**"Test" answers `ok: false`**
-- Read the error text — it usually points to a line. Frequent causes: a missing `end`, typos, `==` where `=` was needed…
+**The "Test" button shows `ok: false`.**
+Study the error text: it usually contains the line number. Typical causes: an unclosed `end`, typos, `==` where `=` was intended, comparing a number with a string.
 
-**A script element runs but the card stays empty**
-- The script must return a table `{ key = number }` — not just call `log(...)`
+**A script element runs but the card is empty.**
+The script must return a table `{ key = number }` — a mere `log(...)` call produces no readings.
 
-**I can't see my script in the list**
-- File name rules: lowercase latin letters, digits, `_`, exactly one `.` before `lua` at the end, up to 47 chars — e.g. `avg_temp.lua`
+**The file is not shown in the list.**
+Check the file name: lowercase latin letters, digits, `_`, a single `.lua` extension, up to 47 characters, e.g. `avg_temp.lua`.
 
-**An effect lit up and died**
-- A frame error (`on_frame`) turns the effect off. Open the journal from "Test" or the console in System; fix and save — it restarts by itself
+**An effect terminates on its own.**
+An error in a frame (`on_frame`) disables the effect. Study the journal via "Test" or the details on the "System" tab; after the file is fixed and saved the effect resumes automatically.
 
 ## MQTT
 
-**The status dot says "no broker connection"**
-- Check the address format: `mqtt://192.168.1.10:1883` (a port is required; use `ssl://` for TLS brokers)
-- The broker should be on the same network as the device
-- Look at the System tab: the "Lua" field and the MQTT status
+**The indicator shows no broker connection.**
+Check the address format: `mqtt://192.168.1.10:1883` (a port is required; use `ssl://` for TLS). The broker must be reachable in the same network. Diagnostics — the "System" tab: the Lua and MQTT fields.
 
-**It publishes, but Home Assistant shows nothing**
-- Make sure HA's MQTT integration points to the same broker (same host, port, login/password)
-- Subscribe yourself: the broker's log shows what actually arrives
+**Publishing works, but Home Assistant shows nothing.**
+Make sure HA's MQTT integration points to the same broker (address, port, credentials). Check the broker's log for arriving messages.
 
 ## Updates and storage
 
-**After an OTA update the version did not change**
-- Upload the `ota_*.bin` for your board (not `marged`, which is USB-only)
+**The version did not change after an OTA update.**
+Use the `ota_*.bin` file matching your board; `marged_*.bin` files are for USB flashing only.
 
-**An over-the-air update failed**
-- Just flash `marged_*.bin` over USB and start over
+**An OTA update was interrupted.**
+Flash `marged_*.bin` over USB and repeat the update.
 
-**It rebooted and settings are gone**
-- Settings are stored automatically; they can disappear only with a partition table change
-- Always keep a backup (Export) from the System tab
+**Settings disappeared after a reboot.**
+Settings are saved automatically; a loss is possible only with a partition-table change. It is recommended to maintain a backup (Export) from the "System" tab.
 
 ## FAQ
 
-**How many sensors can I plug in?**
-I2C — one bus holds many (practically ~8–10 devices with distinct addresses); DS18B20 — dozens per wire. It's your wiring that matters more.
+**How many sensors can be connected?**
+The I2C bus allows many devices (practically up to 8–10 with distinct addresses); DS18B20 — dozens on one line. The limits are defined by wiring quality and power.
 
-**How many LEDs in a strip?**
-Up to 512 WS2812 — 8×8, 16×32 matrices and so on; one plain LED output.
+**How many LEDs are supported?**
+Up to 512 WS2812 (8×8, 16×32 matrices and similar); one plain-LED output.
 
-**What if the power goes off?**
-Nothing breaks. Settings and scripts are saved. Readings resume from power-up.
+**What happens on a power cut?**
+Settings and scripts are preserved; readings start accumulating from power-up.
 
-**Can I add a driver for an exotic sensor?**
-A script can read any pin and turn its number into a value ([[en/Lua-Script-Examples|example #3]]). For out-of-list I2C sensors — [[en/For-Advanced|developers' page]].
+**Can a sensor that is not in the list be connected?**
+A script can read any pin and convert its values ([[en/Lua-Script-Examples|example No. 3]]). For I2C sensors outside the list a custom component is required — see [[en/For-Advanced|Advanced Topics]].
 
-➡ ⬅ [[en/MQTT|Back: MQTT]] · ➡ [[en/For-Advanced|Next: For the advanced]]
+---
+**Back:** [[en/MQTT|MQTT]] · **Next:** [[en/For-Advanced|Advanced Topics]]

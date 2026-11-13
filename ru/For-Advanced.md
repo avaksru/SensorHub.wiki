@@ -1,70 +1,71 @@
 # Для продвинутых
 
-> [[ru/Home|🇷🇺 Русский]] · [[en/For-Advanced|🇬🇧 English]]
+> [[ru/For-Advanced|🇷🇺 Русский]] · [[en/For-Advanced|🇬🇧 English]]
 
-Короткая страница для любопытных: что внутри, как собрать прошивку самому, какие есть REST API. Пользователю это знать не нужно — но пригодится, если захочется расширить.
+Краткая справка по внутреннему устройству, сборке из исходников и REST API. Для обычного использования сведения не требуются.
 
-## Из чего состоит прошивка
+## Состав прошивки
 
-Прошивка — ESP-IDF 6.1 на C++, собранная из ~30 компонентов (каждый в `components/` исходников):
+Прошивка построена на ESP-IDF 6.1 (C++) из примерно 30 компонентов (каталог `components/` исходников):
 
-| Компонент | Что делает |
+| Компонент | Назначение |
 |---|---|
-| `sensor_manager`, `sensor_abstraction`, 12 адаптеров | опрос всех датчиков по расписанию, кэш, общий интерфейс |
-| `bus_i2c`, `onewire_shared`, `adc_shared`, `ledc_shared` | шины I2C/1-Wire, АЦП и LEDC-каналы (поделённые между датчиками и скриптами) |
-| `http_api` (+ `web/index.html` в одном файле) | HTTP-сервер с REST API и встраиваемый веб-интерфейс |
-| `wifi_manager`, `time_sync` | Wi-Fi и fallback-точка доступа; SNTP-в время с часовым поясом |
-| `mqtt_manager` | брокер-клиент MQTT (публикует ваши скрипты) |
-| `lua_runtime` | Lua 5.5: скрипты `on_update` / светодиодные анимации `on_frame` |
-| `storage_nvs`, `storage_littlefs`, `config_store`, `virtual_state` | настройки в NVS, скрипты и файлы во LittleFS, резервные копии |
-| `rgb_led`, `web_console`, `app_config`, `gpio_map` | свет WS2812/PWM, зеркалирование лога в браузер, описания полей, безопасный список GPIO |
+| `sensor_manager`, `sensor_abstraction`, 12 адаптеров | опрос датчиков по расписанию, кэш, общий интерфейс |
+| `bus_i2c`, `onewire_shared`, `adc_shared`, `ledc_shared` | шины I2C/1-Wire, общий доступ к АЦП и каналам LEDC |
+| `http_api` (+ одностраничный `web/index.html`) | HTTP-сервер с REST API и встроенным веб-интерфейсом |
+| `wifi_manager`, `time_sync` | Wi-Fi и резервная точка доступа; SNTP-синхронизация с часовым поясом |
+| `mqtt_manager` | клиент MQTT (публикуются сообщения сценариев) |
+| `lua_runtime` | Lua 5.5: сценарии `on_update` и анимации `on_frame` |
+| `storage_nvs`, `storage_littlefs`, `config_store`, `virtual_state` | настройки в NVS, файлы сценариев в LittleFS, резервные копии |
+| `rgb_led`, `web_console`, `app_config`, `gpio_map` | управление WS2812/PWM, трансляция журнала в браузер, описания полей, список безопасных GPIO |
 
-Запуск по порядку (`app_main.cpp`): лог в браузер → файловая система → NVS → виртуальные элементы и часовой пояс → SNTP → Lua → датчики → HTTP API → Wi-Fi → MQTT → опрос.
+Порядок инициализации (`app_main.cpp`): журнал в браузер → файловая система → NVS → виртуальные элементы и часовой пояс → SNTP → Lua → датчики → HTTP API → Wi-Fi → MQTT → опрос.
 
 ## Сборка из исходников
 
-- [ESP-IDF](https://github.com/espressif/esp-idf) **v6.1**; также нужен [esp-iot-solution](https://github.com/espressif/esp-iot-solution) (штатные компоненты `i2c_bus`, `bme280`, `aht20`, `sht3x`, `ntc_driver`; сборки пинятся на коммит `5fbb2597b88f21ec41e952f81292ccd6ae569761`)
+- [ESP-IDF](https://github.com/espressif/esp-idf) **v6.1**; требуется также [esp-iot-solution](https://github.com/espressif/esp-iot-solution) (компоненты `i2c_bus`, `bme280`, `aht20`, `sht3x`, `ntc_driver`; сборки фиксируются на коммите `5fbb2597b88f21ec41e952f81292ccd6ae569761`)
 - Варианты плат различаются файлами:
   - `partitions.csv` (ESP32, 4 МБ, OTA), `partitions_c6_4mb_noota.csv`, `partitions_c6_8mb_ota.csv`
   - `sdkconfig.defaults` + `sdkconfig.c6_4mb_noota` / `sdkconfig.c6_8mb_ota`
 - Локальная сборка (Windows): `.\build_firmware.ps1` или `.\build_firmware.ps1 -Variant esp32c6-8mb-ota`
-- CI: `.github/workflows/firmware.yml` — каждый push собирает все 3 варианта и обновляет [nightly-релиз](https://github.com/avaksru/SensorHub/releases/tag/nightly); релизы номеров — вручную из Actions
+- CI: `.github/workflows/firmware.yml` — каждое обновление собирает три варианта и публикует [nightly-релиз](https://github.com/avaksru/SensorHub/releases/tag/nightly); нумерованные релизы создаются вручную через Actions
 
 ## REST API (кратко)
 
-Сервер отвечает на то же самое устройство, по HTTP. Полный список (сборка регистрирует все эти маршруты):
+Сервер размещается на устройстве и отвечает по HTTP. Перечень маршрутов:
 
-| Маршрут | Метод | Что делает |
+| Маршрут | Метод | Назначение |
 |---|---|---|
-| `/api/telemetry` | GET | свежие показания всех элементов |
-| `/api/config` | GET/POST | конфигурация всех элементов |
-| `/api/sensors/supported` | GET | список поддерживаемых драйверов и типов |
-| `/api/control` | POST | ВКЛ/ВЫКЛ/значение (элементы PIN/SWITCH) |
+| `/api/telemetry` | GET | актуальные показания всех элементов |
+| `/api/config` | GET/POST | конфигурация элементов |
+| `/api/sensors/supported` | GET | перечень поддерживаемых драйверов и типов |
+| `/api/control` | POST | управление (элементы PIN/SWITCH) |
 | `/api/virtual` | GET/POST | значения виртуальных INPUT/SWITCH |
-| `/api/wifi`, `/api/wifi/status` | GET/POST, GET | настройки и статус Wi-Fi |
-| `/api/mqtt`, `/api/mqtt/status` | GET/POST, GET | настройки и статус MQTT |
+| `/api/wifi`, `/api/wifi/status` | GET/POST, GET | настройки и состояние Wi-Fi |
+| `/api/mqtt`, `/api/mqtt/status` | GET/POST, GET | настройки и состояние MQTT |
 | `/api/time` | GET/POST | NTP-сервер и часовой пояс |
-| `/api/scripts` (+ `/?file=`) | GET/POST/DELETE | список/содержимое/запись/удаление скриптов |
-| `/api/scripts/test` | POST | разовый запуск скрипта (результат, журнал) |
-| `/api/effects` (+ `?file=`) | GET/POST/DELETE | то же для анимационных файлов |
-| `/api/rgb/effect` | POST | включить встроенный или Lua-эффект |
+| `/api/scripts` (+ `/?file=`) | GET/POST/DELETE | список, чтение, запись, удаление сценариев |
+| `/api/scripts/test` | POST | разовый запуск сценария (результат, журнал) |
+| `/api/effects` (+ `?file=`) | GET/POST/DELETE | то же для файлов анимаций |
+| `/api/rgb/effect` | POST | включение встроенного или Lua-эффекта |
 | `/api/i2c/scan` | POST | сканирование шины I2C |
-| `/api/system` | GET | CPU/RAM/хранилище/задачи/Lua/аптайм |
-| `/api/ota` | GET/POST | статус/обновление прошивки по воздуху |
-| `/api/backup` | GET/POST | резервная копия настроек и скриптов |
+| `/api/system` | GET | CPU/RAM/хранилище/задачи/Lua/время работы |
+| `/api/ota` | GET/POST | состояние и OTA-обновление прошивки |
+| `/api/backup` | GET/POST | резервная копия настроек и сценариев |
 | `/api/reboot` | POST | перезагрузка |
-| `/api/log`, `/api/log/ws` | GET, WS | снимок журнала / потоковая связь |
+| `/api/log`, `/api/log/ws` | GET, WS | снимок журнала / потоковая передача |
 
-Формат телеметрии: `{"<id>": {"<атрибут>": <число>}, ...}`. Все файлы скриптов живут в `/littlefs/scripts`, элементы-датчики Lua ссылаются на них по имени файла.
+Формат телеметрии: `{"<идентификатор>": {"<атрибут>": <число>}, ...}`. Файлы сценариев хранятся в `/littlefs/scripts`; элементы-сценарии ссылаются на них по имени файла.
 
 ## Полный Lua API
 
-Весь список функций — в «Справочнике» редактора скриптов (вкладка **Скрипты** → Справочник) и на странице [[ru/Lua-Script-Examples|Примеры скриптов]] (шпаргалка в конце). Реализация: `components/lua_runtime/lua_runtime.cpp`.
+Перечень функций приведён в разделе «Справочник» редактора сценариев (вкладка «Скрипты») и в конце страницы [[ru/Lua-Script-Examples|Примеры скриптов]]. Реализация: `components/lua_runtime/lua_runtime.cpp`.
 
-## Исходный код
+## Исходные материалы
 
-- Сами исходники: [github.com/avaksru/SensorHub](https://github.com/avaksru/SensorHub)
-- Вопросы и пожелания: [Issues проекта](https://github.com/avaksru/SensorHub/issues)
+- Исходный код: [github.com/avaksru/SensorHub](https://github.com/avaksru/SensorHub)
+- Вопросы и предложения: [Issues проекта](https://github.com/avaksru/SensorHub/issues)
 - Прошивки: [страница релизов](https://github.com/avaksru/SensorHub/releases)
 
-➡ ⬅ [[ru/Troubleshooting-and-FAQ|Назад: Вопросы и решения]] · [[ru/Home|🏠 К началу]]
+---
+**Назад:** [[ru/Troubleshooting-and-FAQ|Диагностика и вопросы]] · [[ru/Home|К началу]]

@@ -1,50 +1,50 @@
-# SensorHub — a little "smart" box for sensors
+# SensorHub — a sensor data acquisition system
 
 > [[ru/Home|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
 
-**SensorHub** is a small ESP32-based device that gathers readings from sensors (temperature, humidity, pressure, CO₂…), shows them in a simple browser panel, can switch relays and lamps on and off, run your scripts, and send data to smart-home systems over MQTT.
+**SensorHub** is an ESP32-based hardware and software system designed to collect readings from sensors (temperature, humidity, pressure, CO₂ concentration), display them in a web interface, control actuators, run user scripts and transfer data over MQTT to home-control systems.
 
-No programming required — everything is done with clicks in the web panel. And when you want more, little scripts live inside the device and can be written right in the browser (details on the [[en/Lua-Scripts|Lua Scripts]] page).
+No programming is required: all operations are performed in the web interface. When needed, users can create small scripts, edited directly in the browser.
 
-## What it can do
+## Features
 
-- 🌡 Show sensor readings in a neat auto-updating panel
-- 🎛 Add and configure sensors with a few clicks
-- 💡 Control relays, lamps and LED strips with panel buttons
-- 📝 Run your scripts: average two thermometers, switch light by schedule, publish data over MQTT…
-- 🌈 Light WS2812 LED strips (up to 512 LEDs) with built-in and custom effects
-- 📡 Feed Home Assistant and other systems via MQTT
-- 🌐 Work over Wi-Fi, update itself over the air (OTA), keep settings and scripts inside
+- Display of sensor readings in the web interface with automatic refresh
+- Adding and configuring interface elements without firmware changes
+- Control of relays, lighting and LED strips via interface buttons
+- User scripts: computing derived values, schedule- and reading-based automation, MQTT publishing
+- Control of addressable WS2812 LED strips (up to 512 LEDs) with built-in and custom effects
+- Integration with Home Assistant and other systems over MQTT
+- Wi-Fi operation, over-the-air (OTA) updates, settings and scripts stored in the device
 
-## Where to start
+## Recommended reading order
 
-1. [[en/Install-Firmware|Install the firmware]] — put the program into the board in 10 minutes
-2. [[en/First-Start|First start]] — join your Wi-Fi and open the panel
-3. [[en/Web-Interface|Web interface]] — a tour of the panel
-4. [[en/Sensors-Setup|Sensors & elements]] — add sensors, relays, switches
-5. [[en/Lua-Scripts|Lua scripts from zero]] and [[en/Lua-Script-Examples|Script examples]]
-6. [[en/LED-Effects|Lights & effects]] — WS2812 strips: fire, aurora, plasma and your own animations
-7. [[en/MQTT|MQTT]] — connect Home Assistant and friends
-8. [[en/Troubleshooting-and-FAQ|Troubleshooting & FAQ]] — when something goes differently
+1. [[en/Install-Firmware|Install the Firmware]] — a one-time write of the program to the board over USB
+2. [[en/First-Start|First Start]] — joining the device to your Wi-Fi network
+3. [[en/Web-Interface|Web Interface]] — an overview of the control panel
+4. [[en/Sensors-Setup|Sensors and Elements]] — wiring sensors and actuators
+5. [[en/Lua-Scripts|Lua Scripting Basics]] and [[en/Lua-Script-Examples|Script Examples]]
+6. [[en/LED-Effects|Lights and Effects]] — controlling LED strips
+7. [[en/MQTT|MQTT]] — integration with home systems
+8. [[en/Troubleshooting-and-FAQ|Troubleshooting and FAQ]] — solutions to common problems
 
-## A tiny glossary
+## Glossary
 
-| Word | Plain meaning |
+| Term | Meaning |
 |---|---|
-| **Firmware** | The device program. "Installing firmware" = "writing the program into the board" |
-| **Panel / web interface** | The browser page you control everything from |
-| **Element** | One card in the panel: "living-room temperature", "bedroom lamp"… |
-| **Script** | A small recipe-like program, written in the browser, stored in the device |
-| **MQTT** | A radio-mail for smart homes: the device drops letters into inboxes, Home Assistant reads them |
-| **OTA** | Firmware updates "over the air", with no cable |
+| Firmware | The device program; "installing firmware" means writing the program into the board memory |
+| Web interface | The control page in a browser |
+| Element | One card in the interface — readings or controls for a single sensor or device |
+| Script | A small user program, stored in the device and edited in the browser |
+| MQTT | A messaging protocol widely used in smart-home systems |
+| OTA | Firmware update over the network, without a cable |
 
-## Where to get the firmware
+## Obtaining the firmware
 
-Ready firmware lives on GitHub: the [releases page](https://github.com/avaksru/SensorHub/releases). The freshest build is the "Nightly release" (**nightly**, refreshed automatically). Which file to take and how to flash — at the start of the [[en/Install-Firmware|installation guide]].
+Ready firmware files are published on the [releases page](https://github.com/avaksru/SensorHub/releases). The freshest build is under **Nightly** and is refreshed automatically. File selection and the installation procedure are described in the [[en/Install-Firmware|installation guide]].
 
-## Technical bits
+## Technical information
 
-Curious what's inside, how to build firmware yourself, or what REST API the device has — see [[en/For-Advanced|the advanced page]].
+Details on the internal design, building from sources and the REST API are given on the [[en/For-Advanced|Advanced Topics]] page.
 
 ---
-🏠 → ➡ [[en/Install-Firmware|Next: Install the firmware]]
+**Back:** [[Home|Landing page]] · **Next:** [[en/Install-Firmware|Install the Firmware]]

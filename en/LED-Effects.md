@@ -1,17 +1,15 @@
-# Lights & effects
+# Lights and Effects
 
-> [[ru/LED-Effects|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/LED-Effects|🇷🇺 Русский]] · [[en/LED-Effects|🇬🇧 English]]
 
-SensorHub can drive two kinds of LEDs:
+The device supports two LED types:
 
-- **A plain three-colour LED** — 3 wires on the R, G, B pins (the `pwm` mode);
-- **An addressable WS2812 strip (NeoPixel)** — one data wire, every LED has its own colour, up to **512 LEDs**, matrices supported (e.g. 8×8) (the `ws2812` mode).
+- A plain three-colour LED — three signal pins R, G, B (the `pwm` mode);
+- An addressable WS2812 strip (NeoPixel) — one data wire, individual control of each LED, up to **512 units**, matrices supported (the `ws2812` mode).
 
-You do not configure it in a menu — a tiny setup script `rgb_setup{...}` does it. Handy: your light configuration lives in your script.
+The configuration is set by a `rgb_setup{...}` script — the settings remain in the user's file.
 
----
-
-## Step 1. Tell it what LEDs you have
+## Step 1. Describing the LEDs
 
 A plain LED on pins 10, 11, 14 (R, G, B):
 
@@ -20,62 +18,62 @@ A plain LED on pins 10, 11, 14 (R, G, B):
 rgb_setup{ mode='pwm', r=10, g=11, b=14, gamma=true }
 ```
 
-A WS2812 strip: 10 LEDs on pin 8:
+A WS2812 strip: ten LEDs on pin 8:
 
 ```lua
 -- light.lua
 rgb_setup{ mode='ws2812', pin=8, count=10, gamma=true }
 ```
 
-An 8×8 matrix on pin 8 (snake layout — how strips usually wind):
+An 8×8 matrix on pin 8 (the "snake" layout):
 
 ```lua
 rgb_setup{ mode='ws2812', pin=8, cols=8, rows=8, layout='snake', gamma=true }
 ```
 
-Extra keys for the same call: `brightness=0..100`, `color='#ff8800'` (or `color={r=255,g=136,b=0}`), `effect='rainbow'` (see below), `power=true|false`, for PWM LEDs `invert=true` for common-anode wiring; for matrices — `flipx=true/flipy=true` to mirror.
+Additional keys of the same call: `brightness=0..100`, `color='#ff8800'` (or `color={r=255,g=136,b=0}`), `effect='rainbow'`, `power=true|false`; for PWM LEDs in common-anode circuits — `invert=true`; for matrices — `flipx=true/flipy=true` (mirroring).
 
-💡 *Where should this script live? Create `light.lua` with `rgb_setup{...}` and add a `lua`/`SCRIPT` element with a long period (60 s) — the setup applies on the first run. Or place `rgb_setup{...}` inside the first frame ("hybrid" below).*
+**Recommendation.** Save the `rgb_setup{...}` call in a `light.lua` file and add a Driver `lua` / `SCRIPT` element with a long period (60 s) — the configuration applies on the first run; or place `rgb_setup{...}` in the first frame of an animation script (the "hybrid" below).
 
 ## Step 2. Built-in effects
 
-| Name | What it shows |
+| Name | Description |
 |---|---|
-| `none` | just a colour |
-| `blink` | blink |
-| `breathe` | a calm "breathing" |
-| `rainbow` | all colours flowing |
+| `none` | a static colour |
+| `blink` | blinking |
+| `breathe` | a smooth "breathing" |
+| `rainbow` | flowing colours |
 | `chase` | a running wave |
-| `fadein` / `fadeout` | one smooth on / off over the given time |
+| `fadein` / `fadeout` | one smooth on/off transition over the given time |
 
-How to drive:
+Control:
 
-1. A plain colour: `rgb_set(255, 100, 0)` or `rgb_hex('#ff6400')` or `rgb_hsv(300, 0.8, 1)`
+1. A colour: `rgb_set(255, 100, 0)`, `rgb_hex('#ff6400')` or `rgb_hsv(300, 0.8, 1)`
 2. An effect: `rgb_effect('rainbow', 5000)` — a 5 s period
-3. Smoothly light up: `rgb_effect('fadein', 2000)` (2 s from zero to full brightness)
-4. Cut the power to LEDs: `rgb_power(0)`; back: `rgb_power(1)`
+3. A smooth turn-on: `rgb_effect('fadein', 2000)`
+4. Cutting the output entirely: `rgb_power(0)`; restoring: `rgb_power(1)`
 5. Overall brightness: `rgb_brightness(30)` (30 %)
 
 ```lua
--- light.lua: the strip blinks red, 40 % bright
+-- light.lua: the strip blinks red at 40 % brightness
 rgb_setup{ mode='ws2812', pin=8, count=10, gamma=true, effect='blink', period=600 }
 rgb_brightness(40)
 ```
 
-## Step 3. Your own animations — `on_frame(fx)`
+## Step 3. Custom animations — `on_frame(fx)`
 
-Add an `on_frame(fx)` function to a script file — it paints frames: `fx.px(x, y, r, g, b)` paints a pixel, `fx.clear(r, g, b)` paints the whole strip. It is called 10–30 times per second.
+The `on_frame(fx)` function renders frames: `fx.px(x, y, r, g, b)` sets a pixel's colour, `fx.clear(r, g, b)` — the whole strip. It is called at 10–30 Hz.
 
-**A red pulse:**
+A red pulse:
 
 ```lua
 function on_frame(fx)
-  local v = 128 + 127 * math.sin(fx.t / 700)   -- 1..255, a smooth wave
+  local v = 128 + 127 * math.sin(fx.t / 700)   -- 1..255
   fx.clear(v, 0, 0)
 end
 ```
 
-**A rainbow across the strip (HSV):**
+A rainbow along the strip (HSV):
 
 ```lua
 function on_frame(fx)
@@ -86,7 +84,7 @@ function on_frame(fx)
 end
 ```
 
-**A hybrid** (setup + animation in one file):
+A hybrid (configuration and animation in one file):
 
 ```lua
 function on_frame(fx)
@@ -97,25 +95,26 @@ function on_frame(fx)
 end
 ```
 
-## Step 4. Turn an effect on
+## Step 4. Enabling an effect
 
-- In the "Scripts" editor open the file with `on_frame` and press **▶ Enable** — the strip lives by your script. Press again to change the effect.
+- In the "Scripts" editor open the file with `on_frame` and press **▶ Enable**; pressing it again changes the effect;
 - From another script: `rgb_effect('fx:blink.lua')` — the effect from `blink.lua`.
 
-Ready templates when creating a file: **🔥 fire**, **🌌 aurora**, **✨ plasma** — press a template button and get a beautiful animation at once.
+When creating a file, templates **🔥 fire**, **🌌 aurora**, **✨ plasma** are available — ready animations for the strip.
 
-## The `fx` primitives — a cheat sheet
+## The `fx` primitives
 
-| Expression | Meaning |
+| Expression | Purpose |
 |---|---|
-| `fx.px(x, y, r, g, b)` / `fx.set(i, r, g, b)` | paint a pixel (matrices) / LED # |
-| `fx.px_hsv(x, y, h, s, v)` / `fx.set_hsv(i, h, s, v)` | same by HSV (h 0..360) |
-| `fx.clear(r, g, b)` | fill everything |
-| `fx.noise2(x, y, t)` | fast noise 0..255 — clouds and waves come from it |
-| `fx.setpal{'#000', '#fff', ...}`, `fx.pxg(x, y, t)`, `r, g, b = fx.grad(t)` | a palette up to 8 colours and gradient fills |
-| `fx.heat(i)` / `fx.heat_set(i, v)` | a "heat" buffer — for flame simulations |
+| `fx.px(x, y, r, g, b)` / `fx.set(i, r, g, b)` | pixel colour (matrix) / LED with index i |
+| `fx.px_hsv(x, y, h, s, v)` / `fx.set_hsv(i, h, s, v)` | the same by HSV (h 0..360) |
+| `fx.clear(r, g, b)` | filling the whole strip |
+| `fx.noise2(x, y, t)` | fast noise 0..255 — the basis of wave-like effects |
+| `fx.setpal{...}`, `fx.pxg(x, y, t)`, `r, g, b = fx.grad(t)` | a palette of up to 8 colours, gradient fills |
+| `fx.heat(i)` / `fx.heat_set(i, v)` | a "heat" buffer — flame simulation |
 | `fx.t`, `fx.frame`, `fx.cols`, `fx.rows`, `fx.count` | ms since start, frame number, dimensions |
 
-⚠️ *Every `on_frame` lives ~30 ms — do not put heavy loops over all 512 pixels with heavy math inside. A frame error turns the effect off; fix and save the file — it restarts on its own.*
+**Important.** A single frame is limited to ~30 ms — avoid heavy computations across all pixels. An error in a frame disables the effect; after the file is corrected and saved, the effect resumes automatically.
 
-➡ ⬅ [[en/Lua-Script-Examples|Back: Script examples]] · ➡ [[en/MQTT|Next: MQTT]]
+---
+**Back:** [[en/Lua-Script-Examples|Script Examples]] · **Next:** [[en/MQTT|MQTT]]

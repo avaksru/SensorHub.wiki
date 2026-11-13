@@ -1,69 +1,70 @@
-# Web interface
+# Web Interface
 
-> [[ru/Web-Interface|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/Web-Interface|🇷🇺 Русский]] · [[en/Web-Interface|🇬🇧 English]]
 
-The control panel is one page with four tabs: **Sensors · Scripts · Connection · System**.
-
----
+The control panel consists of four tabs: **Sensors · Scripts · Connection · System**.
 
 ## The "Sensors" tab
 
-All your **elements** live here — cards with readings and buttons.
+All **elements** are placed here — cards with readings and controls.
 
-What a card offers:
-- readings (temperature, humidity, …) — refreshing automatically;
-- manual **ON/OFF** buttons — for output elements (relay, lamp);
-- **↗ test** — poll this sensor once, right now;
-- element settings (clicking a card opens its form);
-- **⇑** — the display order of attributes.
+Card elements:
 
-A card can be **hidden** — the element leaves the list but keeps working for scripts and MQTT.
+- sensor readings with automatic refresh;
+- **ON/OFF** buttons — for output elements (relays, lighting);
+- **↗ test** — a single poll of the sensor;
+- the element's settings form (opened by clicking the card);
+- the **⇑** button — the display order of readings.
 
-### Example: adding your first sensor (BME280)
+An element may be hidden from the list — its polling and availability to scripts and MQTT are preserved.
 
-1. Wire the sensor (if you haven't yet):
-   - sensor `VIN/3.3V` → board `3.3V`
-   - `GND` → `GND`
-   - `SDA` → board pin `21`
-   - `SCL` → board pin `22`
-2. **Sensors** tab → **＋ Add sensor**
-3. Fill in:
-   - **Driver** → `I2C sensor (esp_iot)`
-   - **Type** → `BME280`
-   - **ID** → `bme1` (made-up: latin letters and digits, no spaces)
-   - **Poll period** → `5000` ms (read every 5 seconds; the value in ms is a period)
-   - The rest (address `0x76`, bus `I2C_0`, pins 21/22) — normally left as is
-4. **✔ Save**
-5. In a few seconds the card shows temperature, humidity and pressure
+### Example: adding a BME280 sensor
 
-💡 *Do not know your I2C sensor address? The Sensors tab has a **🔎 scan** button — it lists addresses found on the bus.*
+1. Wire the sensor to the board:
+   - sensor `VIN/3.3V` to board `3.3V`
+   - `GND` to `GND`
+   - `SDA` to board pin `21`
+   - `SCL` to board pin `22`
+2. Open the **Sensors** tab → **＋ Add sensor**
+3. Fill in the form:
+   - **Driver** — `I2C sensor (esp_iot)`
+   - **Type** — `BME280`
+   - **ID** — `bme1` (latin letters and digits, no spaces)
+   - **Poll period** — `5000` ms
+   - The remaining fields (address `0x76`, bus `I2C_0`, pins 21/22) — default values
+4. Press **✔ Save**
+5. Within several seconds the card will display temperature, humidity and pressure
+
+**Note.** The sensor's I2C bus address is determined with the **🔎 scan** button, which lists addresses detected on the bus.
 
 ## The "Scripts" tab
 
-An editor for small programs right in the browser:
+The script editor running in the browser:
 
-- on the left the list of script files; **＋ Lua file** creates a new one
-- a big text editor with buttons: **Save**, **Test** (run once and see the result + log), **▶ Enable** (for light animations), **Delete**
-- templates **🔥 fire / 🌌 aurora / ✨ plasma** — ready-made strip effects
-- at the bottom **Reference** — a short description of every function available in scripts ("Script API" / "fx primitives" sub-tabs)
+- on the left — the list of script files; **＋ Lua file** creates a new one;
+- a text editor with the buttons **Save**, **Test** (a single run with result and journal output), **▶ Enable** (for animations), **Delete**;
+- templates **🔥 fire / 🌌 aurora / ✨ plasma** — ready strip effects;
+- the **Reference** section — a description of the available functions ("Script API" / "fx primitives").
 
-Get acquainted: [[en/Lua-Scripts|Lua scripts from zero]] — and a gallery of recipes: [[en/Lua-Script-Examples|Script examples]].
+Details: [[en/Lua-Scripts|Lua Scripting Basics]]; collected recipes: [[en/Lua-Script-Examples|Script Examples]].
 
 ## The "Connection" tab
 
-- **Wi-Fi** — the network name, the password and the backup AP switch (see [[en/First-Start]])
-- **MQTT** — broker address, login/password, topic prefix, switch (see [[en/MQTT|MQTT]])
-- **Time** — NTP server and the time zone
+- **Wi-Fi** — the network name and password, the backup access-point mode;
+- **MQTT** — the broker address, credentials, topic prefix ([[en/MQTT|MQTT]]);
+- **Time** — the NTP server, the time zone.
 
 ## The "System" tab
 
-- **Monitoring**: CPU load, free RAM, storage usage, uptime, task list, Lua status
-- **Firmware update (OTA)** — update from the panel with an `ota_*.bin` file
-- **Current firmware** — version and details
-- **Backup** — **Export** downloads a file with all settings and scripts; **Import** restores them on the device
-  ⚠️ *Wi-Fi and MQTT passwords are not stored in the backup — you re-enter them when moving to a new device.*
-- **Reboot**
+- **Monitoring**: CPU load, RAM, storage usage, uptime, the task list, the Lua state;
+- **Firmware update (OTA)** — an update with an `ota_*.bin` file;
+- **Current firmware** — version and build details;
+- **Backup** — **Export** saves the settings and all scripts to a file; **Import** restores them on the device;
+- **Reboot**.
 
-💡 *Tip: after configuring, press Export — it is a "photo" of your settings and scripts, safe for after any firmware update.*
+**Important.** Wi-Fi and MQTT passwords are not included in the backup — they must be entered again when moving to another device.
 
-➡ ⬅ [[en/First-Start|Back: First start]] · ➡ [[en/Sensors-Setup|Next: Sensors & elements]]
+**Recommendation.** After completing the setup perform an export — the file allows restoring the configuration after any re-flashing.
+
+---
+**Back:** [[en/First-Start|First Start]] · **Next:** [[en/Sensors-Setup|Sensors and Elements]]

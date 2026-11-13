@@ -1,95 +1,92 @@
-# Lua scripts from zero
+# Lua Scripting Basics
 
-> [[ru/Lua-Scripts|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/Lua-Scripts|🇷🇺 Русский]] · [[en/Lua-Scripts|🇬🇧 English]]
 
-Scripts are tiny programs living inside the device. You write them right in the browser, in **Lua** — a very simple language, close to plain "if this, do that" instructions.
+Scripts are small user programs stored in the device and edited in the browser. The language is **Lua**.
 
-**Why you want them:**
+## Purpose of scripts
 
-- compute a new value from existing ones (average of two thermometers, unit conversion, smoothing jitter);
-- automation: switch a relay by time, by readings, by a door contact;
-- publish data over MQTT, write into panel toggles, light LEDs.
+- Computing derived values from sensor readings: averages, unit conversions, filtering;
+- Automation: driving relays by schedule, by readings and by signals;
+- Publishing data over MQTT, writing virtual-element values, controlling lighting.
 
----
+## Key concepts
 
-## The main words
-
-| Word | Meaning |
+| Concept | Purpose |
 |---|---|
-| **Script file** | a `name.lua` file stored in the device |
-| **`on_update()`** | the main function, called on schedule (the element's "poll period") |
-| **`sensors`** | a table with the latest readings of every element: `sensors.bme1.temperature` |
-| **`state`** | the script's memory: what you put here survives until the next call and beyond |
-| **`return {…}`** | what the script returns becomes its readings in the panel: `{ value = 21.5 }` |
+| Script file | a `name.lua` file stored in the device |
+| `on_update()` | the script's main function; called on the element's schedule |
+| `sensors` | a table of the latest readings of all elements: `sensors.bme1.temperature` |
+| `state` | the script's storage table; values persist between calls |
+| return value | a table `{ attribute = number }`; displayed in the panel as the element's reading |
 
-## How it works, plainly
+## Operating principle
 
-Every 5 seconds (or whatever you configure) the device wakes your script, puts the latest readings of all sensors in front of it (`sensors`) and asks: "so, what do we compute?". The script hands back a number (or a small table of numbers) — it shows up as the element's reading and is available to all other scripts.
+At the configured interval (the element's poll period) the device calls `on_update()`, passing the latest readings of all sensors in the `sensors` table. The returned number (or table of numbers) appears as the element's reading on the "Sensors" tab and is available to other scripts.
 
-Scripts can act as well: drive pins (`gpio_write`), publish to MQTT (`mqtt_publish`), write virtual elements (`virtual_set`), light LEDs (`rgb_*`), read time (`time`, `date_str`).
+Besides computing, a script can perform actions: drive pins (`gpio_write`), publish MQTT messages (`mqtt_publish`), write virtual elements (`virtual_set`), control lighting (`rgb_*`), read time (`time`, `date_str`).
 
-## Your first script — "Hello"
+## Your first script
 
 **Step 1.** Open the **Scripts** tab.
 
-**Step 2.** Press **＋ Lua file**, name it `hello.lua` (lowercase latin letters, digits and `_`, ends with `.lua`).
+**Step 2.** Press **＋ Lua file** and name it `hello.lua` (lowercase latin letters, digits, `_`; the `.lua` extension).
 
 **Step 3.** Paste:
 
 ```lua
--- My first script
-log("Hello from a script! Booted ", time_ms(), " ms ago")
+-- The first script
+log("The script is running; ", time_ms(), " ms since start")
 ```
 
 **Step 4.** Press **Save**.
 
-**Step 5.** Press **Test** — a result window appears: `ok: true` and a journal line "Hello from a script! …". 🎉
+**Step 5.** Press **Test**. The result window shows `ok: true` and a journal line with the script's message.
 
 ## Your first sensor script
 
-Now a script that returns a number (and therefore appears in the panel):
-
-**Step 1.** **＋ Lua file** → name `demo.lua` → paste:
+**Step 1.** **＋ Lua file** → the name `demo.lua` → paste:
 
 ```lua
--- A sensor script: returns an arbitrary 0..100 value
+-- A sensor script: returns a 0..100 value
 function on_update()
   return math.random() * 100
 end
 ```
 
-**Step 2.** **Save** → **Test**: the window shows `"result": {"value": 47.83}` — your number.
+**Step 2.** **Save** → **Test**: the window shows a result such as `"value": 47.83`.
 
 **Step 3.** Bind the script to an element so it runs on schedule:
 
 - the **Sensors** tab → **＋ Add sensor**
-- **Driver** → `lua`, **Type** → `SCRIPT`
-- **ID** → `demo1`, **Script file** → `demo.lua`
-- **Poll period** → `1000` (once a second)
+- **Driver** — `lua`, **Type** — `SCRIPT`
+- **ID** — `demo1`, **Script file** — `demo.lua`
+- **Poll period** — `1000` ms
 - **✔ Save**
 
-Now the `demo1` card shows a fresh number every second.
+The `demo1` card will display a refreshing value every second.
 
-## Rules and limits (so nothing surprises you)
+## Limitations and rules
 
-| Rule | Numbers |
+| Parameter | Value |
 |---|---|
 | Minimum run period | 250 ms |
-| How long a script may think | up to 250 ms — then a watchdog stops it |
-| `sleep_ms()` slowdowns | max 1000 ms, and it slows down **other** scripts too |
-| What an error does | nothing bad: an error label appears in the list, the system keeps running |
-| File name rules | latin letters, digits, `_`, up to 47 chars + `.lua` |
-| Script file size | up to 60 KB |
-| Text readings | readings are numbers always; text — via `virtual_get(id)` |
+| Maximum duration of one call | 250 ms (then the watchdog stops it) |
+| `sleep_ms()` pause | up to 1000 ms; it also slows other scripts |
+| Error handling | an error is recorded in the script list; the system keeps running |
+| File name | latin letters, digits, `_`, up to 47 characters + `.lua` |
+| File size | up to 60 KB |
+| Reading value types | numbers only; text is available via `virtual_get(id)` |
 
-💡 *Live help is on the device itself: the editor has a "Reference" section — the same facts as on this page, always at hand.*
+**Note.** A brief function reference is available in the device interface: the "Scripts" tab → "Reference".
 
-## Where to find errors
+## Diagnostics
 
-- the **Test** button — shows the error text and the `log(...)` journal
-- the script list — marks files with errors
-- the **System** tab — the "Lua" status
+- The **Test** button shows the error text and the `log(...)` journal;
+- Files with errors are marked in the script list;
+- The **System** tab reflects the Lua state.
 
-Ready recipes: [[en/Lua-Script-Examples|Script examples]] — "average thermometers", "light by schedule" etc. About LED animations — [[en/LED-Effects|Lights & effects]].
+Ready solutions: [[en/Lua-Script-Examples|Script Examples]]. Lighting control: [[en/LED-Effects|Lights and Effects]].
 
-➡ ⬅ [[en/Sensors-Setup|Back: Sensors & elements]] · ➡ [[en/Lua-Script-Examples|Next: Script examples]]
+---
+**Back:** [[en/Sensors-Setup|Sensors and Elements]] · **Next:** [[en/Lua-Script-Examples|Script Examples]]

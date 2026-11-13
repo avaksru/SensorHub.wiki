@@ -1,80 +1,83 @@
-# Sensors & elements
+# Sensors and Elements
 
-> [[ru/Sensors-Setup|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/Sensors-Setup|🇷🇺 Русский]] · [[en/Sensors-Setup|🇬🇧 English]]
 
-## Sensors (read only)
+## Sensors
 
-Every sensor is one card in the panel. Sensors come "with their own wire" — via the **I2C** bus (4 wires: power, ground, data SDA/SCL; many sensors can share one bus), via **1-Wire** (typically DS18B20: many thermometers on a single wire) or on a single pin.
+Each sensor is represented by one card in the panel. Connection is made via the **I2C** bus (power, ground, data lines SDA and SCL; several sensors may share one bus), via **1-Wire** (several thermometers on one line) or through a single pin.
 
-| What to plug | Type in the form | What it shows |
+| Device | Type in the form | Readings |
 |---|---|---|
 | BME280 (I2C) | `esp_iot` / `BME280` | temperature, humidity, pressure |
 | AHT20 (I2C) | `esp_iot` / `AHT20` | temperature, humidity |
 | SHT3x / SHT4x (I2C) | `esp_iot` / `SHT3x`·`SHT4x` | temperature, humidity |
 | SCD40 / SCD41 (I2C) | `esp_iot` / `SCD40`·`SCD41` | CO₂ (ppm), humidity, temperature |
 | NTC thermistor + resistor (pin) | `esp_iot` / `NTC` | temperature |
-| Chip's own thermometer | `builtin` / `ESP_TEMP` | chip temperature |
-| Any module on a pin | `builtin` / `ADC` | a raw 0..4095 number |
-| DS18B20 (1-Wire) | `onewire` / `DS18B20` | temperature (several on one wire) |
-| Your script | `lua` / `SCRIPT` | whatever the script returns |
+| Built-in chip sensor | `builtin` / `ESP_TEMP` | chip temperature |
+| A module on a pin | `builtin` / `ADC` | a raw 0..4095 value |
+| DS18B20 (1-Wire) | `onewire` / `DS18B20` | temperature (several on one bus) |
+| User script | `lua` / `SCRIPT` | the values returned by the script |
 
-### Example: DS18B20 (one-wire thermometer)
+### Example: DS18B20
 
-1. Wire it: `VCC` → `3.3V`, `GND` → `GND`, `DATA` → any pin, e.g. `GPIO 4`; add a **4.7 kΩ** resistor between `DATA` and `3.3V`
+1. Wire it: `VCC` to `3.3V`, `GND` to `GND`, `DATA` to the selected pin (e.g. `GPIO 4`); a **4.7 kΩ** resistor between `DATA` and `3.3V`
 2. **＋ Add sensor** → Driver `onewire`, Type `DS18B20`, GPIO `4`, ID `ds_room`
-3. **✔ Save**
+3. Press **✔ Save**
 
-💡 *Several DS18B20 on one wire: by default the first found is used (index `0`). You may enter the individual **ROM address** (16 hex digits, visible in the journal) so each element reads its own sensor.*
+**Note.** With several DS18B20 sensors the first detected one is used by default (index `0`). To select an individual sensor enter its **ROM address** (16 hexadecimal characters).
 
-### Example: an NTC thermistor (temperature from resistors)
+### Example: an NTC thermistor
 
-An NTC is a resistor whose resistance drops as it warms up. It goes into a divider with a second ballast resistor (usually 10 kΩ); the midpoint goes to an ADC pin.
+An NTC thermistor is wired into a resistive divider with a second (ballast) resistor; the midpoint is connected to an ADC pin.
 
-1. Wire the divider to a pin, e.g. `GPIO 5`
+1. Wire the divider to a pin (e.g. `GPIO 5`)
 2. **＋ Add sensor** → Driver `esp_iot`, Type `NTC`, GPIO `5`
-3. Enter your thermistor's parameters in plain words:
-   - **Circuit**: `1` = NTC on the power side, `2` = NTC to ground (whichever matches your wiring)
-   - **R25** — the thermistor's nominal resistance at 25 °C (usually `10000` = 10 kΩ)
-   - **Beta** — from the datasheet, often `3950`
-   - **Ballast resistor** — the second resistor's value (usually `10000`)
-4. **✔ Save**
+3. Enter the parameters from the thermistor specification:
+   - **Circuit**: `1` — NTC on the power side, `2` — NTC on the ground side;
+   - **R25** — nominal resistance at 25 °C (usually `10000`);
+   - **Beta** — the coefficient from the specification (usually `3950`);
+   - **Ballast resistor** — the second resistor's resistance (usually `10000`)
+4. Press **✔ Save**
 
-## Output elements (switch things on/off)
+## Output elements
 
-| Type | What it does |
+| Type | Purpose |
 |---|---|
-| `builtin` / `PIN` | drives the chosen pin 1 / 0 — plug in a relay module, a fan, a light |
-| `builtin` / `GPIO_IN` | reads the pin's input: a button, a door reed switch, a motion relay contact |
+| `builtin` / `PIN` | driving a pin (1/0) — connection of a relay module, a fan, lighting |
+| `builtin` / `GPIO_IN` | reading an input — a button, a door reed switch, a contact output of a motion sensor |
 
 ### Example: a relay on GPIO 6
 
-1. Wire the relay module: `VCC` → `5V`, `GND` → `GND`, `IN` → `GPIO 6`
+1. Wire the relay module: `VCC` to `5V`, `GND` to `GND`, `IN` to `GPIO 6`
 2. **＋ Add sensor** → Driver `builtin`, Type `PIN`, GPIO `6`, ID `lamp1`
-3. If the relay works backwards (a very common case: it is ON when the pin is low) — enable **Invert**
-4. **✔ Save** — the card gets **ON / OFF** buttons
+3. If the relay activates at a low signal level (a common circuit) — enable **Invert**
+4. Press **✔ Save** — the card receives **ON / OFF** buttons
 
-### Example: a door reed switch on GPIO 7
+### Example: a reed switch on GPIO 7
 
 1. Wire the reed switch between `GPIO 7` and `GND`
 2. **＋ Add** → `builtin` / `GPIO_IN`, GPIO `7`
-3. **Input mode**: `Pull-up` (door closed → the contact shorts the pin to 0); **Active level**: the level that means "on" for you; **Debounce**: `50` ms
-4. **✔ Save**
+3. **Input mode**: pull-up; **Active level**: your level meaning "on"; **Debounce**: `50` ms
+4. Press **✔ Save**
 
-## Virtual elements (no physics)
+## Virtual elements
 
-- **`INPUT`** — a text/number field: use it for factors, a target temperature, any text. Numbers become available to scripts as numbers
-- **`SWITCH`** — a toggle in the panel: 1/0. Perfect as the "master allow" switch for a script
+Intended for scripts and manual value entry:
 
-Both have a **Keep state** checkbox — the value is stored and survives a reboot (it is only written while the checkbox is on).
+- **`INPUT`** — an input field (a number or text): a factor, a target temperature etc.; numeric values are available to scripts as numbers;
+- **`SWITCH`** — a software toggle in the panel (value `1`/`0`).
 
-💡 *A virtual SWITCH makes a great "Automation enabled" flag: the script drives the light only when the switch allows it. Example: [[en/Lua-Script-Examples|Script examples]]*
+Both types provide a **Keep state** checkbox: when enabled, the value is written to non-volatile memory and restored after a reboot.
 
-## Common settings of any element
+**Recommendation.** A `SWITCH` toggle conveniently serves as an automation permission flag: a script controls the lighting only when the toggle is active. An example is given in [[en/Lua-Script-Examples|Script Examples]].
 
-| Parameter | Meaning | Notes |
-|---|---|---|
-| **Poll period** (ms) | how often to read | 5000 is fine; 30000 for CO₂, 200–1000 for buttons/motion |
-| **Hide (show)** | keep the card out of the list | the element keeps being read, for scripts and MQTT |
-| **Attribute order** | what shows first | cosmetic |
+## Common element parameters
 
-➡ ⬅ [[en/Web-Interface|Back: Web interface]] · ➡ [[en/Lua-Scripts|Next: Lua scripts from zero]]
+| Parameter | Purpose |
+|---|---|
+| **Poll period** (ms) | the sensor poll interval; the standard value is 5000, 30000 is acceptable for CO₂, 200–1000 for buttons |
+| **Hide** | keep the card out of the list; polling and publishing continue |
+| **Attribute order** | the display order of readings |
+
+---
+**Back:** [[en/Web-Interface|Web Interface]] · **Next:** [[en/Lua-Scripts|Lua Scripting Basics]]

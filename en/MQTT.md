@@ -1,36 +1,36 @@
 # MQTT
 
-> [[ru/MQTT|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [[ru/MQTT|🇷🇺 Русский]] · [[en/MQTT|🇬🇧 English]]
 
-## What MQTT is, plainly
+## About the protocol
 
-MQTT is a "radio mail" for smart homes:
+MQTT is a messaging protocol built on the publisher–subscriber model:
 
-- there is a **broker** — a small post-office server (the Mosquitto program or a service in Home Assistant, or a cloud). All messages go through it;
-- messages arrive in **topics** — mailbox addresses, e.g. `/sensorhub/kitchen/temp`;
-- devices **publish** (send) messages into topics, and your smart home reads them.
+- Messages are passed through a **broker** — a server (the Mosquitto program, a Home Assistant integration, a cloud service);
+- A **topic** is the message's address, e.g. `/sensorhub/kitchen/temp`;
+- Devices **publish** messages into topics; home systems read them.
 
-SensorHub publishes your messages to the broker over Wi-Fi.
+SensorHub sends your messages to the broker over Wi-Fi.
 
-## Step 1. Get a broker
+## Step 1. Preparing a broker
 
-The one-click way — the **Mosquitto** add-on in Home Assistant, or the Mosquitto program somewhere on your network. If you have a broker already — go to Step 2.
+If no broker exists, install the **Mosquitto** add-on in Home Assistant or the Mosquitto program on a dedicated network node. With an existing broker proceed to Step 2.
 
-## Step 2. Configure the device
+## Step 2. Configuring the device
 
 1. Open the panel → the **Connection** tab → the **MQTT** card
 2. Fill in:
    - **Broker URI** — the broker address, e.g. `mqtt://192.168.1.10:1883`
-   - **User name**, **Password** — if the broker requires them
-   - **Topic prefix** — default `/sensorhub` (see below)
-3. Tick **Enable MQTT**
+   - **User name**, **Password** — if the broker requires authentication
+   - **Topic prefix** — `/sensorhub` by default
+3. Enable the **Enable MQTT** toggle
 4. Press **Save**
 
-The status sits next to the card title: a green dot = connected.
+The connection state is shown by the card title: a green indicator means connected.
 
-## Step 3. Publish data from a script
+## Step 3. Publishing data from a script
 
-Important: the device **publishes nothing on its own** — topics and messages are entirely yours, from scripts. A reporter example (once per period — the whole telemetry as one JSON message):
+**Important.** The device publishes nothing on its own — topics and message formats are defined entirely by your scripts. A reporter example (once per period — the whole telemetry as a single JSON message):
 
 ```lua
 -- mqtt.lua: add a lua/SCRIPT element, File: mqtt.lua, Poll period: 10000
@@ -41,29 +41,29 @@ function on_update()
 end
 ```
 
-For a pinpoint message — recipe #9 on [[en/Lua-Script-Examples|Script examples]].
+An example of publishing a separate value is given in recipe No. 9 on the [[en/Lua-Script-Examples|Script Examples]] page.
 
 ## About topics
 
-- You invent the topics; the prefix from the settings is only a hint, not mandatory
-- A script can take the prefix from the settings so topics change in one place:
+- Topic names are defined by the user; the prefix from settings is a recommendation, not a restriction;
+- To manage topics through a single constant:
 
 ```lua
 local PRE = '/sensorhub'
 mqtt_publish(PRE .. '/kitchen/temp', '21.4')
 ```
 
-- Each device identifies itself to the broker with a unique client name taken from its MAC — no collisions
+- Each device connects to the broker with a unique client id, formed automatically from the MAC address.
 
-## Connecting Home Assistant (the easy way)
+## Home Assistant integration
 
-1. In HA, enable the broker (Mosquitto add-on) and the MQTT integration
-2. In SensorHub set `mqtt://<HA-host>:1883` with the HA login/password
+1. In Home Assistant enable the broker (the Mosquitto add-on) and the MQTT integration
+2. In SensorHub set `mqtt://<HA-server>:1883` and the Home Assistant credentials
 3. Add the reporter script (Step 3)
-4. In HA: Settings → Devices & services → "Add integration" → MQTT → configure manually — an "MQTT sensor":
+4. In Home Assistant: Settings → Devices & services → "Add integration" → MQTT → configure an MQTT sensor manually:
 
 ```yaml
-# configuration.yaml: the value comes from the topic
+# configuration.yaml: the value is read from the topic
 mqtt:
   sensor:
     - name: "Kitchen temperature"
@@ -71,6 +71,7 @@ mqtt:
       unit_of_measurement: "°C"
 ```
 
-💡 *A more advanced option: publish one JSON message per period (`json_encode`) and use template sensors in HA; but for a start pinpoint topics like recipe #9 are simpler.*
+**Note.** A single JSON message per period (`json_encode`) parsed by template sensors is also possible; pinpoint topics, as in recipe No. 9, are simpler to start with.
 
-➡ ⬅ [[en/LED-Effects|Back: Lights & effects]] · ➡ [[en/Troubleshooting-and-FAQ|Next: Troubleshooting & FAQ]]
+---
+**Back:** [[en/LED-Effects|Lights and Effects]] · **Next:** [[en/Troubleshooting-and-FAQ|Troubleshooting and FAQ]]

@@ -1,19 +1,19 @@
-> **SensorHub** · [[en/Home|🏠 Home]]
-> [[ru/Home|🇷🇺 Русский]]
+> **SensorHub** · [[en/Home|Getting started]]
+> [[ru/Home|Русский]]
 
 - [[en/Home|Getting started]]
 - **Setup**
-  - [[en/Install-Firmware|Install the firmware]]
-  - [[en/First-Start|First start]]
-- **Using**
-  - [[en/Web-Interface|Web interface]]
-  - [[en/Sensors-Setup|Sensors & elements]]
-  - [[en/Lua-Scripts|Lua scripts from zero]]
-  - [[en/Lua-Script-Examples|Script examples]]
-  - [[en/LED-Effects|Lights & effects]]
+  - [[en/Install-Firmware|Install the Firmware]]
+  - [[en/First-Start|First Start]]
+- **Usage**
+  - [[en/Web-Interface|Web Interface]]
+  - [[en/Sensors-Setup|Sensors and Elements]]
+  - [[en/Lua-Scripts|Lua Scripting Basics]]
+  - [[en/Lua-Script-Examples|Script Examples]]
+  - [[en/LED-Effects|Lights and Effects]]
   - [[en/MQTT|MQTT]]
 - **Help**
-  - [[en/Troubleshooting-and-FAQ|Troubleshooting & FAQ]]
-  - [[en/For-Advanced|For the advanced]]
+  - [[en/Troubleshooting-and-FAQ|Troubleshooting and FAQ]]
+  - [[en/For-Advanced|Advanced Topics]]
 - **Top level**
-  - [[Home|📄 Landing page (language picker)]]
+  - [[Home|Landing page]]
