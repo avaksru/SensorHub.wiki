@@ -1,8 +1,8 @@
 # Script Examples
 
-> [[ru/Lua-Script-Examples|🇷🇺 Русский]] · [[en/Lua-Script-Examples|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples)
 
-Ready recipes: paste the text into a new file in the "Scripts" tab, press **Save** → **Test**. The examples use element ids (`bme1`, `temp_living`), GPIO numbers (`4`, `6`) and toggle names (`night`) — replace them with your values. The basics are given in [[en/Lua-Scripts|Lua Scripting Basics]].
+Ready recipes: paste the text into a new file in the "Scripts" tab, press **Save** → **Test**. The examples use element ids (`bme1`, `temp_living`), GPIO numbers (`4`, `6`) and toggle names (`night`) — replace them with your values. The basics are given in [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts).
 
 ---
 
@@ -171,7 +171,7 @@ function on_update()
 end
 ```
 
-**Note.** If digit control is not required, the simple variant is acceptable — `mqtt_publish('sensorhub/all', json_encode(sensors))`. Topics and the prefix are described on the [[en/MQTT|MQTT]] page.
+**Note.** If digit control is not required, the simple variant is acceptable — `mqtt_publish('sensorhub/all', json_encode(sensors))`. Topics and the prefix are described on the [MQTT](https://github.com/avaksru/SensorHub/wiki/en/MQTT) page.
 
 ## 9. Publishing a value with a timestamp
 
@@ -270,4 +270,4 @@ end
 | `state`, `tick`, `self.id`, `self.script` | storage / run counter / the script's ID and file |
 
 ---
-**Back:** [[en/Lua-Scripts|Lua Scripting Basics]] · **Next:** [[en/LED-Effects|Lights and Effects]]
+**Back:** [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts) · **Next:** [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/en/LED-Effects)

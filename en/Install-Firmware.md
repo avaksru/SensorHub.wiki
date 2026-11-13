@@ -1,6 +1,6 @@
 # Install the Firmware
 
-> [[ru/Install-Firmware|🇷🇺 Русский]] · [[en/Install-Firmware|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Install-Firmware) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Install-Firmware)
 
 Installing the firmware means writing the device program into the board over a USB cable. The procedure is performed once, in the Google Chrome browser, with a data-capable cable.
 
@@ -56,7 +56,7 @@ Open in Chrome: [espressif.github.io/esptool-js](https://espressif.github.io/esp
 
 Press **Program** and wait for completion (1–2 minutes); do not disconnect the board during the process. Then press **RESET** or re-plug the cable.
 
-Next: [[en/First-Start|First Start]].
+Next: [First Start](https://github.com/avaksru/SensorHub/wiki/en/First-Start).
 
 ---
 
@@ -73,4 +73,4 @@ For an already configured device, updates are performed from the web interface, 
 **If an update is interrupted** (power or connection loss) — flash `marged_*.bin` over USB as described above; settings are preserved.
 
 ---
-**Back:** [[en/Home|Getting started]] · **Next:** [[en/First-Start|First Start]]
+**Back:** [Getting started](https://github.com/avaksru/SensorHub/wiki/en/Home) · **Next:** [First Start](https://github.com/avaksru/SensorHub/wiki/en/First-Start)

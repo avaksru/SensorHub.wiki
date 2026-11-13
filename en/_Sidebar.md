@@ -1,19 +1,19 @@
-> **SensorHub** · [[en/Home|Getting started]]
-> [[ru/Home|Русский]]
+> **SensorHub** · [Getting started](https://github.com/avaksru/SensorHub/wiki/en/Home)
+> [Русский](https://github.com/avaksru/SensorHub/wiki/ru/Home)
 
-- [[en/Home|Getting started]]
+- [Getting started](https://github.com/avaksru/SensorHub/wiki/en/Home)
 - **Setup**
-  - [[en/Install-Firmware|Install the Firmware]]
-  - [[en/First-Start|First Start]]
+  - [Install the Firmware](https://github.com/avaksru/SensorHub/wiki/en/Install-Firmware)
+  - [First Start](https://github.com/avaksru/SensorHub/wiki/en/First-Start)
 - **Usage**
-  - [[en/Web-Interface|Web Interface]]
-  - [[en/Sensors-Setup|Sensors and Elements]]
-  - [[en/Lua-Scripts|Lua Scripting Basics]]
-  - [[en/Lua-Script-Examples|Script Examples]]
-  - [[en/LED-Effects|Lights and Effects]]
-  - [[en/MQTT|MQTT]]
+  - [Web Interface](https://github.com/avaksru/SensorHub/wiki/en/Web-Interface)
+  - [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/en/Sensors-Setup)
+  - [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts)
+  - [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples)
+  - [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/en/LED-Effects)
+  - [MQTT](https://github.com/avaksru/SensorHub/wiki/en/MQTT)
 - **Help**
-  - [[en/Troubleshooting-and-FAQ|Troubleshooting and FAQ]]
-  - [[en/For-Advanced|Advanced Topics]]
+  - [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/en/Troubleshooting-and-FAQ)
+  - [Advanced Topics](https://github.com/avaksru/SensorHub/wiki/en/For-Advanced)
 - **Top level**
-  - [[Home|Landing page]]
+  - [Landing page](https://github.com/avaksru/SensorHub/wiki/Home)

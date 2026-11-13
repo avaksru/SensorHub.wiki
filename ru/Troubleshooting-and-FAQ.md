@@ -1,6 +1,6 @@
 # Диагностика и вопросы
 
-> [[ru/Troubleshooting-and-FAQ|🇷🇺 Русский]] · [[en/Troubleshooting-and-FAQ|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Troubleshooting-and-FAQ) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Troubleshooting-and-FAQ)
 
 ## Прошивка по USB
 
@@ -83,7 +83,7 @@
 Настройки и сценарии сохраняются; показания накапливаются заново с момента включения.
 
 **Можно ли подключить датчик, отсутствующий в списке?**
-Сценарий может читать любой вывод и преобразовать его значения ([[ru/Lua-Script-Examples|пример № 3]]). Для I2C-датчиков вне списка требуется собственный компонент — см. [[ru/For-Advanced|Для продвинутых]].
+Сценарий может читать любой вывод и преобразовать его значения ([пример № 3](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples)). Для I2C-датчиков вне списка требуется собственный компонент — см. [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/ru/For-Advanced).
 
 ---
-**Назад:** [[ru/MQTT|MQTT]] · **Далее:** [[ru/For-Advanced|Для продвинутых]]
+**Назад:** [MQTT](https://github.com/avaksru/SensorHub/wiki/ru/MQTT) · **Далее:** [Для продвинутых](https://github.com/avaksru/SensorHub/wiki/ru/For-Advanced)

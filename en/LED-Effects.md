@@ -1,6 +1,6 @@
 # Lights and Effects
 
-> [[ru/LED-Effects|🇷🇺 Русский]] · [[en/LED-Effects|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/LED-Effects) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/LED-Effects)
 
 The device supports two LED types:
 
@@ -117,4 +117,4 @@ When creating a file, templates **🔥 fire**, **🌌 aurora**, **✨ plasma** a
 **Important.** A single frame is limited to ~30 ms — avoid heavy computations across all pixels. An error in a frame disables the effect; after the file is corrected and saved, the effect resumes automatically.
 
 ---
-**Back:** [[en/Lua-Script-Examples|Script Examples]] · **Next:** [[en/MQTT|MQTT]]
+**Back:** [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples) · **Next:** [MQTT](https://github.com/avaksru/SensorHub/wiki/en/MQTT)

@@ -1,6 +1,6 @@
 # Web Interface
 
-> [[ru/Web-Interface|🇷🇺 Русский]] · [[en/Web-Interface|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Web-Interface) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Web-Interface)
 
 The control panel consists of four tabs: **Sensors · Scripts · Connection · System**.
 
@@ -46,12 +46,12 @@ The script editor running in the browser:
 - templates **🔥 fire / 🌌 aurora / ✨ plasma** — ready strip effects;
 - the **Reference** section — a description of the available functions ("Script API" / "fx primitives").
 
-Details: [[en/Lua-Scripts|Lua Scripting Basics]]; collected recipes: [[en/Lua-Script-Examples|Script Examples]].
+Details: [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts); collected recipes: [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples).
 
 ## The "Connection" tab
 
 - **Wi-Fi** — the network name and password, the backup access-point mode;
-- **MQTT** — the broker address, credentials, topic prefix ([[en/MQTT|MQTT]]);
+- **MQTT** — the broker address, credentials, topic prefix ([MQTT](https://github.com/avaksru/SensorHub/wiki/en/MQTT));
 - **Time** — the NTP server, the time zone.
 
 ## The "System" tab
@@ -67,4 +67,4 @@ Details: [[en/Lua-Scripts|Lua Scripting Basics]]; collected recipes: [[en/Lua-Sc
 **Recommendation.** After completing the setup perform an export — the file allows restoring the configuration after any re-flashing.
 
 ---
-**Back:** [[en/First-Start|First Start]] · **Next:** [[en/Sensors-Setup|Sensors and Elements]]
+**Back:** [First Start](https://github.com/avaksru/SensorHub/wiki/en/First-Start) · **Next:** [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/en/Sensors-Setup)

@@ -1,6 +1,6 @@
 # Установка прошивки
 
-> [[ru/Install-Firmware|🇷🇺 Русский]] · [[en/Install-Firmware|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Install-Firmware) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Install-Firmware)
 
 Установка прошивки — однократная запись программы устройства в плату через USB-кабель. Для процедуры требуется браузер Google Chrome и кабель, поддерживающий передачу данных.
 
@@ -56,7 +56,7 @@
 
 Нажмите **Program** и дождитесь завершения (1–2 минуты); отсоединять плату в процессе не допускается. По окончании нажмите кнопку **RESET** либо повторно подключите кабель.
 
-Далее: [[ru/First-Start|Первый запуск]].
+Далее: [Первый запуск](https://github.com/avaksru/SensorHub/wiki/ru/First-Start).
 
 ---
 
@@ -73,4 +73,4 @@
 **Если обновление прервано** (пропало питание или связь) — выполните прошивку `marged_*.bin` через USB по шагам выше; настройки сохраняются.
 
 ---
-**Назад:** [[ru/Home|Начало работы]] · **Далее:** [[ru/First-Start|Первый запуск]]
+**Назад:** [Начало работы](https://github.com/avaksru/SensorHub/wiki/ru/Home) · **Далее:** [Первый запуск](https://github.com/avaksru/SensorHub/wiki/ru/First-Start)

@@ -1,6 +1,6 @@
 # SensorHub — a sensor data acquisition system
 
-> [[ru/Home|🇷🇺 Русский]] · [[en/Home|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Home) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Home)
 
 **SensorHub** is an ESP32-based hardware and software system designed to collect readings from sensors (temperature, humidity, pressure, CO₂ concentration), display them in a web interface, control actuators, run user scripts and transfer data over MQTT to home-control systems.
 
@@ -18,14 +18,14 @@ No programming is required: all operations are performed in the web interface. W
 
 ## Recommended reading order
 
-1. [[en/Install-Firmware|Install the Firmware]] — a one-time write of the program to the board over USB
-2. [[en/First-Start|First Start]] — joining the device to your Wi-Fi network
-3. [[en/Web-Interface|Web Interface]] — an overview of the control panel
-4. [[en/Sensors-Setup|Sensors and Elements]] — wiring sensors and actuators
-5. [[en/Lua-Scripts|Lua Scripting Basics]] and [[en/Lua-Script-Examples|Script Examples]]
-6. [[en/LED-Effects|Lights and Effects]] — controlling LED strips
-7. [[en/MQTT|MQTT]] — integration with home systems
-8. [[en/Troubleshooting-and-FAQ|Troubleshooting and FAQ]] — solutions to common problems
+1. [Install the Firmware](https://github.com/avaksru/SensorHub/wiki/en/Install-Firmware) — a one-time write of the program to the board over USB
+2. [First Start](https://github.com/avaksru/SensorHub/wiki/en/First-Start) — joining the device to your Wi-Fi network
+3. [Web Interface](https://github.com/avaksru/SensorHub/wiki/en/Web-Interface) — an overview of the control panel
+4. [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/en/Sensors-Setup) — wiring sensors and actuators
+5. [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts) and [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples)
+6. [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/en/LED-Effects) — controlling LED strips
+7. [MQTT](https://github.com/avaksru/SensorHub/wiki/en/MQTT) — integration with home systems
+8. [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/en/Troubleshooting-and-FAQ) — solutions to common problems
 
 ## Glossary
 
@@ -40,11 +40,11 @@ No programming is required: all operations are performed in the web interface. W
 
 ## Obtaining the firmware
 
-Ready firmware files are published on the [releases page](https://github.com/avaksru/SensorHub/releases). The freshest build is under **Nightly** and is refreshed automatically. File selection and the installation procedure are described in the [[en/Install-Firmware|installation guide]].
+Ready firmware files are published on the [releases page](https://github.com/avaksru/SensorHub/releases). The freshest build is under **Nightly** and is refreshed automatically. File selection and the installation procedure are described in the [installation guide](https://github.com/avaksru/SensorHub/wiki/en/Install-Firmware).
 
 ## Technical information
 
-Details on the internal design, building from sources and the REST API are given on the [[en/For-Advanced|Advanced Topics]] page.
+Details on the internal design, building from sources and the REST API are given on the [Advanced Topics](https://github.com/avaksru/SensorHub/wiki/en/For-Advanced) page.
 
 ---
-**Back:** [[Home|Landing page]] · **Next:** [[en/Install-Firmware|Install the Firmware]]
+**Back:** [Landing page](https://github.com/avaksru/SensorHub/wiki/Home) · **Next:** [Install the Firmware](https://github.com/avaksru/SensorHub/wiki/en/Install-Firmware)

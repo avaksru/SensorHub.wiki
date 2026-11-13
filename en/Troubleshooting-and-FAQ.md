@@ -1,6 +1,6 @@
 # Troubleshooting and FAQ
 
-> [[ru/Troubleshooting-and-FAQ|🇷🇺 Русский]] · [[en/Troubleshooting-and-FAQ|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Troubleshooting-and-FAQ) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Troubleshooting-and-FAQ)
 
 ## USB flashing
 
@@ -83,7 +83,7 @@ Up to 512 WS2812 (8×8, 16×32 matrices and similar); one plain-LED output.
 Settings and scripts are preserved; readings start accumulating from power-up.
 
 **Can a sensor that is not in the list be connected?**
-A script can read any pin and convert its values ([[en/Lua-Script-Examples|example No. 3]]). For I2C sensors outside the list a custom component is required — see [[en/For-Advanced|Advanced Topics]].
+A script can read any pin and convert its values ([example No. 3](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples)). For I2C sensors outside the list a custom component is required — see [Advanced Topics](https://github.com/avaksru/SensorHub/wiki/en/For-Advanced).
 
 ---
-**Back:** [[en/MQTT|MQTT]] · **Next:** [[en/For-Advanced|Advanced Topics]]
+**Back:** [MQTT](https://github.com/avaksru/SensorHub/wiki/en/MQTT) · **Next:** [Advanced Topics](https://github.com/avaksru/SensorHub/wiki/en/For-Advanced)

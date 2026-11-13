@@ -1,6 +1,6 @@
 # Advanced Topics
 
-> [[ru/For-Advanced|🇷🇺 Русский]] · [[en/For-Advanced|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/For-Advanced) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/For-Advanced)
 
 A brief reference on the internal design, building from sources and the REST API. Not required for regular use.
 
@@ -59,7 +59,7 @@ The telemetry format: `{"<id>": {"<attribute>": <number>}, ...}`. Script files a
 
 ## The full Lua API
 
-The function list is given in the editor's "Reference" section (the "Scripts" tab) and at the end of the [[en/Lua-Script-Examples|Script Examples]] page. Implementation: `components/lua_runtime/lua_runtime.cpp`.
+The function list is given in the editor's "Reference" section (the "Scripts" tab) and at the end of the [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples) page. Implementation: `components/lua_runtime/lua_runtime.cpp`.
 
 ## Source materials
 
@@ -68,4 +68,4 @@ The function list is given in the editor's "Reference" section (the "Scripts" ta
 - Firmware: the [releases page](https://github.com/avaksru/SensorHub/releases)
 
 ---
-**Back:** [[en/Troubleshooting-and-FAQ|Troubleshooting and FAQ]] · [[en/Home|To the start]]
+**Back:** [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/en/Troubleshooting-and-FAQ) · [To the start](https://github.com/avaksru/SensorHub/wiki/en/Home)

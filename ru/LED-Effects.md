@@ -1,6 +1,6 @@
 # Свет и эффекты
 
-> [[ru/LED-Effects|🇷🇺 Русский]] · [[en/LED-Effects|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/LED-Effects) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/LED-Effects)
 
 Устройство поддерживает два типа светодиодов:
 
@@ -117,4 +117,4 @@ end
 **Важно.** Длительность одного кадра ограничена ~30 мс — не следует выполнять тяжёлые вычисления по всем пикселям. Ошибка в кадре приводит к отключению эффекта; после исправления и сохранения файла эффект возобновляется автоматически.
 
 ---
-**Назад:** [[ru/Lua-Script-Examples|Примеры скриптов]] · **Далее:** [[ru/MQTT|MQTT]]
+**Назад:** [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples) · **Далее:** [MQTT](https://github.com/avaksru/SensorHub/wiki/ru/MQTT)

@@ -1,6 +1,6 @@
 # Веб-интерфейс
 
-> [[ru/Web-Interface|🇷🇺 Русский]] · [[en/Web-Interface|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Web-Interface) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Web-Interface)
 
 Панель управления состоит из четырёх вкладок: **Сенсоры · Скрипты · Подключение · Система**.
 
@@ -46,12 +46,12 @@
 - шаблоны **🔥 fire / 🌌 aurora / ✨ plasma** — готовые эффекты для ленты;
 - раздел **Справочник** — описание доступных функций («API скриптов» / «Примитивы fx»).
 
-Подробные сведения: [[ru/Lua-Scripts|Скрипты: основы]]; собранные примеры: [[ru/Lua-Script-Examples|Примеры скриптов]].
+Подробные сведения: [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Scripts); собранные примеры: [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Script-Examples).
 
 ## Вкладка «Подключение»
 
 - **Wi-Fi** — имя и пароль сети, режим резервной точки доступа;
-- **MQTT** — адрес брокера, учётные данные, префикс тем ([[ru/MQTT|MQTT]]);
+- **MQTT** — адрес брокера, учётные данные, префикс тем ([MQTT](https://github.com/avaksru/SensorHub/wiki/ru/MQTT));
 - **Время** — NTP-сервер, часовой пояс.
 
 ## Вкладка «Система»
@@ -67,4 +67,4 @@
 **Рекомендация.** По завершении настройки выполните экспорт резервной копии — файл позволит восстановить конфигурацию после любой перепрошивки.
 
 ---
-**Назад:** [[ru/First-Start|Первый запуск]] · **Далее:** [[ru/Sensors-Setup|Датчики и элементы]]
+**Назад:** [Первый запуск](https://github.com/avaksru/SensorHub/wiki/ru/First-Start) · **Далее:** [Датчики и элементы](https://github.com/avaksru/SensorHub/wiki/ru/Sensors-Setup)

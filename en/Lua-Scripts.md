@@ -1,6 +1,6 @@
 # Lua Scripting Basics
 
-> [[ru/Lua-Scripts|🇷🇺 Русский]] · [[en/Lua-Scripts|🇬🇧 English]]
+> [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/ru/Lua-Scripts) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/en/Lua-Scripts)
 
 Scripts are small user programs stored in the device and edited in the browser. The language is **Lua**.
 
@@ -86,7 +86,7 @@ The `demo1` card will display a refreshing value every second.
 - Files with errors are marked in the script list;
 - The **System** tab reflects the Lua state.
 
-Ready solutions: [[en/Lua-Script-Examples|Script Examples]]. Lighting control: [[en/LED-Effects|Lights and Effects]].
+Ready solutions: [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples). Lighting control: [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/en/LED-Effects).
 
 ---
-**Back:** [[en/Sensors-Setup|Sensors and Elements]] · **Next:** [[en/Lua-Script-Examples|Script Examples]]
+**Back:** [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/en/Sensors-Setup) · **Next:** [Script Examples](https://github.com/avaksru/SensorHub/wiki/en/Lua-Script-Examples)
