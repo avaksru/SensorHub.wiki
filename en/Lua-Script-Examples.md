@@ -181,13 +181,23 @@ function on_update()
 end
 ```
 
-## 11. Device uptime
+## 11. Device uptime ("1d HH:MM" format)
+
+**Goal.** Display the device uptime as days and hours ("1d 05:23"). Script-element readings are always numbers, so the text string is written to a virtual `INPUT` element, while a numeric value is returned to the card.
 
 ```lua
+-- A virtual INPUT element with ID uptime_text holds a "1d 05:23" string
 function on_update()
-  return math.floor(time_ms() / 60000)   -- ms → minutes
+  local total_min = math.floor(time_ms() / 60000)
+  local days = math.floor(total_min / 1440)
+  local h = math.floor((total_min % 1440) / 60)
+  local m = total_min % 60
+  virtual_set('uptime_text', string.format('%dd %02d:%02d', days, h, m))
+  return { minutes = total_min }
 end
 ```
+
+**Binding.** Create two elements: the script card (Driver `lua` / `SCRIPT`, File: the script name, ID `uptime`) and a virtual `INPUT` element with ID `uptime_text` — the "1d 05:23" string will appear on its card.
 
 ## 12. Daily temperature maximum
 

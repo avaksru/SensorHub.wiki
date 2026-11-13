@@ -181,13 +181,23 @@ function on_update()
 end
 ```
 
-## 11. Время работы устройства
+## 11. Время работы устройства (uptime, формат «1d HH:MM»)
+
+**Задача.** Отображать время работы устройства в виде дней и часов («1d 05:23»). Показания элемента-сценария всегда числа, поэтому текстовая строка записывается в виртуальный элемент `INPUT`, а в карточку возвращается числовое значение.
 
 ```lua
+-- Виртуальный элемент INPUT с ID uptime_text хранит строку вида «1d 05:23»
 function on_update()
-  return math.floor(time_ms() / 60000)   -- мс → минуты
+  local total_min = math.floor(time_ms() / 60000)
+  local days = math.floor(total_min / 1440)
+  local h = math.floor((total_min % 1440) / 60)
+  local m = total_min % 60
+  virtual_set('uptime_text', string.format('%dd %02d:%02d', days, h, m))
+  return { minutes = total_min }
 end
 ```
+
+**Подключение.** Создайте два элемента: карточку-сценарий (Драйвер `lua` / `SCRIPT`, Файл: имя сценария, ID `uptime`) и виртуальный элемент `INPUT` с ID `uptime_text` — строка «1d 05:23» появится на его карточке.
 
 ## 12. Суточный максимум температуры
 
