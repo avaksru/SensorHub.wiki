@@ -20,7 +20,7 @@
 | `triggerName` | — | Имя триггера, вызвавшего автоматизацию | `{{ triggerName }}` |
 | `triggerEndpoint` | — | Endpoint триггера (например `SensorHub/bme1`) | `{{ triggerEndpoint }}` |
 | `triggerProperty` | — | Свойство триггера (например `temperature`) | `{{ triggerProperty }}` |
-| `сенсор/свойство` | — | Показание любого элемента (формат `ID/свойство`) | `{{ bme1/temperature }}` |
+| `сенсор/свойство` | — | Показание любого элемента (формат `имя | свойство`) | `{{ bme1 | temperature }}` |
 
 ### Пример: использование состояния в действии
 
@@ -41,7 +41,7 @@
 {
   "type": "mqtt",
   "topic": "home/display",
-  "message": "Температура: {{ bme1/temperature }} °C"
+  "message": "Температура: {{ bme1 | temperature }} °C"
 }
 ```
 
@@ -65,7 +65,7 @@
   "type": "property",
   "endpoint": "SensorHub/heater_setpoint",
   "property": "value",
-  "value": "[[ {{ bme1/temperature }} + 2 ]]"
+  "value": "[[ {{ bme1 | temperature }} + 2 ]]"
 }
 ```
 
@@ -96,7 +96,7 @@
     {
       "type": "mqtt",
       "topic": "home/alert/temp",
-      "message": "Температура {{ bme1/temperature }} °C превысила 30 °C!",
+      "message": "Температура {{ bme1 | temperature }} °C превысила 30 °C!",
       "retain": false
     }
   ]
@@ -135,7 +135,7 @@
   "type": "property",
   "endpoint": "SensorHub/target_temp",
   "property": "value",
-  "value": "[[ {{ bme1/temperature }} + 1.5 ]]"
+  "value": "[[ {{ bme1 | temperature }} + 1.5 ]]"
 }
 ```
 
@@ -163,7 +163,7 @@
   "type": "property",
   "endpoint": "SensorHub/ac_setpoint",
   "property": "value",
-  "value": "[[ {{ bme1/temperature }} + {{ state | temp_offset }} ]]"
+  "value": "[[ {{ bme1 | temperature }} + {{ state | temp_offset }} ]]"
 }
 ```
 
