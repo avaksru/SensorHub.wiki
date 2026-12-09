@@ -252,6 +252,65 @@ function on_update()
 end
 ```
 
+## 14. Controlling a virtual thermostat
+
+**Goal.** Start thermostat `floor_thermo` with target 22 °C and hysteresis 0.5 °C, and lower the target to 18 °C at night.
+
+```lua
+function on_update()
+  local d = os.date('*t')
+  if not d then return nil end
+
+  if d.hour >= 23 or d.hour < 6 then
+    thermostat_set("floor_thermo", true, 18.0, 0.5)
+  else
+    thermostat_set("floor_thermo", true, 22.0, 0.5)
+  end
+
+  return nil
+end
+```
+
+**Note.** `thermostat_set(id, running, target, hysteresis)` controls a virtual thermostat. Parameters `running`, `target`, `hysteresis` are optional; `nil` leaves the previous value. Full setup instructions are on the [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat) page.
+
+## 15. Subscribing to MQTT and receiving JSON
+
+**Goal.** Receive humidity from another SensorHub over MQTT and expose it as a local reading.
+
+```lua
+local timeout_ms = 20000
+
+if not state.subscribed then
+  local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
+  if not ok then
+    log("MQTT subscribe error: " .. tostring(err))
+  else
+    state.subscribed = true
+  end
+end
+
+function on_mqtt_message(topic, payload, data)
+  local humidity = data and data.SCD40x and data.SCD40x.humidity
+  if type(humidity) == "number" then
+    state.humidity = humidity
+    state.humidity_received_at = time_ms()
+  end
+end
+
+function on_update()
+  local received_at = state.humidity_received_at or 0
+  local lastT = (time_ms() - received_at) / 1000
+  if received_at ~= 0 and time_ms() - received_at <= timeout_ms then
+    return { humidity = state.humidity, valid = 1, last = lastT }
+  end
+
+  state.humidity = nil
+  return { valid = 0, last = lastT }
+end
+```
+
+**Note.** `mqtt_subscribe` supports the `+` and `#` wildcards. Incoming messages are queued; when the queue overflows, old messages are dropped. More on MQTT subscriptions is on the [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT) page.
+
 ## Command reference
 
 | Command | Purpose |
@@ -259,7 +318,9 @@ end
 | `log(...)`, `print(...)` | journal entries (visible via the **Test** button) |
 | `sensors[id].attr` / `read(id)` | latest readings of any element |
 | `virtual_get(id)` / `virtual_set(id, v)` | reading / writing virtual elements |
+| `thermostat_set(id, running, target, hysteresis)` | change virtual thermostat runtime parameters |
 | `mqtt_publish(topic, s)` / `mqtt_connected()` | publishing / connection status |
+| `mqtt_subscribe(topic)` / `on_mqtt_message(topic, payload, data)` | MQTT subscription / incoming message handler |
 | `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | pin configuration |
 | `gpio_read(p)` / `gpio_write(p, 0\|1)` | pin reading / writing |
 | `adc_read(p)` | raw ADC value, 0..4095 |

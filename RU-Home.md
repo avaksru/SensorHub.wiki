@@ -25,10 +25,11 @@
 5. [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Scripts) и [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples) — пользовательские сценарии
 6. [Графики и регистратор данных](https://github.com/avaksru/SensorHub/wiki/RU-Graphs) — хранение истории и настройка точек графиков
 7. [Автоматизации](https://github.com/avaksru/SensorHub/wiki/RU-Automations) и [Шаблоны](https://github.com/avaksru/SensorHub/wiki/RU-Templates) — правила автоматизации и подстановки
-8. [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects) — управление светодиодными лентами
-9. [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) — интеграция с системами умного дома
-10. [HTTP API прошивки](https://github.com/avaksru/SensorHub/wiki/RU-HTTP-API) — полное описание REST API
-11. [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ) — решения типовых проблем
+8. [Виртуальный термостат](https://github.com/avaksru/SensorHub/wiki/RU-Thermostat) — термостат с гистерезисом и управление им из автоматизаций и скриптов
+9. [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects) — управление светодиодными лентами
+10. [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) — интеграция с системами умного дома
+11. [HTTP API прошивки](https://github.com/avaksru/SensorHub/wiki/RU-HTTP-API) — полное описание REST API
+12. [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ) — решения типовых проблем
 
 ## Терминология
 

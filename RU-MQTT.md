@@ -45,6 +45,63 @@ end
 
 **Важно.** Показания хранятся как числа float32 — `json_encode` печатает их с «хвостом» (например, `21.40000095`). Если в сообщении нужна фиксированная разрядность, соберите JSON вручную через `string.format` — округление работает только так; см. рецепт № 8 в [Примерах скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples).
 
+## Получение данных из MQTT (подписка)
+
+Устройство умеет не только публиковать, но и **подписываться** на внешние темы. Подписка настраивается в Lua-сценарии.
+
+### Функции
+
+- `mqtt_subscribe(topic)` — подписаться на тему. Возвращает `true` или `nil, ошибка`. Можно вызывать в `on_update()`; удобно делать это один раз, например проверяя флаг в `state`.
+- `on_mqtt_message(topic, payload, data)` — вызывается при получении сообщения. `payload` — строка, `data` — таблица, если payload разобрался как JSON, иначе `nil`.
+
+Поддерживаются MQTT wildcard:
+
+- `+` — один уровень, например `/sensorhub/+/temp`;
+- `#` — многоуровневый, например `/sensorhub/kitchen/#`.
+
+Подписки сохраняются внутри устройства и автоматически восстанавливаются после переподключения к брокеру.
+
+### Пример: чтение влажности с другого устройства
+
+```lua
+local timeout_ms = 20000
+
+if not state.subscribed then
+  local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
+  if not ok then
+    log("Ошибка MQTT-подписки: " .. tostring(err))
+  else
+    state.subscribed = true
+  end
+end
+
+function on_mqtt_message(topic, payload, data)
+  local humidity = data and data.SCD40x and data.SCD40x.humidity
+  if type(humidity) == "number" then
+    state.humidity = humidity
+    state.humidity_received_at = time_ms()
+  end
+end
+
+function on_update()
+  local received_at = state.humidity_received_at or 0
+  local lastT = (time_ms() - received_at) / 1000
+  if received_at ~= 0 and time_ms() - received_at <= timeout_ms then
+    return { humidity = state.humidity, valid = 1, last = lastT }
+  end
+
+  state.humidity = nil
+  return { valid = 0, last = lastT }
+end
+```
+
+Сценарий подписывается на JSON-сообщение другого SensorHub, извлекает влажность из объекта `SCD40x` и возвращает её как собственное показание. Если сообщений не было дольше `timeout_ms`, показание помечается недействительным (`valid = 0`).
+
+### Ограничения
+
+- Входящие MQTT-сообщения для Lua ставятся в очередь; при переполнении (более 16) старые сообщения отбрасываются.
+- `on_mqtt_message` вызывается из той же задачи Lua, что и `on_update`, поэтому обработка должна быть быстрой.
+
 ## О темах
 
 - Имена тем определяются пользователем; префикс из настроек — рекомендация, а не ограничение;

@@ -45,6 +45,63 @@ An example of publishing a separate value is given in recipe No. 9 on the [Scrip
 
 **Important.** Readings are stored as float32 numbers — `json_encode` prints them with a tail (e.g. `21.40000095`). If a fixed number of digits is required, assemble the JSON manually via `string.format` — rounding works only that way; see recipe No. 8 in [Script Examples](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples).
 
+## Receiving data from MQTT (subscriptions)
+
+The device can not only publish but also **subscribe** to external topics. Subscriptions are configured in a Lua script.
+
+### Functions
+
+- `mqtt_subscribe(topic)` — subscribe to a topic. Returns `true` or `nil, error`. Can be called from `on_update()`; it is convenient to do it once, for example by checking a flag in `state`.
+- `on_mqtt_message(topic, payload, data)` — called when a message arrives. `payload` is a string, `data` is a table if the payload parses as JSON, otherwise `nil`.
+
+MQTT wildcards are supported:
+
+- `+` — one level, e.g. `/sensorhub/+/temp`;
+- `#` — multi-level, e.g. `/sensorhub/kitchen/#`.
+
+Subscriptions are stored inside the device and automatically restored after reconnecting to the broker.
+
+### Example: reading humidity from another device
+
+```lua
+local timeout_ms = 20000
+
+if not state.subscribed then
+  local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
+  if not ok then
+    log("MQTT subscribe error: " .. tostring(err))
+  else
+    state.subscribed = true
+  end
+end
+
+function on_mqtt_message(topic, payload, data)
+  local humidity = data and data.SCD40x and data.SCD40x.humidity
+  if type(humidity) == "number" then
+    state.humidity = humidity
+    state.humidity_received_at = time_ms()
+  end
+end
+
+function on_update()
+  local received_at = state.humidity_received_at or 0
+  local lastT = (time_ms() - received_at) / 1000
+  if received_at ~= 0 and time_ms() - received_at <= timeout_ms then
+    return { humidity = state.humidity, valid = 1, last = lastT }
+  end
+
+  state.humidity = nil
+  return { valid = 0, last = lastT }
+end
+```
+
+The script subscribes to JSON messages from another SensorHub, extracts humidity from the `SCD40x` object and returns it as its own reading. If no message arrives for longer than `timeout_ms`, the reading is marked invalid (`valid = 0`).
+
+### Limitations
+
+- Incoming MQTT messages for Lua are queued; when the queue overflows (more than 16 messages), old messages are dropped.
+- `on_mqtt_message` runs in the same Lua task as `on_update`, so keep processing fast.
+
 ## About topics
 
 - Topic names are defined by the user; the prefix from settings is a recommendation, not a restriction;

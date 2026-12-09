@@ -23,9 +23,10 @@ No programming is required: all operations are performed in the web interface. W
 3. [Web Interface](https://github.com/avaksru/SensorHub/wiki/EN-Web-Interface) — an overview of the control panel
 4. [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/EN-Sensors-Setup) — wiring sensors and actuators
 5. [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Scripts) and [Script Examples](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples)
-6. [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects) — controlling LED strips
-7. [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT) — integration with home systems
-8. [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ) — solutions to common problems
+6. [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat) — hysteresis thermostat controlled from automations and scripts
+7. [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects) — controlling LED strips
+8. [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT) — integration with home systems
+9. [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ) — solutions to common problems
 
 ## Glossary
 

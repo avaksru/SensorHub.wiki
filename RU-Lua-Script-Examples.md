@@ -252,6 +252,65 @@ function on_update()
 end
 ```
 
+## 14. Управление виртуальным термостатом
+
+**Задача.** Включить термостат `floor_thermo` с целевой температурой 22 °C и гистерезисом 0.5 °C, а ночью — понизить цель до 18 °C.
+
+```lua
+function on_update()
+  local d = os.date('*t')
+  if not d then return nil end
+
+  if d.hour >= 23 or d.hour < 6 then
+    thermostat_set("floor_thermo", true, 18.0, 0.5)
+  else
+    thermostat_set("floor_thermo", true, 22.0, 0.5)
+  end
+
+  return nil
+end
+```
+
+**Примечание.** `thermostat_set(id, running, target, hysteresis)` — функция для управления виртуальным термостатом. Параметры `running`, `target`, `hysteresis` необязательны; `nil` оставляет прежнее значение. Подробная инструкция по созданию и настройке термостата — на странице [Виртуальный термостат](https://github.com/avaksru/SensorHub/wiki/RU-Thermostat).
+
+## 15. Подписка на MQTT и приём JSON
+
+**Задача.** Получать влажность с другого SensorHub по MQTT и показывать её как собственное показание.
+
+```lua
+local timeout_ms = 20000
+
+if not state.subscribed then
+  local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
+  if not ok then
+    log("Ошибка MQTT-подписки: " .. tostring(err))
+  else
+    state.subscribed = true
+  end
+end
+
+function on_mqtt_message(topic, payload, data)
+  local humidity = data and data.SCD40x and data.SCD40x.humidity
+  if type(humidity) == "number" then
+    state.humidity = humidity
+    state.humidity_received_at = time_ms()
+  end
+end
+
+function on_update()
+  local received_at = state.humidity_received_at or 0
+  local lastT = (time_ms() - received_at) / 1000
+  if received_at ~= 0 and time_ms() - received_at <= timeout_ms then
+    return { humidity = state.humidity, valid = 1, last = lastT }
+  end
+
+  state.humidity = nil
+  return { valid = 0, last = lastT }
+end
+```
+
+**Примечание.** `mqtt_subscribe` поддерживает wildcard `+` и `#`. Входящие сообщения ставятся в очередь; при переполнении старые отбрасываются. Подробнее про MQTT-подписки — на странице [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT).
+
 ## Справочник команд
 
 | Команда | Назначение |
@@ -259,7 +318,9 @@ end
 | `log(...)`, `print(...)` | запись в журнал (отображается по кнопке **Тест**) |
 | `sensors[id].attr` / `read(id)` | актуальные показания любого элемента |
 | `virtual_get(id)` / `virtual_set(id, v)` | чтение / запись виртуальных элементов |
+| `thermostat_set(id, running, target, hysteresis)` | изменение runtime-параметров виртуального термостата |
 | `mqtt_publish(topic, s)` / `mqtt_connected()` | публикация / статус соединения |
+| `mqtt_subscribe(topic)` / `on_mqtt_message(topic, payload, data)` | подписка на MQTT / обработка входящего сообщения |
 | `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | настройка вывода |
 | `gpio_read(p)` / `gpio_write(p, 0\|1)` | чтение / запись вывода |
 | `adc_read(p)` | исходное значение АЦП, 0..4095 |
