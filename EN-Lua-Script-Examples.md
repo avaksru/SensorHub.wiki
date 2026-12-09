@@ -273,6 +273,131 @@ end
 
 **Note.** `thermostat_set(id, running, target, hysteresis)` controls a virtual thermostat. Parameters `running`, `target`, `hysteresis` are optional; `nil` leaves the previous value. Full setup instructions are on the [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat) page.
 
+## 16. Current value, min, max and hourly averages for the last 24 hours
+
+**Goal.** For the `temp_living` temperature sensor return:
+
+- current value;
+- minimum and maximum over the last 24 hours;
+- average value for each hour of the last 24 hours.
+
+If the device has been running for less than 24 hours, min/max and hourly averages are computed over the available period.
+
+```lua
+local SENSOR_ID = "temp_living"
+local ATTR = "temperature"
+local HOURS = 24
+local SAMPLES_PER_HOUR = 60 -- roughly one value per minute; adjust to your poll period
+local MAX_SAMPLES = HOURS * SAMPLES_PER_HOUR
+
+function on_update()
+  local v = sensors[SENSOR_ID] and sensors[SENSOR_ID][ATTR]
+  if type(v) ~= "number" then return nil end
+
+  -- state.history is a ring buffer of { t_ms, value }
+  state.history = state.history or {}
+  local now = time_ms()
+  local history = state.history
+
+  -- drop samples older than 24 hours
+  local cutoff = now - HOURS * 3600 * 1000
+  local first = 1
+  while first <= #history and history[first][1] < cutoff do
+    first = first + 1
+  end
+  if first > 1 then
+    for i = first, #history do
+      history[i - first + 1] = history[i]
+    end
+    for i = #history - first + 2, #history do
+      history[i] = nil
+    end
+  end
+
+  -- add the current value
+  table.insert(history, { now, v })
+  -- hard size cap just in case
+  while #history > MAX_SAMPLES do
+    table.remove(history, 1)
+  end
+
+  -- min / max over the available period
+  local minV, maxV = v, v
+  for i = 1, #history do
+    local val = history[i][2]
+    if val < minV then minV = val end
+    if val > maxV then maxV = val end
+  end
+
+  -- hourly averages for the last 24 hours (or less if data is scarce)
+  local hourly = {}
+  local hour_now = math.floor(now / (3600 * 1000))
+  for offset = 0, HOURS - 1 do
+    local hour = hour_now - offset
+    local sum, count = 0, 0
+    for i = 1, #history do
+      local h = math.floor(history[i][1] / (3600 * 1000))
+      if h == hour then
+        sum = sum + history[i][2]
+        count = count + 1
+      end
+    end
+    if count > 0 then
+      hourly[HOURS - offset] = sum / count
+    else
+      hourly[HOURS - offset] = nil
+    end
+  end
+
+  -- round for display
+  local function f1(x) return math.floor(x * 10 + 0.5) / 10 end
+
+  return {
+    current = f1(v),
+    min_24h = f1(minV),
+    max_24h = f1(maxV),
+    avg_h_1 = hourly[1] and f1(hourly[1]) or nil,
+    avg_h_2 = hourly[2] and f1(hourly[2]) or nil,
+    avg_h_3 = hourly[3] and f1(hourly[3]) or nil,
+    avg_h_4 = hourly[4] and f1(hourly[4]) or nil,
+    avg_h_5 = hourly[5] and f1(hourly[5]) or nil,
+    avg_h_6 = hourly[6] and f1(hourly[6]) or nil,
+    avg_h_7 = hourly[7] and f1(hourly[7]) or nil,
+    avg_h_8 = hourly[8] and f1(hourly[8]) or nil,
+    avg_h_9 = hourly[9] and f1(hourly[9]) or nil,
+    avg_h_10 = hourly[10] and f1(hourly[10]) or nil,
+    avg_h_11 = hourly[11] and f1(hourly[11]) or nil,
+    avg_h_12 = hourly[12] and f1(hourly[12]) or nil,
+    avg_h_13 = hourly[13] and f1(hourly[13]) or nil,
+    avg_h_14 = hourly[14] and f1(hourly[14]) or nil,
+    avg_h_15 = hourly[15] and f1(hourly[15]) or nil,
+    avg_h_16 = hourly[16] and f1(hourly[16]) or nil,
+    avg_h_17 = hourly[17] and f1(hourly[17]) or nil,
+    avg_h_18 = hourly[18] and f1(hourly[18]) or nil,
+    avg_h_19 = hourly[19] and f1(hourly[19]) or nil,
+    avg_h_20 = hourly[20] and f1(hourly[20]) or nil,
+    avg_h_21 = hourly[21] and f1(hourly[21]) or nil,
+    avg_h_22 = hourly[22] and f1(hourly[22]) or nil,
+    avg_h_23 = hourly[23] and f1(hourly[23]) or nil,
+    avg_h_24 = hourly[24] and f1(hourly[24]) or nil
+  }
+end
+```
+
+**How it works.**
+
+- `state.history` keeps `{time_ms(), value}` pairs — a 24-hour ring buffer.
+- On every `on_update` call, old values (older than 24 hours) are dropped and the current value is appended.
+- `minV`/`maxV` are recomputed over the whole buffer, so even if the device has been running for less than 24 hours they reflect the available period.
+- Hourly averages are computed by epoch hour number (`time_ms() / 3600000`). For each of the last 24 hours that has data, the average is returned; empty hours are `nil`.
+- `avg_h_1` … `avg_h_24` are ordered from oldest to newest: `avg_h_1` is 24 hours ago, `avg_h_24` is the current hour.
+
+**Tuning.**
+
+- `SAMPLES_PER_HOUR` does not affect accuracy, only the `MAX_SAMPLES` safety cap. Increase it if the poll period is very short.
+- For more compact storage you could average values inside each hour directly in the buffer, but then you lose the ability to recalculate the 24-hour min/max.
+- To persist history across reboots, enable **Keep state** on the `lua/SCRIPT` element. However, tables in `state` are not serialized automatically; for long-term storage use a virtual `INPUT` with JSON via `json_encode`/`json_decode`.
+
 ## 15. Subscribing to MQTT with data validity control
 
 **Goal.** Receive humidity from another SensorHub over MQTT, track the last reception time and mark the reading invalid if no fresh data arrives within the configured timeout.

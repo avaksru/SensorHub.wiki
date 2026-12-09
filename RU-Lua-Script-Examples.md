@@ -273,6 +273,131 @@ end
 
 **Примечание.** `thermostat_set(id, running, target, hysteresis)` — функция для управления виртуальным термостатом. Параметры `running`, `target`, `hysteresis` необязательны; `nil` оставляет прежнее значение. Подробная инструкция по созданию и настройке термостата — на странице [Виртуальный термостат](https://github.com/avaksru/SensorHub/wiki/RU-Thermostat).
 
+## 16. Текущее значение, минимум, максимум и среднее по часам за сутки
+
+**Задача.** Для датчика температуры `temp_living` вернуть:
+
+- текущее значение;
+- минимум и максимум за последние 24 часа;
+- среднее значение за каждый час из последних 24 часов.
+
+Если устройство работает меньше суток, минимум/максимум и средние считаются за тот период, за который данные уже есть.
+
+```lua
+local SENSOR_ID = "temp_living"
+local ATTR = "temperature"
+local HOURS = 24
+local SAMPLES_PER_HOUR = 60 -- условно одно значение в минуту; подстройте под период опроса
+local MAX_SAMPLES = HOURS * SAMPLES_PER_HOUR
+
+function on_update()
+  local v = sensors[SENSOR_ID] and sensors[SENSOR_ID][ATTR]
+  if type(v) ~= "number" then return nil end
+
+  -- state.history — кольцевой буфер значений: { { t_ms, value }, ... }
+  state.history = state.history or {}
+  local now = time_ms()
+  local history = state.history
+
+  -- удаляем значения старше 24 часов
+  local cutoff = now - HOURS * 3600 * 1000
+  local first = 1
+  while first <= #history and history[first][1] < cutoff do
+    first = first + 1
+  end
+  if first > 1 then
+    for i = first, #history do
+      history[i - first + 1] = history[i]
+    end
+    for i = #history - first + 2, #history do
+      history[i] = nil
+    end
+  end
+
+  -- добавляем текущее значение
+  table.insert(history, { now, v })
+  -- ограничиваем размер на всякий случай
+  while #history > MAX_SAMPLES do
+    table.remove(history, 1)
+  end
+
+  -- min / max за доступный период
+  local minV, maxV = v, v
+  for i = 1, #history do
+    local val = history[i][2]
+    if val < minV then minV = val end
+    if val > maxV then maxV = val end
+  end
+
+  -- среднее по часам за последние 24 часа (или меньше, если данных меньше)
+  local hourly = {}
+  local hour_now = math.floor(now / (3600 * 1000))
+  for offset = 0, HOURS - 1 do
+    local hour = hour_now - offset
+    local sum, count = 0, 0
+    for i = 1, #history do
+      local h = math.floor(history[i][1] / (3600 * 1000))
+      if h == hour then
+        sum = sum + history[i][2]
+        count = count + 1
+      end
+    end
+    if count > 0 then
+      hourly[HOURS - offset] = sum / count
+    else
+      hourly[HOURS - offset] = nil
+    end
+  end
+
+  -- округляем для наглядности
+  local function f1(x) return math.floor(x * 10 + 0.5) / 10 end
+
+  return {
+    current = f1(v),
+    min_24h = f1(minV),
+    max_24h = f1(maxV),
+    avg_h_1 = hourly[1] and f1(hourly[1]) or nil,
+    avg_h_2 = hourly[2] and f1(hourly[2]) or nil,
+    avg_h_3 = hourly[3] and f1(hourly[3]) or nil,
+    avg_h_4 = hourly[4] and f1(hourly[4]) or nil,
+    avg_h_5 = hourly[5] and f1(hourly[5]) or nil,
+    avg_h_6 = hourly[6] and f1(hourly[6]) or nil,
+    avg_h_7 = hourly[7] and f1(hourly[7]) or nil,
+    avg_h_8 = hourly[8] and f1(hourly[8]) or nil,
+    avg_h_9 = hourly[9] and f1(hourly[9]) or nil,
+    avg_h_10 = hourly[10] and f1(hourly[10]) or nil,
+    avg_h_11 = hourly[11] and f1(hourly[11]) or nil,
+    avg_h_12 = hourly[12] and f1(hourly[12]) or nil,
+    avg_h_13 = hourly[13] and f1(hourly[13]) or nil,
+    avg_h_14 = hourly[14] and f1(hourly[14]) or nil,
+    avg_h_15 = hourly[15] and f1(hourly[15]) or nil,
+    avg_h_16 = hourly[16] and f1(hourly[16]) or nil,
+    avg_h_17 = hourly[17] and f1(hourly[17]) or nil,
+    avg_h_18 = hourly[18] and f1(hourly[18]) or nil,
+    avg_h_19 = hourly[19] and f1(hourly[19]) or nil,
+    avg_h_20 = hourly[20] and f1(hourly[20]) or nil,
+    avg_h_21 = hourly[21] and f1(hourly[21]) or nil,
+    avg_h_22 = hourly[22] and f1(hourly[22]) or nil,
+    avg_h_23 = hourly[23] and f1(hourly[23]) or nil,
+    avg_h_24 = hourly[24] and f1(hourly[24]) or nil
+  }
+end
+```
+
+**Как это работает.**
+
+- `state.history` хранит пары `{time_ms(), value}` — кольцевой буфер за последние 24 часа.
+- При каждом вызове `on_update` старые значения (старше 24 часов) удаляются, текущее добавляется.
+- `minV`/`maxV` пересчитываются по всему буферу, поэтому даже если устройство работает меньше суток, они отражают минимум/максимум за доступный период.
+- Среднее по часам считается по номеру часа от начала эпохи (`time_ms() / 3600000`). Для каждого из 24 прошедших часов, в котором есть данные, возвращается среднее; для пустых часов — `nil`.
+- Значения `avg_h_1` … `avg_h_24` — от старого к новому: `avg_h_1` — час 24 назад, `avg_h_24` — текущий час.
+
+**Подстройка.**
+
+- `SAMPLES_PER_HOUR` не влияет на точность, а только на лимит `MAX_SAMPLES` (страховка от разрастания памяти). Можно увеличить, если период опроса очень короткий.
+- Для более компактного хранения можно усреднять значения внутри часа прямо в буфере, но тогда теряется возможность пересчитывать минимум/максимум за последние сутки.
+- Если нужно сохранять историю после перезагрузки, включите параметр **Сохранять состояние** у элемента `lua/SCRIPT`. Однако таблицы в `state` не сериализуются автоматически; для долговременного хранения используйте виртуальный `INPUT` с JSON через `json_encode`/`json_decode`.
+
 ## 15. Подписка на MQTT с контролем валидности данных
 
 **Задача.** Получать влажность с другого SensorHub по MQTT, отслеживать время последнего приёма и помечать показание недействительным, если данные не обновлялись дольше заданного таймаута.
