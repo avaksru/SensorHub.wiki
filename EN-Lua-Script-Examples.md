@@ -273,20 +273,16 @@ end
 
 **Note.** `thermostat_set(id, running, target, hysteresis)` controls a virtual thermostat. Parameters `running`, `target`, `hysteresis` are optional; `nil` leaves the previous value. Full setup instructions are on the [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat) page.
 
-## 15. Subscribing to MQTT and receiving JSON
+## 15. Subscribing to MQTT with data validity control
 
-**Goal.** Receive humidity from another SensorHub over MQTT and expose it as a local reading.
+**Goal.** Receive humidity from another SensorHub over MQTT, track the last reception time and mark the reading invalid if no fresh data arrives within the configured timeout.
 
 ```lua
 local timeout_ms = 20000
 
-if not state.subscribed then
-  local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
-  if not ok then
-    log("MQTT subscribe error: " .. tostring(err))
-  else
-    state.subscribed = true
-  end
+local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
+if not ok then
+  log("MQTT subscribe error: " .. tostring(err))
 end
 
 function on_mqtt_message(topic, payload, data)
@@ -300,7 +296,7 @@ end
 function on_update()
   local received_at = state.humidity_received_at or 0
   local lastT = (time_ms() - received_at) / 1000
-  if received_at ~= 0 and time_ms() - received_at <= timeout_ms then
+  if received_at ~= nil and time_ms() - received_at <= timeout_ms then
     return { humidity = state.humidity, valid = 1, last = lastT }
   end
 
@@ -308,6 +304,13 @@ function on_update()
   return { valid = 0, last = lastT }
 end
 ```
+
+**How it works.**
+
+- `mqtt_subscribe` runs when the script loads. The topic in the example is the full JSON telemetry of another SensorHub; replace `6055F9F6F754` with your device's MAC or use a wildcard.
+- `on_mqtt_message` is called for every incoming message. `payload` is the raw string, `data` is a table if the payload parses as JSON. The check `type(humidity) == "number"` ensures the value is actually a number, not `null`, a string or a missing field.
+- `time_ms()` is monotonic time since boot in milliseconds. Storing it in `state` lets us know exactly when the last correct data arrived.
+- `on_update` returns `humidity` only while the data is fresh. After the timeout it returns `valid = 0`, and `last` shows how many seconds ago the last correct message arrived. This is convenient to see on the element card and to use in automations.
 
 **Note.** `mqtt_subscribe` supports the `+` and `#` wildcards. Incoming messages are queued; when the queue overflows, old messages are dropped. More on MQTT subscriptions is on the [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT) page.
 

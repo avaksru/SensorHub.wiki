@@ -273,20 +273,16 @@ end
 
 **Примечание.** `thermostat_set(id, running, target, hysteresis)` — функция для управления виртуальным термостатом. Параметры `running`, `target`, `hysteresis` необязательны; `nil` оставляет прежнее значение. Подробная инструкция по созданию и настройке термостата — на странице [Виртуальный термостат](https://github.com/avaksru/SensorHub/wiki/RU-Thermostat).
 
-## 15. Подписка на MQTT и приём JSON
+## 15. Подписка на MQTT с контролем валидности данных
 
-**Задача.** Получать влажность с другого SensorHub по MQTT и показывать её как собственное показание.
+**Задача.** Получать влажность с другого SensorHub по MQTT, отслеживать время последнего приёма и помечать показание недействительным, если данные не обновлялись дольше заданного таймаута.
 
 ```lua
 local timeout_ms = 20000
 
-if not state.subscribed then
-  local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
-  if not ok then
-    log("Ошибка MQTT-подписки: " .. tostring(err))
-  else
-    state.subscribed = true
-  end
+local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
+if not ok then
+  log("Ошибка MQTT-подписки: " .. tostring(err))
 end
 
 function on_mqtt_message(topic, payload, data)
@@ -300,7 +296,7 @@ end
 function on_update()
   local received_at = state.humidity_received_at or 0
   local lastT = (time_ms() - received_at) / 1000
-  if received_at ~= 0 and time_ms() - received_at <= timeout_ms then
+  if received_at ~= nil and time_ms() - received_at <= timeout_ms then
     return { humidity = state.humidity, valid = 1, last = lastT }
   end
 
@@ -308,6 +304,13 @@ function on_update()
   return { valid = 0, last = lastT }
 end
 ```
+
+**Как это работает.**
+
+- `mqtt_subscribe` выполняется при загрузке скрипта. Тема в примере — полный JSON-телеметрии другого SensorHub; замените `6055F9F6F754` на MAC-адрес своего устройства или используйте wildcard.
+- `on_mqtt_message` вызывается при каждом входящем сообщении. `payload` — сырая строка, `data` — таблица, если payload разобрался как JSON. Проверка `type(humidity) == "number"` гарантирует, что в переменную попало именно число, а не `null`/строка/отсутствующее поле.
+- `time_ms()` — монотонное время с запуска устройства в миллисекундах. Записывая его в `state`, мы всегда знаем, когда пришли последние корректные данные.
+- `on_update` возвращает `humidity` только пока данные свежие. После таймаута возвращается `valid = 0`, а `last` показывает, сколько секунд назад приходило последнее корректное сообщение. Это удобно видеть в карточке элемента и использовать в автоматизациях.
 
 **Примечание.** `mqtt_subscribe` поддерживает wildcard `+` и `#`. Входящие сообщения ставятся в очередь; при переполнении старые отбрасываются. Подробнее про MQTT-подписки — на странице [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT).
 

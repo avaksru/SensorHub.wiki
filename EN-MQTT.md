@@ -61,18 +61,22 @@ MQTT wildcards are supported:
 
 Subscriptions are stored inside the device and automatically restored after reconnecting to the broker.
 
-### Example: reading humidity from another device
+### Example: reading humidity with validity control
+
+Often you need to receive data from another device and also make sure it is still fresh. The script below:
+
+- subscribes to JSON messages from another SensorHub;
+- extracts humidity from the `SCD40x` object;
+- records the last reception time (`state.humidity_received_at`);
+- returns the reading only if no more than `timeout_ms` have passed since reception;
+- if the data is stale, returns `valid = 0` and the time since the last successful reception (`last`, in seconds).
 
 ```lua
 local timeout_ms = 20000
 
-if not state.subscribed then
-  local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
-  if not ok then
-    log("MQTT subscribe error: " .. tostring(err))
-  else
-    state.subscribed = true
-  end
+local ok, err = mqtt_subscribe("/SensorHUB/fd/custom/6055F9F6F754")
+if not ok then
+  log("MQTT subscribe error: " .. tostring(err))
 end
 
 function on_mqtt_message(topic, payload, data)
@@ -86,7 +90,7 @@ end
 function on_update()
   local received_at = state.humidity_received_at or 0
   local lastT = (time_ms() - received_at) / 1000
-  if received_at ~= 0 and time_ms() - received_at <= timeout_ms then
+  if received_at ~= nil and time_ms() - received_at <= timeout_ms then
     return { humidity = state.humidity, valid = 1, last = lastT }
   end
 
@@ -95,7 +99,13 @@ function on_update()
 end
 ```
 
-The script subscribes to JSON messages from another SensorHub, extracts humidity from the `SCD40x` object and returns it as its own reading. If no message arrives for longer than `timeout_ms`, the reading is marked invalid (`valid = 0`).
+**How it works.**
+
+- `on_mqtt_message` is called for every incoming message on a subscribed topic. `data` is a table if the payload parses as JSON; otherwise `nil`. The check `type(humidity) == "number"` filters out `null`, missing fields and non-numeric values.
+- `time_ms()` returns milliseconds since device boot (monotonic time). The difference between the current moment and `received_at` shows how fresh the data is.
+- When `timeout_ms` (20 s in the example) expires, the script returns `valid = 0`. This is handy for visual monitoring: the element card will show `valid = 0`, while `last` tells how many seconds ago the last correct message arrived.
+
+**Lifetime.** The subscription is made once when the script first loads. Subscriptions are restored automatically after reconnecting to the broker.
 
 ### Limitations
 
