@@ -8,7 +8,7 @@ Scripts are small user programs stored in the device and edited in the browser. 
 
 - Computing derived values from sensor readings: averages, unit conversions, filtering;
 - Automation: driving relays by schedule, by readings and by signals;
-- Publishing data over MQTT, writing virtual-element values, controlling lighting.
+- Publishing data over MQTT, making HTTP requests to external services, writing virtual-element values, controlling lighting.
 
 ## Key concepts
 
@@ -24,7 +24,7 @@ Scripts are small user programs stored in the device and edited in the browser. 
 
 At the configured interval (the element's poll period) the device calls `on_update()`, passing the latest readings of all sensors in the `sensors` table. The returned number (or table of numbers) appears as the element's reading on the "Sensors" tab and is available to other scripts.
 
-Besides computing, a script can perform actions: drive pins (`gpio_write`), publish MQTT messages (`mqtt_publish`), subscribe to MQTT (`mqtt_subscribe`), write virtual elements (`virtual_set`), control a virtual thermostat (`thermostat_set`), control lighting (`rgb_*`), read time (`time`, `date_str`).
+Besides computing, a script can perform actions: drive pins (`gpio_write`), publish MQTT messages (`mqtt_publish`), subscribe to MQTT (`mqtt_subscribe`), make HTTP requests (`http_get`, `http_post`), write virtual elements (`virtual_set`), control a virtual thermostat (`thermostat_set`), control lighting (`rgb_*`), read time (`time`, `date_str`).
 
 ## Your first script
 

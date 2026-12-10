@@ -273,7 +273,7 @@ end
 
 **Примечание.** `thermostat_set(id, running, target, hysteresis)` — функция для управления виртуальным термостатом. Параметры `running`, `target`, `hysteresis` необязательны; `nil` оставляет прежнее значение. Подробная инструкция по созданию и настройке термостата — на странице [Виртуальный термостат](https://github.com/avaksru/SensorHub/wiki/RU-Thermostat).
 
-## 16. Текущее значение, минимум, максимум и среднее по часам за сутки
+## 15. Текущее значение, минимум, максимум и среднее по часам за сутки
 
 **Задача.** Для датчика температуры `temp_living` вернуть:
 
@@ -398,7 +398,7 @@ end
 - Для более компактного хранения можно усреднять значения внутри часа прямо в буфере, но тогда теряется возможность пересчитывать минимум/максимум за последние сутки.
 - Если нужно сохранять историю после перезагрузки, включите параметр **Сохранять состояние** у элемента `lua/SCRIPT`. Однако таблицы в `state` не сериализуются автоматически; для долговременного хранения используйте виртуальный `INPUT` с JSON через `json_encode`/`json_decode`.
 
-## 15. Подписка на MQTT с контролем валидности данных
+## 16. Подписка на MQTT с контролем валидности данных
 
 **Задача.** Получать влажность с другого SensorHub по MQTT, отслеживать время последнего приёма и помечать показание недействительным, если данные не обновлялись дольше заданного таймаута.
 
@@ -439,6 +439,156 @@ end
 
 **Примечание.** `mqtt_subscribe` поддерживает wildcard `+` и `#`. Входящие сообщения ставятся в очередь; при переполнении старые отбрасываются. Подробнее про MQTT-подписки — на странице [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT).
 
+## 17. HTTP GET-запрос к внешнему API
+
+**Задача.** Запросить удалённый ресурс и вернуть один из полученных параметров.
+
+```lua
+local URL = "https://httpbin.org/get"
+
+function on_update()
+  if not wifi_connected() then
+    return { value = -1, error = "no WiFi" }
+  end
+
+  -- opts: timeout_ms (мс), max_size (байт)
+  local body, code, err = http_get(URL, { timeout_ms = 10000, max_size = 4096 })
+  if not body then
+    log("GET failed: " .. tostring(err))
+    return { value = -1, error = tostring(err) }
+  end
+
+  log("HTTP code: " .. tostring(code))
+  local data = json_decode(body)
+  if data and data.url then
+    return { value = code, url = data.url }
+  end
+
+  return { value = code }
+end
+```
+
+**Примечание.** `http_get` выполняется синхронно внутри `on_update`. При успехе возвращает `body, code, err`; если запрос не удался, `body` — `nil`, а в `err` — описание ошибки.
+
+## 18. HTTP POST-запрос к внешнему API
+
+**Задача.** Отправить JSON-пакет на удалённый сервер.
+
+```lua
+local URL = "https://httpbin.org/post"
+
+function on_update()
+  if not wifi_connected() then
+    return { value = -1, error = "no WiFi" }
+  end
+
+  local payload = json_encode({
+    sensor = self.id,
+    temperature = sensors.bme1 and sensors.bme1.temperature
+  })
+
+  local body, code, err = http_post(URL, payload, { timeout_ms = 10000, max_size = 4096 })
+  if not body then
+    log("POST failed: " .. tostring(err))
+    return { value = -1, error = tostring(err) .. " (" .. tostring(code) .. ")" }
+  end
+
+  return { value = code }
+end
+```
+
+**Примечание.** Вторым аргументом `http_post` передаётся тело запроса (строка). Если нужно отправить данные формы, соберите строку самостоятельно, например `"temp=" .. tostring(t)`.
+
+## 19. Прогноз погоды через wttr.in
+
+**Задача.** Получить текущую погоду и краткий прогноз на завтра с сервиса `wttr.in` и показать их на карточке элемента.
+
+```lua
+-- wttr_weather.lua
+local CITY = "Москва"
+local URL = "https://wttr.in/" .. url_encode(CITY) .. "?format=j2"
+
+function on_update()
+  if not wifi_connected() then
+    return { value = -1, error = "no WiFi" }
+  end
+
+  local body, code, err = http_get(URL, { timeout_ms = 10000, max_size = 8192 })
+  if not body then
+    log("http_get failed: " .. tostring(err))
+    return { value = -1, error = tostring(err) }
+  end
+
+  local data = json_decode(body)
+  if not data or not data.current_condition or not data.current_condition[1] then
+    return { value = -1, error = "bad json" }
+  end
+
+  local cur = data.current_condition[1]
+  local day = (data.weather and data.weather[1]) or {}
+
+  -- helpers
+  local function s(v) if v == nil then return "" end return tostring(v) end
+  local function n(v) return tonumber(v) end
+  local function arr1(t) return t and t[1] and t[1].value or "" end
+
+  -- === Прогноз на завтра ===
+  local tomorrow = (data.weather and data.weather[2]) or {}
+  local t_avg    = n(tomorrow.avgtempC)
+
+  -- Влажность на завтра: среднее по hourly[]
+  local t_hum = nil
+  if tomorrow.hourly then
+    local sum, cnt = 0, 0
+    for _, h in ipairs(tomorrow.hourly) do
+      local hv = n(h.humidity)
+      if hv ~= nil then
+        sum = sum + hv
+        cnt = cnt + 1
+      end
+    end
+    if cnt > 0 then
+      t_hum = math.floor(sum / cnt + 0.5)
+    end
+  end
+
+  -- === Сегодняшний диапазон температур ===
+  local today_min = n(day.mintempC)
+  local today_max = n(day.maxtempC)
+  local today_range = ""
+  if today_min ~= nil and today_max ~= nil then
+    today_range = s(today_min) .. "…" .. s(today_max) .. " °C"
+  end
+
+  -- Возвращаем 12 показателей с понятными русскими названиями
+  return {
+    -- текущие условия
+    ["Температура"]        = n(cur.temp_C),
+    ["Ощущается как"]      = n(cur.FeelsLikeC),
+    ["Погода"]             = arr1(cur.weatherDesc),
+    ["Влажность"]          = n(cur.humidity),
+    ["Ветер"]              = s(cur.winddir16Point) .. " " .. s(cur.windspeedKmph) .. " км/ч",
+    ["Давление"]           = n(cur.pressure) and math.floor(n(cur.pressure) * 0.75006 + 0.5) or nil,
+    ["Видимость"]          = n(cur.visibility),
+    ["Облачность"]         = n(cur.cloudcover),
+    ["Осадки"]             = n(cur.precipMM),
+    ["Сегодня диапазон"]   = today_range,   -- сегодняшний суточный диапазон
+    -- прогнозы
+    ["Завтра температура"] = t_avg,         -- завтра средняя
+    ["Завтра влажность"]   = t_hum          -- завтра влажность
+  }
+end
+```
+
+**Как это работает.**
+
+- `url_encode(CITY)` кодирует название города для URL; `?format=j2` возвращает JSON от `wttr.in`.
+- Ответ разбирается через `json_decode`; текущие условия берутся из `current_condition[1]`.
+- Давление переводится из гПа в мм рт. ст. умножением на `0.75006`.
+- В таблице возвращаемых значений используются русские ключи — они станут именами показателей на карточке элемента.
+
+**Подключение.** Создайте элемент: **Драйвер** `lua`, **Тип** `SCRIPT`, **Файл скрипта** `wttr_weather.lua`. Период опроса 10–15 минут будет достаточным: сервис не требует ежесекундных обращений.
+
 ## Справочник команд
 
 | Команда | Назначение |
@@ -449,6 +599,9 @@ end
 | `thermostat_set(id, running, target, hysteresis)` | изменение runtime-параметров виртуального термостата |
 | `mqtt_publish(topic, s)` / `mqtt_connected()` | публикация / статус соединения |
 | `mqtt_subscribe(topic)` / `on_mqtt_message(topic, payload, data)` | подписка на MQTT / обработка входящего сообщения |
+| `http_get(url, opts?)` / `http_post(url, body, opts?)` | синхронный HTTP-запрос; возвращает `body, code, err` |
+| `wifi_connected()` | статус подключения к Wi-Fi |
+| `url_encode(s)` | URL-кодирование строки |
 | `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | настройка вывода |
 | `gpio_read(p)` / `gpio_write(p, 0\|1)` | чтение / запись вывода |
 | `adc_read(p)` | исходное значение АЦП, 0..4095 |

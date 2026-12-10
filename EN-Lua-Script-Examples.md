@@ -273,7 +273,7 @@ end
 
 **Note.** `thermostat_set(id, running, target, hysteresis)` controls a virtual thermostat. Parameters `running`, `target`, `hysteresis` are optional; `nil` leaves the previous value. Full setup instructions are on the [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat) page.
 
-## 16. Current value, min, max and hourly averages for the last 24 hours
+## 15. Current value, min, max and hourly averages for the last 24 hours
 
 **Goal.** For the `temp_living` temperature sensor return:
 
@@ -398,7 +398,7 @@ end
 - For more compact storage you could average values inside each hour directly in the buffer, but then you lose the ability to recalculate the 24-hour min/max.
 - To persist history across reboots, enable **Keep state** on the `lua/SCRIPT` element. However, tables in `state` are not serialized automatically; for long-term storage use a virtual `INPUT` with JSON via `json_encode`/`json_decode`.
 
-## 15. Subscribing to MQTT with data validity control
+## 16. Subscribing to MQTT with data validity control
 
 **Goal.** Receive humidity from another SensorHub over MQTT, track the last reception time and mark the reading invalid if no fresh data arrives within the configured timeout.
 
@@ -439,6 +439,156 @@ end
 
 **Note.** `mqtt_subscribe` supports the `+` and `#` wildcards. Incoming messages are queued; when the queue overflows, old messages are dropped. More on MQTT subscriptions is on the [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT) page.
 
+## 17. HTTP GET request to an external API
+
+**Goal.** Request a remote resource and return one of the received parameters.
+
+```lua
+local URL = "https://httpbin.org/get"
+
+function on_update()
+  if not wifi_connected() then
+    return { value = -1, error = "no WiFi" }
+  end
+
+  -- opts: timeout_ms (ms), max_size (bytes)
+  local body, code, err = http_get(URL, { timeout_ms = 10000, max_size = 4096 })
+  if not body then
+    log("GET failed: " .. tostring(err))
+    return { value = -1, error = tostring(err) }
+  end
+
+  log("HTTP code: " .. tostring(code))
+  local data = json_decode(body)
+  if data and data.url then
+    return { value = code, url = data.url }
+  end
+
+  return { value = code }
+end
+```
+
+**Note.** `http_get` runs synchronously inside `on_update`. On success it returns `body, code, err`; on failure `body` is `nil` and `err` contains the error description.
+
+## 18. HTTP POST request to an external API
+
+**Goal.** Send a JSON payload to a remote server.
+
+```lua
+local URL = "https://httpbin.org/post"
+
+function on_update()
+  if not wifi_connected() then
+    return { value = -1, error = "no WiFi" }
+  end
+
+  local payload = json_encode({
+    sensor = self.id,
+    temperature = sensors.bme1 and sensors.bme1.temperature
+  })
+
+  local body, code, err = http_post(URL, payload, { timeout_ms = 10000, max_size = 4096 })
+  if not body then
+    log("POST failed: " .. tostring(err))
+    return { value = -1, error = tostring(err) .. " (" .. tostring(code) .. ")" }
+  end
+
+  return { value = code }
+end
+```
+
+**Note.** The second argument to `http_post` is the request body (string). To send form data, build the string manually, e.g. `"temp=" .. tostring(t)`.
+
+## 19. Weather forecast from wttr.in
+
+**Goal.** Fetch current weather and a brief tomorrow forecast from `wttr.in` and show them on the element card.
+
+```lua
+-- wttr_weather.lua
+local CITY = "Moscow"
+local URL = "https://wttr.in/" .. url_encode(CITY) .. "?format=j2"
+
+function on_update()
+  if not wifi_connected() then
+    return { value = -1, error = "no WiFi" }
+  end
+
+  local body, code, err = http_get(URL, { timeout_ms = 10000, max_size = 8192 })
+  if not body then
+    log("http_get failed: " .. tostring(err))
+    return { value = -1, error = tostring(err) }
+  end
+
+  local data = json_decode(body)
+  if not data or not data.current_condition or not data.current_condition[1] then
+    return { value = -1, error = "bad json" }
+  end
+
+  local cur = data.current_condition[1]
+  local day = (data.weather and data.weather[1]) or {}
+
+  -- helpers
+  local function s(v) if v == nil then return "" end return tostring(v) end
+  local function n(v) return tonumber(v) end
+  local function arr1(t) return t and t[1] and t[1].value or "" end
+
+  -- === Tomorrow forecast ===
+  local tomorrow = (data.weather and data.weather[2]) or {}
+  local t_avg    = n(tomorrow.avgtempC)
+
+  -- Tomorrow humidity: average over hourly[]
+  local t_hum = nil
+  if tomorrow.hourly then
+    local sum, cnt = 0, 0
+    for _, h in ipairs(tomorrow.hourly) do
+      local hv = n(h.humidity)
+      if hv ~= nil then
+        sum = sum + hv
+        cnt = cnt + 1
+      end
+    end
+    if cnt > 0 then
+      t_hum = math.floor(sum / cnt + 0.5)
+    end
+  end
+
+  -- === Today's temperature range ===
+  local today_min = n(day.mintempC)
+  local today_max = n(day.maxtempC)
+  local today_range = ""
+  if today_min ~= nil and today_max ~= nil then
+    today_range = s(today_min) .. "…" .. s(today_max) .. " °C"
+  end
+
+  -- Return 12 readings with human-readable keys
+  return {
+    -- current conditions
+    ["Temperature"]       = n(cur.temp_C),
+    ["Feels like"]        = n(cur.FeelsLikeC),
+    ["Weather"]           = arr1(cur.weatherDesc),
+    ["Humidity"]          = n(cur.humidity),
+    ["Wind"]              = s(cur.winddir16Point) .. " " .. s(cur.windspeedKmph) .. " km/h",
+    ["Pressure"]          = n(cur.pressure) and math.floor(n(cur.pressure) * 0.75006 + 0.5) or nil,
+    ["Visibility"]        = n(cur.visibility),
+    ["Cloud cover"]       = n(cur.cloudcover),
+    ["Precipitation"]     = n(cur.precipMM),
+    ["Today range"]       = today_range,   -- today's 24-hour range
+    -- forecasts
+    ["Tomorrow temp"]     = t_avg,         -- tomorrow average
+    ["Tomorrow hum"]      = t_hum          -- tomorrow humidity
+  }
+end
+```
+
+**How it works.**
+
+- `url_encode(CITY)` encodes the city name for the URL; `?format=j2` asks `wttr.in` for JSON.
+- The response is parsed with `json_decode`; current conditions are taken from `current_condition[1]`.
+- Pressure is converted from hPa to mmHg by multiplying by `0.75006`.
+- The returned table uses human-readable keys — they become the attribute names on the element card.
+
+**Binding.** Create an element: **Driver** `lua`, **Type** `SCRIPT`, **Script file** `wttr_weather.lua`. A poll period of 10–15 minutes is enough: the service does not need to be polled every second.
+
 ## Command reference
 
 | Command | Purpose |
@@ -449,6 +599,9 @@ end
 | `thermostat_set(id, running, target, hysteresis)` | change virtual thermostat runtime parameters |
 | `mqtt_publish(topic, s)` / `mqtt_connected()` | publishing / connection status |
 | `mqtt_subscribe(topic)` / `on_mqtt_message(topic, payload, data)` | MQTT subscription / incoming message handler |
+| `http_get(url, opts?)` / `http_post(url, body, opts?)` | synchronous HTTP request; returns `body, code, err` |
+| `wifi_connected()` | Wi-Fi connection status |
+| `url_encode(s)` | URL-encode a string |
 | `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | pin configuration |
 | `gpio_read(p)` / `gpio_write(p, 0\|1)` | pin reading / writing |
 | `adc_read(p)` | raw ADC value, 0..4095 |
