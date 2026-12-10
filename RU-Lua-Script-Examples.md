@@ -563,19 +563,19 @@ function on_update()
   -- Возвращаем 12 показателей с понятными русскими названиями
   return {
     -- текущие условия
-    ["Температура"]        = n(cur.temp_C),
-    ["Ощущается как"]      = n(cur.FeelsLikeC),
-    ["Погода"]             = arr1(cur.weatherDesc),
-    ["Влажность"]          = n(cur.humidity),
-    ["Ветер"]              = s(cur.winddir16Point) .. " " .. s(cur.windspeedKmph) .. " км/ч",
-    ["Давление"]           = n(cur.pressure) and math.floor(n(cur.pressure) * 0.75006 + 0.5) or nil,
-    ["Видимость"]          = n(cur.visibility),
-    ["Облачность"]         = n(cur.cloudcover),
-    ["Осадки"]             = n(cur.precipMM),
-    ["Сегодня диапазон"]   = today_range,   -- сегодняшний суточный диапазон
+    ["Температура"]       = n(cur.temp_C),
+    ["Ощущается"]         = n(cur.FeelsLikeC),
+    ["Погода"]            = arr1(cur.weatherDesc),
+    ["Влажность"]         = n(cur.humidity),
+    ["Ветер"]             = s(cur.winddir16Point) .. " " .. s(cur.windspeedKmph) .. " км/ч",
+    ["Давление"]          = n(cur.pressure) and math.floor(n(cur.pressure) * 0.75006 + 0.5) or nil,
+    ["Видимость"]         = n(cur.visibility),
+    ["Облачность"]        = n(cur.cloudcover),
+    ["Осадки"]            = n(cur.precipMM),
+    ["Диапазон"]          = today_range,   -- сегодняшний суточный диапазон
     -- прогнозы
-    ["Завтра температура"] = t_avg,         -- завтра средняя
-    ["Завтра влажность"]   = t_hum          -- завтра влажность
+    ["ЗавтраТемпература"] = t_avg,          -- завтра средняя
+    ["ЗавтраВлажность"]   = t_hum           -- завтра влажность
   }
 end
 ```

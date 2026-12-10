@@ -564,18 +564,18 @@ function on_update()
   return {
     -- current conditions
     ["Temperature"]       = n(cur.temp_C),
-    ["Feels like"]        = n(cur.FeelsLikeC),
+    ["FeelsLike"]         = n(cur.FeelsLikeC),
     ["Weather"]           = arr1(cur.weatherDesc),
     ["Humidity"]          = n(cur.humidity),
     ["Wind"]              = s(cur.winddir16Point) .. " " .. s(cur.windspeedKmph) .. " km/h",
     ["Pressure"]          = n(cur.pressure) and math.floor(n(cur.pressure) * 0.75006 + 0.5) or nil,
     ["Visibility"]        = n(cur.visibility),
-    ["Cloud cover"]       = n(cur.cloudcover),
+    ["CloudCover"]        = n(cur.cloudcover),
     ["Precipitation"]     = n(cur.precipMM),
-    ["Today range"]       = today_range,   -- today's 24-hour range
+    ["Range"]             = today_range,   -- today's 24-hour range
     -- forecasts
-    ["Tomorrow temp"]     = t_avg,         -- tomorrow average
-    ["Tomorrow hum"]      = t_hum          -- tomorrow humidity
+    ["TomorrowTemp"]      = t_avg,          -- tomorrow average
+    ["TomorrowHum"]       = t_hum           -- tomorrow humidity
   }
 end
 ```
