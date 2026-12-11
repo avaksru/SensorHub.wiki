@@ -18,11 +18,12 @@ Installing the firmware means writing the device program into the board over a U
 
 Download one file matching your board from the [releases page](https://github.com/avaksru/SensorHub/releases) (the "Nightly release"):
 
-| Board | USB flashing file |
-|---|---|
-| ESP32-C6, 8 MB flash | `marged_ESP32-C6_8mb_sensor_hub.bin` |
-| ESP32-C6, 4 MB flash | `marged_ESP32-C6_4mb_sensor_hub.bin` |
-| Classic ESP32, 4 MB flash | `marged_ESP32_4mb_sensor_hub.bin` |
+| Board | USB flashing file | Notes |
+|---|---|---|
+| ESP32-C6, 8 MB flash | `marged_ESP32-C6_8mb_sensor_hub.bin` | Has OTA, more space for scripts |
+| ESP32-C6, 4 MB flash | `marged_ESP32-C6_4mb_sensor_hub.bin` | Has OTA |
+| Classic ESP32, 4 MB flash | `marged_ESP32_4mb_sensor_hub.bin` | Has OTA |
+| Classic ESP32, 4 MB flash, **no OTA** | `marged_ESP32_4mb_NoOTA_sensor_hub.bin` | More application space, update only via USB; OTA block is hidden in the web interface |
 
 **Note.** Confirm the flash size from the memory chip marking or the product description. The firmware variant may be changed at any time by re-flashing.
 
@@ -31,8 +32,9 @@ Direct links (right-click → "Save link as…"):
 - [marged_ESP32-C6_8mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_8mb_sensor_hub.bin)
 - [marged_ESP32-C6_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_4mb_sensor_hub.bin)
 - [marged_ESP32_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_sensor_hub.bin)
+- [marged_ESP32_4mb_NoOTA_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_NoOTA_sensor_hub.bin)
 
-**Note.** Files with the `marged_` prefix contain a complete flash image intended for initial flashing. Files `ota_*.bin` are used only for over-the-air updates from the web interface.
+**Note.** Files with the `marged_` prefix contain a complete flash image intended for initial flashing. Files `ota_*.bin` are used only for over-the-air updates from the web interface. The NoOTA variant can only be updated over USB.
 
 ## Step 2. Opening the flashing tool
 

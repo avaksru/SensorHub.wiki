@@ -112,6 +112,27 @@ end
 - Incoming MQTT messages for Lua are queued; when the queue overflows (more than 16 messages), old messages are dropped.
 - `on_mqtt_message` runs in the same Lua task as `on_update`, so keep processing fast.
 
+## Device status over MQTT (LWT)
+
+The device publishes its status to a topic built from the topic prefix and the client id (device MAC address):
+
+```
+<prefix>/device/sensorhub/<client_id>
+```
+
+For example, with prefix `/sensorhub` and MAC `AABBCCDDEEFF`:
+
+```
+/sensorhub/device/sensorhub/AABBCCDDEEFF
+```
+
+Messages:
+
+- `{"status":"online"}` — sent when the device connects (retain=1);
+- `{"status":"offline"}` — the LWT message that the broker will publish automatically if the device disconnects unexpectedly.
+
+This topic is generated automatically; you do not need to configure it. When HOMEd integration is used, commands are received on `<prefix>/command/custom`.
+
 ## About topics
 
 - Topic names are defined by the user; the prefix from settings is a recommendation, not a restriction;

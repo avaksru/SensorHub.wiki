@@ -60,6 +60,8 @@ An NTC thermistor is wired into a resistive divider with a second (ballast) resi
 3. **Input mode**: pull-up; **Active level**: your level meaning "on"; **Debounce**: `50` ms
 4. Press **✔ Save**
 
+**The “?” button on the card.** Every card has a **?** button next to its title. Hovering over it shows a tooltip with the driver, type, wiring, poll period, units and Lua read examples. For virtual elements (`INPUT`, `SWITCH`, `THERMOSTAT_H`) the tooltip also shows the relevant Lua function.
+
 ## Virtual elements
 
 Intended for scripts and manual value entry:
@@ -76,8 +78,8 @@ Both types provide a **Keep state** checkbox: when enabled, the value is written
 | Parameter | Purpose |
 |---|---|
 | **Poll period** (ms) | the sensor poll interval; the standard value is 5000, 30000 is acceptable for CO₂, 200–1000 for buttons |
-| **Hide** | keep the card out of the list; polling and publishing continue |
-| **Attribute order** | the display order of readings |
+| **MQTT/API precision** | number of fractional digits for each attribute when publishing (0–6; default 2). Set via the attribute letter buttons on the card — e.g. **T** for `temperature` |
+| **Attribute order** | display order of readings; the **⇑** button on an attribute row moves it to the top |
 
 ---
 **Back:** [Web Interface](https://github.com/avaksru/SensorHub/wiki/EN-Web-Interface) · **Next:** [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Scripts)

@@ -2,7 +2,7 @@
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Web-Interface) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Web-Interface)
 
-The control panel consists of four tabs: **Sensors · Scripts · Connection · System**.
+The control panel consists of six tabs: **Sensors · Graphs · Automations · Scripts · Connection · System**.
 
 ## The "Sensors" tab
 
@@ -14,9 +14,11 @@ Card elements:
 - **ON/OFF** buttons — for output elements (relays, lighting);
 - **↗ test** — a single poll of the sensor;
 - the element's settings form (opened by clicking the card);
-- the **⇑** button — the display order of readings.
+- the **⇑** button — the display order of readings;
+- the **?** button — a tooltip with the driver, type, wiring, poll period, units and a Lua read example;
+- the attribute letter button (e.g. **T**) — set MQTT/API precision (0–6 digits).
 
-An element may be hidden from the list — its polling and availability to scripts and MQTT are preserved.
+A card can no longer be hidden from the list — to temporarily stop publishing, adjust MQTT/API settings or disable the element itself.
 
 ### Example: adding a BME280 sensor
 

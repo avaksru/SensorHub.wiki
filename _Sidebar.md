@@ -26,9 +26,13 @@
 - [Sensors and Elements](https://github.com/avaksru/SensorHub/wiki/EN-Sensors-Setup)
 - [Lua Scripting Basics](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Scripts)
 - [Script Examples](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples)
+- [Graphs and Data Recorder](https://github.com/avaksru/SensorHub/wiki/EN-Graphs)
+- [Automations](https://github.com/avaksru/SensorHub/wiki/EN-Automations)
+- [Templates in Automations](https://github.com/avaksru/SensorHub/wiki/EN-Templates)
 - [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat)
 - [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects)
 - [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT)
+- [Firmware HTTP API](https://github.com/avaksru/SensorHub/wiki/EN-HTTP-API)
 - [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ)
 - [Advanced Topics](https://github.com/avaksru/SensorHub/wiki/EN-For-Advanced)
 

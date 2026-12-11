@@ -596,10 +596,11 @@ end
 | `log(...)`, `print(...)` | journal entries (visible via the **Test** button) |
 | `sensors[id].attr` / `read(id)` | latest readings of any element |
 | `virtual_get(id)` / `virtual_set(id, v)` | reading / writing virtual elements |
-| `thermostat_set(id, running, target, hysteresis)` | change virtual thermostat runtime parameters |
+| `thermostat_set(id, running, target, hysteresis)` | change hysteresis thermostat runtime parameters |
+| `weather_thermostat_set(id, running, target, hysteresis, curve, factor)` | change weather thermostat runtime parameters |
 | `mqtt_publish(topic, s)` / `mqtt_connected()` | publishing / connection status |
 | `mqtt_subscribe(topic)` / `on_mqtt_message(topic, payload, data)` | MQTT subscription / incoming message handler |
-| `http_get(url, opts?)` / `http_post(url, body, opts?)` | synchronous HTTP request; returns `body, code, err` |
+| `http_get(url, opts?)` / `http_post(url, body, opts?)` | synchronous HTTP request; returns `body, code, err`. Options: `timeout_ms` (1000–60000), `max_size` (256–65536), `follow_redirects` (true/false), `max_redirects` (0–20), `headers` (headers table) |
 | `wifi_connected()` | Wi-Fi connection status |
 | `url_encode(s)` | URL-encode a string |
 | `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | pin configuration |

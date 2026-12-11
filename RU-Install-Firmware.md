@@ -18,11 +18,12 @@
 
 Скачайте с [страницы релизов](https://github.com/avaksru/SensorHub/releases) (раздел «Ночной релиз») один файл, соответствующий плате:
 
-| Плата | Файл для прошивки через USB |
-|---|---|
-| ESP32-C6, флеш 8 МБ | `marged_ESP32-C6_8mb_sensor_hub.bin` |
-| ESP32-C6, флеш 4 МБ | `marged_ESP32-C6_4mb_sensor_hub.bin` |
-| ESP32 (классическая), флеш 4 МБ | `marged_ESP32_4mb_sensor_hub.bin` |
+| Плата | Файл для прошивки через USB | Особенности |
+|---|---|---|
+| ESP32-C6, флеш 8 МБ | `marged_ESP32-C6_8mb_sensor_hub.bin` | Есть OTA, больше места для скриптов |
+| ESP32-C6, флеш 4 МБ | `marged_ESP32-C6_4mb_sensor_hub.bin` | Есть OTA |
+| ESP32 (классическая), флеш 4 МБ | `marged_ESP32_4mb_sensor_hub.bin` | Есть OTA |
+| ESP32 (классическая), флеш 4 МБ, **без OTA** | `marged_ESP32_4mb_NoOTA_sensor_hub.bin` | Больше места под приложение, обновление только по USB; в веб-интерфейсе блок OTA скрыт |
 
 **Примечание.** Объём флеш-памяти уточняется по маркировке чипа памяти или описанию платы. Тип прошивки возможно изменить в любой момент повторной прошивкой.
 
@@ -31,8 +32,9 @@
 - [marged_ESP32-C6_8mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_8mb_sensor_hub.bin)
 - [marged_ESP32-C6_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_4mb_sensor_hub.bin)
 - [marged_ESP32_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_sensor_hub.bin)
+- [marged_ESP32_4mb_NoOTA_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_NoOTA_sensor_hub.bin)
 
-**Примечание.** Файлы с префиксами `marged_` содержат цельный образ флеш-памяти и используются для первичной прошивки. Файлы `ota_*.bin` предназначены только для обновления из веб-интерфейса.
+**Примечание.** Файлы с префиксами `marged_` содержат цельный образ флеш-памяти и используются для первичной прошивки. Файлы `ota_*.bin` предназначены только для обновления из веб-интерфейса. NoOTA-вариант обновляется только через USB.
 
 ## Шаг 2. Открытие утилиты прошивки
 

@@ -596,10 +596,11 @@ end
 | `log(...)`, `print(...)` | запись в журнал (отображается по кнопке **Тест**) |
 | `sensors[id].attr` / `read(id)` | актуальные показания любого элемента |
 | `virtual_get(id)` / `virtual_set(id, v)` | чтение / запись виртуальных элементов |
-| `thermostat_set(id, running, target, hysteresis)` | изменение runtime-параметров виртуального термостата |
+| `thermostat_set(id, running, target, hysteresis)` | изменение runtime-параметров виртуального термостата (гистерезис) |
+| `weather_thermostat_set(id, running, target, hysteresis, curve, factor)` | изменение runtime-параметров погодозависимого термостата |
 | `mqtt_publish(topic, s)` / `mqtt_connected()` | публикация / статус соединения |
 | `mqtt_subscribe(topic)` / `on_mqtt_message(topic, payload, data)` | подписка на MQTT / обработка входящего сообщения |
-| `http_get(url, opts?)` / `http_post(url, body, opts?)` | синхронный HTTP-запрос; возвращает `body, code, err` |
+| `http_get(url, opts?)` / `http_post(url, body, opts?)` | синхронный HTTP-запрос; возвращает `body, code, err`. Опции: `timeout_ms` (1000–60000), `max_size` (256–65536), `follow_redirects` (true/false), `max_redirects` (0–20), `headers` (таблица заголовков) |
 | `wifi_connected()` | статус подключения к Wi-Fi |
 | `url_encode(s)` | URL-кодирование строки |
 | `gpio_mode(p, 'in'\|'in_pu'\|'in_pd'\|'out')` | настройка вывода |

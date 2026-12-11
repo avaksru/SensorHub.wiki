@@ -115,16 +115,82 @@ Two automations with a `Week` condition:
 - Weekdays 06:00 — `target` = 22;
 - Weekends 09:00 — `target` = 21.
 
+## Weather-dependent thermostat (THERMOSTAT_W)
+
+Besides the hysteresis thermostat there is a virtual element **THERMOSTAT_W**. It does not drive equipment directly; instead it calculates the supply-water temperature using an equithermal curve based on the outdoor temperature.
+
+### Formula
+
+```
+T_supply = T_setpoint + curve × (T_setpoint − T_outdoor) + factor × (T_setpoint − T_room)
+```
+
+- `T_setpoint` — desired indoor temperature (from a virtual `INPUT`, optional);
+- `T_outdoor` — outdoor temperature (required);
+- `T_room` — indoor temperature (optional);
+- `curve` — equithermal curve value (0.1–5.0);
+- `factor` — influence coefficient of the difference between setpoint and room temperature (0–10, default 1.0).
+
+If no setpoint element is configured, the calculation uses the base value of 20 °C.
+
+### Creating
+
+**Sensors → ＋ Add sensor** → Driver `virtual` → Type `THERMOSTAT_W`.
+
+| Field | Purpose | Example |
+|---|---|---|
+| **ID** | unique identifier | `weather_thermo` |
+| **Poll period** | how often to recalculate, ms | `60000` |
+| **Outdoor sensor** | ID + attribute of outdoor temperature | `outdoor` / `temperature` |
+| **Room sensor** | ID + attribute of indoor temperature (optional) | `room` / `temperature` |
+| **Setpoint** | ID + attribute of a virtual `INPUT` with target temperature (optional) | `setpoint` / `value` |
+| **Room factor** | ID + attribute of a virtual `INPUT` with the `factor` coefficient (optional) | `room_factor` / `value` |
+| **Curve** | initial `curve` value (0.1–5.0) | `1.2` |
+| **Keep state** | save `running`, `curve`, `factor` to memory | on |
+
+### Control
+
+The card lets you start/stop the element and change `curve` and `factor`. Via API:
+
+```json
+POST /api/thermostat
+{
+  "id": "weather_thermo",
+  "running": true,
+  "curve": 1.2,
+  "factor": 1.0
+}
+```
+
+From Lua use `weather_thermostat_set(id, running, target, hysteresis, curve, factor)`. Pass `nil` for parameters you do not want to change:
+
+```lua
+-- change only curve and factor
+weather_thermostat_set("weather_thermo", nil, nil, nil, 1.3, 0.8)
+```
+
+### THERMOSTAT_W telemetry
+
+| Attribute | Meaning |
+|---|---|
+| `outdoor` | outdoor temperature |
+| `room` | room temperature (if configured) |
+| `target` | setpoint temperature (if configured) |
+| `supply` | calculated supply temperature |
+| `curve` | current curve |
+| `factor` | current factor |
+| `running` | whether the element is running: `1` = yes, `0` = stopped |
+
 ## Important notes
 
 - **Hysteresis is required:** even with `0`, switching happens exactly at `target`. For relays, use at least `0.3…1 °C`.
 - **The temperature sensor must update:** if the source goes offline, the thermostat leaves the output state unchanged.
-- **The `running` state:** when stopped, the output is guaranteed to turn off.
-- **State persistence:** the **Keep state** option affects only the runtime state. The configured `target` and `hysteresis` are used when no runtime state has been written yet.
+- **The `running` state:** when stopped, the output is guaranteed to turn off (for `THERMOSTAT_W` the calculation stops).
+- **State persistence:** the **Keep state** option affects only the runtime state. The configured `target` and `hysteresis` (or `curve`) are used when no runtime state has been written yet.
 - **Virtual SWITCH as output:** useful when the load is controlled from several places. The thermostat toggles the `SWITCH`; another script or automation then drives the GPIO based on that `SWITCH`.
-- **Multiple thermostats:** any number of virtual thermostats is allowed; each must have a unique `ID`.
+- **Multiple thermostats:** any number of virtual thermostats (`THERMOSTAT_H` and `THERMOSTAT_W`) is allowed; each must have a unique `ID`.
 
-## Telemetry
+## THERMOSTAT_H telemetry
 
 The thermostat exposes the following attributes (when MQTT/HTTP publishing is configured):
 

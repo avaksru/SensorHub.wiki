@@ -112,3 +112,4 @@
 
 **Назад:** [Графики](https://github.com/avaksru/SensorHub/wiki/RU-Graphs) · **Далее:** [Шаблоны](https://github.com/avaksru/SensorHub/wiki/RU-Templates)
 
+
