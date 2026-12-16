@@ -31,6 +31,7 @@ Base URL: `http://<device-address>/api/…`
 | Time | `/api/time` | GET/POST | NTP server, timezone, local time |
 | Telemetry | `/api/telemetry` | GET | Current readings of all elements |
 | Virtual elements | `/api/virtual` | GET/POST | INPUT/SWITCH values |
+| Thermostats | `/api/thermostat` | POST | Control virtual thermostats (hysteresis, weather, PID) |
 | Control | `/api/control` | POST | Control PIN/SWITCH (0/1) |
 | Scripts | `/api/scripts` | GET/POST/DELETE | List/read/write/delete Lua scripts |
 | Scripts | `/api/scripts/test` | POST | One-time script run (result + log) |

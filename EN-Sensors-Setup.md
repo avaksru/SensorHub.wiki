@@ -68,6 +68,9 @@ Intended for scripts and manual value entry:
 
 - **`INPUT`** — an input field (a number or text): a factor, a target temperature etc.; numeric values are available to scripts as numbers;
 - **`SWITCH`** — a software toggle in the panel (value `1`/`0`).
+- **`THERMOSTAT_H`** — hysteresis virtual thermostat: switches the output on/off when the temperature deviates from the target by the hysteresis value. Controlled via `thermostat_set`.
+- **`THERMOSTAT_W`** — weather-dependent virtual thermostat: calculates the supply-water temperature using an equithermal curve based on the outdoor temperature. Controlled via `weather_thermostat_set`.
+- **`THERMOSTAT_PID`** — PID virtual thermostat: smooth output power regulation 0–100 % using the PID algorithm (GyverPID) with auto-tuning. Controlled via `pid_set`.
 
 Both types provide a **Keep state** checkbox: when enabled, the value is written to non-volatile memory and restored after a reboot.
 
