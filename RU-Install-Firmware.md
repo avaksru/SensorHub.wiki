@@ -1,4 +1,4 @@
-# Установка прошивки
+﻿# Установка прошивки
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Install-Firmware) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Install-Firmware)
 
@@ -21,9 +21,9 @@
 | Плата | Файл для прошивки через USB | Особенности |
 |---|---|---|
 | ESP32-C6, флеш 8 МБ | `marged_ESP32-C6_8mb_sensor_hub.bin` | Есть OTA, больше места для скриптов |
-| ESP32-C6, флеш 4 МБ | `marged_ESP32-C6_4mb_sensor_hub.bin` | Есть OTA |
-| ESP32 (классическая), флеш 4 МБ | `marged_ESP32_4mb_sensor_hub.bin` | Есть OTA |
-| ESP32 (классическая), флеш 4 МБ, **без OTA** | `marged_ESP32_4mb_NoOTA_sensor_hub.bin` | Больше места под приложение, обновление только по USB; в веб-интерфейсе блок OTA скрыт |
+| ESP32-C6, флеш 4 МБ | `marged_ESP32-C6_4mb_sensor_hub.bin` | Без OTA |
+| ESP32 (классическая), флеш 4 МБ | `marged_ESP32_4mb_NoOTA_sensor_hub.bin` | Без OTA: больше места под приложение, обновление только по USB |
+| ESP32-S3, флеш 16 МБ | `marged_ESP32-S3_16mb_sensor_hub.bin` | Есть OTA, максимум места для скриптов и приложения |
 
 **Примечание.** Объём флеш-памяти уточняется по маркировке чипа памяти или описанию платы. Тип прошивки возможно изменить в любой момент повторной прошивкой.
 
@@ -31,8 +31,8 @@
 
 - [marged_ESP32-C6_8mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_8mb_sensor_hub.bin)
 - [marged_ESP32-C6_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_4mb_sensor_hub.bin)
-- [marged_ESP32_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_sensor_hub.bin)
 - [marged_ESP32_4mb_NoOTA_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_NoOTA_sensor_hub.bin)
+- [marged_ESP32-S3_16mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-S3_16mb_sensor_hub.bin)
 
 **Примечание.** Файлы с префиксами `marged_` содержат цельный образ флеш-памяти и используются для первичной прошивки. Файлы `ota_*.bin` предназначены только для обновления из веб-интерфейса. NoOTA-вариант обновляется только через USB.
 
@@ -66,9 +66,9 @@
 
 Для уже настроенного устройства обновление выполняется из веб-интерфейса, без кабеля:
 
-1. Скачайте файл `ota_ESP32-C6_8mb_sensor_hub.bin` или `ota_ESP32_4mb_sensor_hub.bin` (соответствующий плате)
-2. Откройте панель → вкладка **Система** → «Обновление прошивки (OTA)»
-3. Выберите файл и нажмите **Загрузить и прошить**; в течение 1–2 минут не выключайте питание и не покидайте страницу
+1. Скачайте файл `ota_ESP32-C6_8mb_sensor_hub.bin` или `ota_ESP32-S3_16mb_sensor_hub.bin` (соответствующий плате с OTA). Для плат без OTA (ESP32-C6 4 МБ и классический ESP32) обновление выполняется только через USB.
+2. Откройте панель → вкладка **Система** → «Обновление прошивки (OTA)».
+3. Выберите файл и нажмите **Загрузить и прошить**; в течение 1–2 минут не выключайте питание и не покидайте страницу.
 
 **Важно.** Файлы `marged_*.bin` для OTA не подходят — они записываются только через USB (шаги 1–5).
 

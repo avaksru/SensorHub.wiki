@@ -2,6 +2,9 @@
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects)
 
+> **Beginners should start with [LED: Quick Start](https://github.com/avaksru/SensorHub/wiki/EN-LED-Quick-Start)** — it explains step by step how to turn on a single LED, change colour and brightness, start an effect and enable auto-start.  
+> Ready-to-use scripts are collected on the [LED Lua Examples](https://github.com/avaksru/SensorHub/wiki/EN-LED-Script-Examples) page.
+
 The device supports two LED types:
 
 - A plain three-colour LED — three signal pins R, G, B (the `pwm` mode);
@@ -37,6 +40,8 @@ Additional keys of the same call: `brightness=0..100`, `color='#ff8800'` (or `co
 
 ## Step 2. Built-in effects
 
+### Simple effects
+
 | Name | Description |
 |---|---|
 | `none` | a static colour |
@@ -46,13 +51,32 @@ Additional keys of the same call: `brightness=0..100`, `color='#ff8800'` (or `co
 | `chase` | a running wave |
 | `fadein` / `fadeout` | one smooth on/off transition over the given time |
 
+### Extended effects for strips and matrices
+
+| Name | Description | Type |
+|---|---|---|
+| `sunrise` | Sunrise from dark red to warm white | one-shot |
+| `sunset` | Sunset and smooth turn-off | one-shot |
+| `stairs_on` | Lights up "steps" one by one | one-shot |
+| `stairs_off` | Dims "steps" one by one | one-shot |
+| `aurora` | Northern lights | looping |
+| `fire` | Flame | looping |
+| `lava` | Lava breathing | looping |
+| `waterfall` | Flowing water | looping |
+| `ripple` | Circular ripple from centre | looping |
+| `wave_2d` | Colour waves | looping |
+| `rainbow_waves` | Rainbow waves | looping |
+
 Control:
 
 1. A colour: `rgb_set(255, 100, 0)`, `rgb_hex('#ff6400')` or `rgb_hsv(300, 0.8, 1)`
-2. An effect: `rgb_effect('rainbow', 5000)` — a 5 s period
-3. A smooth turn-on: `rgb_effect('fadein', 2000)`
-4. Cutting the output entirely: `rgb_power(0)`; restoring: `rgb_power(1)`
-5. Overall brightness: `rgb_brightness(30)` (30 %)
+2. An effect: `rgb_effect('rainbow', 5000)` — a 5 s period (legacy syntax still works)
+3. Extended call: `rgb_effect('aurora', {period=8000, brightness=30, gamma=true})`
+4. A smooth turn-on: `rgb_effect('fadein', {duration=2000})`
+5. Cutting the output entirely: `rgb_power(0)`; restoring: `rgb_power(1)`
+6. Overall brightness: `rgb_brightness(30)` (30 %)
+
+The full parameter list (`period`, `duration`, `frequency`, `brightness`, `gamma`, `color`, `steps`, `reverse`) and limitations are given in the [LED effects documentation](https://github.com/avaksru/SensorHub/blob/main/docs/led_effects.md) in the repository.
 
 ```lua
 -- light.lua: the strip blinks red at 40 % brightness

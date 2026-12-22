@@ -1,4 +1,4 @@
-# Virtual Thermostat
+﻿# Virtual Thermostat
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Thermostat) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat)
 
@@ -35,8 +35,8 @@ Example: `target = 22 °C`, `hysteresis = 1 °C`. Heating will turn on at 21 °C
 | **Temperature sensor** | ID of the source temperature element | `bme1` |
 | **Temperature attribute** | telemetry field (usually `temperature`); if left empty the thermostat will look for `temperature`, `temp`, `t` or `value` | `temperature` |
 | **Controlled output** | ID of a `PIN` or `SWITCH` element | `relay_floor` |
-| **Target temperature** | initial `target` value | `22.0` |
-| **Hysteresis** | initial `hysteresis` value | `1.0` |
+| **Target temperature** | initial `target` value, range 0–100 °C, step is set by the precision setting | `22.0` |
+| **Hysteresis** | initial `hysteresis` value, range 0–10 °C | `1.0` |
 | **Keep state** | if enabled, the runtime state (`target`, `hysteresis`, `running`) is saved to device memory and survives reboot | on |
 
 5. Press **Save**.
@@ -192,7 +192,7 @@ Besides the hysteresis (`THERMOSTAT_H`) and weather-dependent (`THERMOSTAT_W`) t
 ### Creating a PID Thermostat
 
 1. Make sure the system already has:
-   - a temperature sensor element (e.g. `bme1`, `scd1`, `ds1`);
+   - a controllable output element (`PIN` for a relay on GPIO, or a virtual `SWITCH`) is **optional**: without it the PID simply calculates output power 0–100 % and publishes it in telemetry.
    - a controllable output element (`PIN` for a relay on GPIO, or a virtual `SWITCH`).
 2. Open the **Sensors** tab → **\+ Add sensor**.
 3. Choose:
@@ -245,25 +245,25 @@ Missing fields keep the previous value.
 
 ### Control from Lua
 
-Any Lua script can call `pid_set(id, running, setpoint, kp, ki, kd, tuner)`. All parameters except `id` are optional: pass `nil` to leave a value unchanged.
+Any Lua script can call `pid_set(id, running, setpoint, kp, ki, kd, tuner, tuner_type)`. All parameters except `id` are optional: pass `nil` to leave a value unchanged. `tuner_type` is `0` (PIDtuner, relay) or `1` (PIDtuner2, Cohen-Coon).
 
 ```lua
 -- Start the thermostat and set target and coefficients at once
-pid_set("pid_floor", true, 22.0, 10.0, 0.02, 8.0)
+pid_set("pid_floor", true, 22.0, 10.0, 0.02, 8.0, false, 0)
 
 -- Change only the target temperature
-pid_set("pid_floor", nil, 20.0, nil, nil, nil)
+pid_set("pid_floor", nil, 20.0, nil, nil, nil, nil, nil)
 
 -- Enable auto-tuning (relay tuner PIDtuner)
-pid_set("pid_floor", nil, nil, nil, nil, nil, true)
-
+-- Enable auto-tuning (relay tuner PIDtuner, type 0)
+pid_set("pid_floor", nil, nil, nil, nil, nil, true, 0)
 -- Stop the thermostat (output will be switched off)
 pid_set("pid_floor", false)
 ```
 
 ### Control through automations
 
-Automations support the **\+ thermostat** action. It changes the runtime parameters of the selected thermostat. The `endpoint` field is the thermostat ID. Available fields: `running`, `setpoint`, `kp`, `ki`, `kd`, `tuner`.
+Automations support the **\+ thermostat** or **\+ pid** action. It changes the runtime parameters of the selected thermostat. The `endpoint` field is the thermostat ID. Available fields: `running`, `setpoint`, `kp`, `ki`, `kd`, `tuner`, `tuner_type`.
 
 ### Coefficient auto-tuning
 
@@ -305,6 +305,7 @@ The thermostat publishes the following attributes (when MQTT/HTTP publishing is 
 - **State persistence:** the **Keep state** option affects only the runtime state. The configured `target` and `hysteresis` (or `curve`) are used when no runtime state has been written yet.
 - **Virtual SWITCH as output:** useful when the load is controlled from several places. The thermostat toggles the `SWITCH`; another script or automation then drives the GPIO based on that `SWITCH`.
 - **Multiple thermostats:** any number of virtual thermostats (`THERMOSTAT_H`, `THERMOSTAT_W`, `THERMOSTAT_PID`) is allowed; each must have a unique `ID`.
+- **Instant publishing:** changes made from the thermostat card or from Lua are published to MQTT/HOMEd immediately, without waiting for the next poll cycle.
 
 ## THERMOSTAT_H telemetry
 

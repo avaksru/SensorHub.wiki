@@ -1,4 +1,4 @@
-# Для продвинутых
+﻿# Для продвинутых
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-For-Advanced) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-For-Advanced)
 
@@ -25,10 +25,10 @@
 
 - [ESP-IDF](https://github.com/espressif/esp-idf) **v6.1**; требуется также [esp-iot-solution](https://github.com/espressif/esp-iot-solution) (компоненты `i2c_bus`, `bme280`, `aht20`, `sht3x`, `ntc_driver`; сборки фиксируются на коммите `5fbb2597b88f21ec41e952f81292ccd6ae569761`)
 - Варианты плат различаются файлами:
-  - `partitions.csv` (ESP32, 4 МБ, OTA), `partitions_c6_4mb_noota.csv`, `partitions_c6_8mb_ota.csv`
-  - `sdkconfig.defaults` + `sdkconfig.c6_4mb_noota` / `sdkconfig.c6_8mb_ota`
-- Локальная сборка (Windows): `.\build_firmware.ps1` или `.\build_firmware.ps1 -Variant esp32c6-8mb-ota`
-- CI: `.github/workflows/firmware.yml` — каждое обновление собирает три варианта и публикует [nightly-релиз](https://github.com/avaksru/SensorHub/releases/tag/nightly); нумерованные релизы создаются вручную через Actions
+  - `partitions_esp32_4mb_noota.csv` (ESP32, 4 МБ, без OTA), `partitions_c6_4mb_noota.csv` (ESP32-C6, 4 МБ, без OTA), `partitions_c6_8mb_ota.csv` (ESP32-C6, 8 МБ, с OTA), `partitions_s3_16mb_ota.csv` (ESP32-S3, 16 МБ, с OTA)
+  - `sdkconfig.defaults` + `sdkconfig.esp32_4mb_noota` / `sdkconfig.c6_4mb_noota` / `sdkconfig.c6_8mb_ota` / `sdkconfig.s3_16mb_ota`
+- Локальная сборка (Windows): `.\build_firmware.ps1` или `.\build_firmware.ps1 -Variant esp32c6-8mb-ota` / `esp32s3-16mb-ota`
+- CI: `.github/workflows/firmware.yml` — каждое обновление собирает четыре варианта и публикует [nightly-релиз](https://github.com/avaksru/SensorHub/releases/tag/nightly); нумерованные релизы создаются вручную через Actions
 
 ## REST API (кратко)
 

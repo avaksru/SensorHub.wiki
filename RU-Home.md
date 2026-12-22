@@ -1,4 +1,4 @@
-# SensorHub — система сбора данных с датчиков
+﻿# SensorHub — система сбора данных с датчиков
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Home) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Home)
 
@@ -26,12 +26,12 @@
 6. [Графики и регистратор данных](https://github.com/avaksru/SensorHub/wiki/RU-Graphs) — хранение истории и настройка точек графиков
 7. [Автоматизации](https://github.com/avaksru/SensorHub/wiki/RU-Automations) и [Шаблоны](https://github.com/avaksru/SensorHub/wiki/RU-Templates) — правила автоматизации и подстановки
 8. [Виртуальный термостат](https://github.com/avaksru/SensorHub/wiki/RU-Thermostat) — термостат с гистерезисом и управление им из автоматизаций и скриптов
-9. [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects) — управление светодиодными лентами
-10. [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) — интеграция с системами умного дома
-11. [HTTP API прошивки](https://github.com/avaksru/SensorHub/wiki/RU-HTTP-API) — полное описание REST API
-12. [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ) — решения типовых проблем
-
-## Терминология
+9. [LED: быстрый старт](https://github.com/avaksru/SensorHub/wiki/RU-LED-Quick-Start) — пошаговое включение светодиода, смена цвета и яркости, запуск эффектов
+10. [Примеры Lua для LED](https://github.com/avaksru/SensorHub/wiki/RU-LED-Script-Examples) — готовые скрипты для лент и матриц
+11. [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects) — полный справочник по функциям и эффектам
+12. [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT) — интеграция с системами умного дома
+13. [HTTP API прошивки](https://github.com/avaksru/SensorHub/wiki/RU-HTTP-API) — полное описание REST API
+14. [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ) — решения типовых проблем
 
 | Термин | Значение |
 |---|---|

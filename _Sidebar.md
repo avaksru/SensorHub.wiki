@@ -1,4 +1,4 @@
-> **SensorHub Wiki** · 🏠 [Стартовая страница](https://github.com/avaksru/SensorHub/wiki/Home)
+﻿> **SensorHub Wiki** · 🏠 [Стартовая страница](https://github.com/avaksru/SensorHub/wiki/Home)
 
 **Русский**
 - [Начало работы](https://github.com/avaksru/SensorHub/wiki/RU-Home)
@@ -13,6 +13,8 @@
 - [Скрипты: основы](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Scripts)
 - [Примеры скриптов](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples)
 - [Свет и эффекты](https://github.com/avaksru/SensorHub/wiki/RU-LED-Effects)
+- [LED: быстрый старт](https://github.com/avaksru/SensorHub/wiki/RU-LED-Quick-Start)
+- [Примеры Lua для LED](https://github.com/avaksru/SensorHub/wiki/RU-LED-Script-Examples)
 - [MQTT](https://github.com/avaksru/SensorHub/wiki/RU-MQTT)
 - [HTTP API прошивки](https://github.com/avaksru/SensorHub/wiki/RU-HTTP-API)
 - [Диагностика и вопросы](https://github.com/avaksru/SensorHub/wiki/RU-Troubleshooting-and-FAQ)
@@ -31,6 +33,8 @@
 - [Templates in Automations](https://github.com/avaksru/SensorHub/wiki/EN-Templates)
 - [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat)
 - [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects)
+- [LED: Quick Start](https://github.com/avaksru/SensorHub/wiki/EN-LED-Quick-Start)
+- [LED Lua Examples](https://github.com/avaksru/SensorHub/wiki/EN-LED-Script-Examples)
 - [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT)
 - [Firmware HTTP API](https://github.com/avaksru/SensorHub/wiki/EN-HTTP-API)
 - [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ)

@@ -1,4 +1,4 @@
-# SensorHub — a sensor data acquisition system
+﻿# SensorHub — a sensor data acquisition system
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Home) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Home)
 
@@ -26,12 +26,12 @@ No programming is required: all operations are performed in the web interface. W
 6. [Graphs and Data Recorder](https://github.com/avaksru/SensorHub/wiki/EN-Graphs) — storing history and configuring chart points
 7. [Automations](https://github.com/avaksru/SensorHub/wiki/EN-Automations) and [Templates](https://github.com/avaksru/SensorHub/wiki/EN-Templates) — automation rules and substitution syntax
 8. [Virtual Thermostat](https://github.com/avaksru/SensorHub/wiki/EN-Thermostat) — hysteresis and weather-dependent thermostats controlled from automations and scripts
-9. [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects) — controlling LED strips
-10. [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT) — integration with home systems
-11. [Firmware HTTP API](https://github.com/avaksru/SensorHub/wiki/EN-HTTP-API) — complete REST API reference
-12. [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ) — solutions to common problems
-
-## Glossary
+9. [LED: Quick Start](https://github.com/avaksru/SensorHub/wiki/EN-LED-Quick-Start) — step-by-step guide to turn on an LED, change colour and brightness, and start effects
+10. [LED Lua Examples](https://github.com/avaksru/SensorHub/wiki/EN-LED-Script-Examples) — ready scripts for strips and matrices
+11. [Lights and Effects](https://github.com/avaksru/SensorHub/wiki/EN-LED-Effects) — full reference for LED functions and effects
+12. [MQTT](https://github.com/avaksru/SensorHub/wiki/EN-MQTT) — integration with home systems
+13. [Firmware HTTP API](https://github.com/avaksru/SensorHub/wiki/EN-HTTP-API) — complete REST API reference
+14. [Troubleshooting and FAQ](https://github.com/avaksru/SensorHub/wiki/EN-Troubleshooting-and-FAQ) — solutions to common problems
 
 | Term | Meaning |
 |---|---|

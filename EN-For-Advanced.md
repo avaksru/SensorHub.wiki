@@ -1,4 +1,4 @@
-# Advanced Topics
+﻿# Advanced Topics
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-For-Advanced) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-For-Advanced)
 
@@ -25,10 +25,10 @@ The initialisation order (`app_main.cpp`): the browser journal → the file syst
 
 - [ESP-IDF](https://github.com/espressif/esp-idf) **v6.1**; [esp-iot-solution](https://github.com/espressif/esp-iot-solution) is also required (the `i2c_bus`, `bme280`, `aht20`, `sht3x`, `ntc_driver` components; builds are pinned to commit `5fbb2597b88f21ec41e952f81292ccd6ae569761`)
 - Board variants differ by:
-  - `partitions.csv` (ESP32, 4 MB, OTA), `partitions_c6_4mb_noota.csv`, `partitions_c6_8mb_ota.csv`
-  - `sdkconfig.defaults` + `sdkconfig.c6_4mb_noota` / `sdkconfig.c6_8mb_ota`
-- A local build (Windows): `.\build_firmware.ps1` or `.\build_firmware.ps1 -Variant esp32c6-8mb-ota`
-- CI: `.github/workflows/firmware.yml` — every update builds the three variants and publishes the [nightly release](https://github.com/avaksru/SensorHub/releases/tag/nightly); numbered releases are created manually via Actions
+  - `partitions_esp32_4mb_noota.csv` (ESP32, 4 MB, no OTA), `partitions_c6_4mb_noota.csv` (ESP32-C6, 4 MB, no OTA), `partitions_c6_8mb_ota.csv` (ESP32-C6, 8 MB, OTA), `partitions_s3_16mb_ota.csv` (ESP32-S3, 16 MB, OTA)
+  - `sdkconfig.defaults` + `sdkconfig.esp32_4mb_noota` / `sdkconfig.c6_4mb_noota` / `sdkconfig.c6_8mb_ota` / `sdkconfig.s3_16mb_ota`
+- A local build (Windows): `.\build_firmware.ps1` or `.\build_firmware.ps1 -Variant esp32c6-8mb-ota` / `esp32s3-16mb-ota`
+- CI: `.github/workflows/firmware.yml` — every update builds four variants and publishes the [nightly release](https://github.com/avaksru/SensorHub/releases/tag/nightly); numbered releases are created manually via Actions
 
 ## REST API (summary)
 

@@ -1,4 +1,4 @@
-# Script Examples
+﻿# Script Examples
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Lua-Script-Examples) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Lua-Script-Examples)
 
@@ -598,7 +598,7 @@ end
 | `virtual_get(id)` / `virtual_set(id, v)` | reading / writing virtual elements |
 | `thermostat_set(id, running, target, hysteresis)` | change hysteresis thermostat runtime parameters |
 | `weather_thermostat_set(id, running, target, hysteresis, curve, factor)` | change weather thermostat runtime parameters |
-| `pid_set(id, running, setpoint, kp, ki, kd, tuner)` | change PID thermostat (THERMOSTAT_PID) runtime parameters |
+| `pid_set(id, running, setpoint, kp, ki, kd, tuner, tuner_type)` | change PID thermostat (THERMOSTAT_PID) runtime parameters; `tuner_type` is `0` (PIDtuner) or `1` (PIDtuner2) |
 | `mqtt_publish(topic, s)` / `mqtt_connected()` | publishing / connection status |
 | `mqtt_subscribe(topic)` / `on_mqtt_message(topic, payload, data)` | MQTT subscription / incoming message handler |
 | `http_get(url, opts?)` / `http_post(url, body, opts?)` | synchronous HTTP request; returns `body, code, err`. Options: `timeout_ms` (1000–60000), `max_size` (256–65536), `follow_redirects` (true/false), `max_redirects` (0–20), `headers` (headers table) |

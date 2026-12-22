@@ -1,4 +1,4 @@
-# Install the Firmware
+﻿# Install the Firmware
 
 > [🇷🇺 Русский](https://github.com/avaksru/SensorHub/wiki/RU-Install-Firmware) · [🇬🇧 English](https://github.com/avaksru/SensorHub/wiki/EN-Install-Firmware)
 
@@ -21,9 +21,9 @@ Download one file matching your board from the [releases page](https://github.co
 | Board | USB flashing file | Notes |
 |---|---|---|
 | ESP32-C6, 8 MB flash | `marged_ESP32-C6_8mb_sensor_hub.bin` | Has OTA, more space for scripts |
-| ESP32-C6, 4 MB flash | `marged_ESP32-C6_4mb_sensor_hub.bin` | Has OTA |
-| Classic ESP32, 4 MB flash | `marged_ESP32_4mb_sensor_hub.bin` | Has OTA |
-| Classic ESP32, 4 MB flash, **no OTA** | `marged_ESP32_4mb_NoOTA_sensor_hub.bin` | More application space, update only via USB; OTA block is hidden in the web interface |
+| ESP32-C6, 4 MB flash | `marged_ESP32-C6_4mb_sensor_hub.bin` | No OTA |
+| Classic ESP32, 4 MB flash | `marged_ESP32_4mb_NoOTA_sensor_hub.bin` | No OTA: more application space, USB update only |
+| ESP32-S3, 16 MB flash | `marged_ESP32-S3_16mb_sensor_hub.bin` | Has OTA, maximum space for scripts and application |
 
 **Note.** Confirm the flash size from the memory chip marking or the product description. The firmware variant may be changed at any time by re-flashing.
 
@@ -31,8 +31,8 @@ Direct links (right-click → "Save link as…"):
 
 - [marged_ESP32-C6_8mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_8mb_sensor_hub.bin)
 - [marged_ESP32-C6_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-C6_4mb_sensor_hub.bin)
-- [marged_ESP32_4mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_sensor_hub.bin)
 - [marged_ESP32_4mb_NoOTA_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32_4mb_NoOTA_sensor_hub.bin)
+- [marged_ESP32-S3_16mb_sensor_hub.bin](https://github.com/avaksru/SensorHub/releases/download/nightly/marged_ESP32-S3_16mb_sensor_hub.bin)
 
 **Note.** Files with the `marged_` prefix contain a complete flash image intended for initial flashing. Files `ota_*.bin` are used only for over-the-air updates from the web interface. The NoOTA variant can only be updated over USB.
 
@@ -66,9 +66,9 @@ Next: [First Start](https://github.com/avaksru/SensorHub/wiki/EN-First-Start).
 
 For an already configured device, updates are performed from the web interface, without a cable:
 
-1. Download `ota_ESP32-C6_8mb_sensor_hub.bin` or `ota_ESP32_4mb_sensor_hub.bin` (matching your board)
-2. Open the panel → the **System** tab → "Firmware update (OTA)"
-3. Select the file and press **Upload and flash**; for 1–2 minutes keep the power on and stay on the page
+1. Download `ota_ESP32-C6_8mb_sensor_hub.bin` or `ota_ESP32-S3_16mb_sensor_hub.bin` (matching your OTA-capable board). For No-OTA boards (ESP32-C6 4 MB and classic ESP32) updates are only possible over USB.
+2. Open the panel → the **System** tab → "Firmware update (OTA)".
+3. Select the file and press **Upload and flash**; for 1–2 minutes keep the power on and stay on the page.
 
 **Important.** `marged_*.bin` files are not suitable for OTA; they are written only over USB (Steps 1–5).
 
